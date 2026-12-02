@@ -576,6 +576,23 @@
             showRetry(false);
             setPlayerStatus('Connexion au flux…');
 
+            // Sur WebKit (Safari, iPhone, iPad) on privilégie la lecture HLS native :
+            // elle ne passe pas par XHR, donc elle ignore les règles CORS et suit les
+            // redirections que hls.js ne peut pas franchir.
+            if (video.canPlayType('application/vnd.apple.mpegurl')) {
+                video.src = FRENCH_STREAM_URL;
+                video.onloadedmetadata = () => {
+                    streamReady = true;
+                    autoRetries = 0;
+                    setPlayerStatus('Appuie sur Démarrer le direct.');
+                    if (playbackRequested) {
+                        video.play().catch(() => setPlayerStatus('Appuie sur Démarrer le direct.', true));
+                    }
+                };
+                video.onerror = handleFatalError;
+                return;
+            }
+
             if (window.Hls && window.Hls.isSupported()) {
                 hls = new window.Hls({
                     lowLatencyMode: false,
@@ -607,20 +624,6 @@
                 });
                 hls.loadSource(FRENCH_STREAM_URL);
                 hls.attachMedia(video);
-                return;
-            }
-
-            if (video.canPlayType('application/vnd.apple.mpegurl')) {
-                video.src = FRENCH_STREAM_URL;
-                video.onloadedmetadata = () => {
-                    streamReady = true;
-                    autoRetries = 0;
-                    setPlayerStatus('Appuie sur Démarrer le direct.');
-                    if (playbackRequested) {
-                        video.play().catch(() => setPlayerStatus('Appuie sur Démarrer le direct.', true));
-                    }
-                };
-                video.onerror = handleFatalError;
                 return;
             }
 
