@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#090807">
-    <meta name="description" content="UFC Fight Night : Prochazka contre Stirling en direct en français à partir de 16h, avec le chat des spectateurs.">
-    <title>MMK FIGHT — UFC Fight Night : Prochazka vs Stirling en direct</title>
+    <meta name="description" content="UFC Fight Night : Adesanya contre Magomedov en direct en français samedi 5 décembre, avec le chat des spectateurs.">
+    <title>MMK FIGHT — UFC Fight Night : Adesanya vs Magomedov en direct</title>
     <link rel="canonical" href="https://mmkfight.pages.dev/">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090807'/%3E%3Ctext x='32' y='41' font-family='Helvetica,Arial,sans-serif' font-size='23' font-weight='bold' text-anchor='middle' fill='%23e1b23e'%3EMMK%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -14,11 +14,11 @@
     <meta property="og:site_name" content="MMK Fight">
     <meta property="og:locale" content="fr_FR">
     <meta property="og:url" content="https://mmkfight.pages.dev/">
-    <meta property="og:title" content="UFC Fight Night : Prochazka vs Stirling en direct">
-    <meta property="og:description" content="Le direct en français à partir de 16h, avec le chat des spectateurs.">
+    <meta property="og:title" content="UFC Fight Night : Adesanya vs Magomedov en direct">
+    <meta property="og:description" content="Samedi 5 décembre, à partir de 16h, avec le chat des spectateurs.">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="UFC Fight Night : Prochazka vs Stirling en direct">
-    <meta name="twitter:description" content="Le direct en français à partir de 16h, avec le chat des spectateurs.">
+    <meta name="twitter:title" content="UFC Fight Night : Adesanya vs Magomedov en direct">
+    <meta name="twitter:description" content="Samedi 5 décembre, à partir de 16h, avec le chat des spectateurs.">
     <style>
         :root {
             color-scheme: dark;
@@ -415,9 +415,9 @@
 
         <main id="top">
             <section class="event-banner" aria-labelledby="event-title">
-                <p class="eyebrow">UFC Fight Night · Qatar</p>
-                <h1 id="event-title">Prochazka vs Stirling</h1>
-                <p class="event-meta">Top 5 des mi-lourds · direct à partir de 16h00</p>
+                <p class="eyebrow">UFC Fight Night · Riyadh</p>
+                <h1 id="event-title">Adesanya vs Magomedov</h1>
+                <p class="event-meta">Samedi 5 décembre · préliminaires à 16h00, carte principale à 19h00</p>
             </section>
 
             <section class="player-container" id="playerContainer" aria-label="Lecteur vidéo">
@@ -453,7 +453,7 @@
                     <div class="stream-gate" id="streamGate" hidden>
                         <p class="gate-label">Le direct commence dans</p>
                         <p class="gate-clock" id="gateClock">--:--:--</p>
-                        <p class="gate-note">Ouverture automatique à 16h00.</p>
+                        <p class="gate-note">Ouverture automatique le samedi 5 décembre à 16h00.</p>
                     </div>
                 </div>
             </section>
@@ -491,7 +491,7 @@
         </main>
 
         <footer class="site-footer">
-            <p>UFC Fight Night : Prochazka vs Stirling — diffusion en français.</p>
+            <p>UFC Fight Night : Adesanya vs Magomedov — diffusion en français.</p>
             <p>Site indépendant, non affilié à l’UFC. Le flux vidéo est fourni par le diffuseur de l’événement.</p>
         </footer>
     </div>
@@ -500,7 +500,10 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
         const FRENCH_STREAM_URL = "https://jmp2.uk/plu-5ff8c708653d080007361b14.m3u8";
-        const STREAM_START_HOUR = 16;
+        // Coup d'envoi des premiers combats, donné en heure de Paris : samedi
+        // 5 décembre 2026 à 16h00. La date est absolue, donc identique pour tous
+        // les visiteurs quel que soit le fuseau horaire de leur appareil.
+        const STREAM_START_AT = '2026-12-05T16:00:00+01:00';
         // À renseigner avec l’URL du projet Supabase et sa clé anon/publishable publique.
         // Ne jamais mettre la clé service_role dans le code du site.
         const SUPABASE_URL = "https://jyvnqqqycjnvdnsnwtfq.supabase.co";
@@ -660,17 +663,17 @@
         let streamOpen = false;
 
         function streamStartTime() {
-            const start = new Date();
-            start.setHours(STREAM_START_HOUR, 0, 0, 0);
-            return start.getTime();
+            return new Date(STREAM_START_AT).getTime();
         }
 
         function formatCountdown(remaining) {
             const total = Math.max(0, Math.floor(remaining / 1000));
-            const hours = Math.floor(total / 3600);
+            const days = Math.floor(total / 86400);
+            const hours = Math.floor((total % 86400) / 3600);
             const minutes = Math.floor((total % 3600) / 60);
             const seconds = total % 60;
-            return [hours, minutes, seconds].map((value) => String(value).padStart(2, '0')).join(':');
+            const clock = [hours, minutes, seconds].map((value) => String(value).padStart(2, '0')).join(':');
+            return days > 0 ? `${days} j ${clock}` : clock;
         }
 
         function openStreamGate() {
@@ -883,8 +886,11 @@
 
         function isMissingTable(error) {
             if (!error) return false;
-            if (error.code === '42P01') return true;
-            return /does not exist|n’existe pas|n'existe pas/i.test(error.message || '');
+            // 42P01 : PostgreSQL signale que la relation n'existe pas.
+            // PGRST205 : PostgREST ne trouve pas la table dans son cache de schéma,
+            // c'est le code que renvoie Supabase tant que le script SQL n'a pas été lancé.
+            if (error.code === '42P01' || error.code === 'PGRST205') return true;
+            return /does not exist|could not find the table|schema cache|n’existe pas|n'existe pas/i.test(error.message || '');
         }
 
         function startBroadcastChat(client) {
