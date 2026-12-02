@@ -4,8 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#090807">
-    <meta name="description" content="ARES 45 : Zebo contre Baki II. Carte des combats et chat en direct.">
-    <title>MMK FIGHT — ARES 45 : Zebo vs Baki II</title>
+    <meta name="description" content="UFC Fight Night : Prochazka contre Stirling en direct en français à partir de 16h, avec le chat des spectateurs.">
+    <title>MMK FIGHT — UFC Fight Night : Prochazka vs Stirling en direct</title>
+    <link rel="canonical" href="https://mmkfight.pages.dev/">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090807'/%3E%3Ctext x='32' y='41' font-family='Helvetica,Arial,sans-serif' font-size='23' font-weight='bold' text-anchor='middle' fill='%23e1b23e'%3EMMK%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://jyvnqqqycjnvdnsnwtfq.supabase.co" crossorigin>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="MMK Fight">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:url" content="https://mmkfight.pages.dev/">
+    <meta property="og:title" content="UFC Fight Night : Prochazka vs Stirling en direct">
+    <meta property="og:description" content="Le direct en français à partir de 16h, avec le chat des spectateurs.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="UFC Fight Night : Prochazka vs Stirling en direct">
+    <meta name="twitter:description" content="Le direct en français à partir de 16h, avec le chat des spectateurs.">
     <style>
         :root {
             color-scheme: dark;
@@ -150,8 +163,9 @@
             .play-button-icon { width: 32px; height: 32px; }
         }
         :focus-visible { outline: 3px solid var(--accent-bright); outline-offset: 3px; }
-        .poster-section { margin-top: 22px; text-align: center; }
-        .poster-section h2, .chat-section h2 {
+        .event-meta { margin: 10px 0 0; color: var(--muted); font-size: .85rem; }
+        .support-section { margin-top: 22px; }
+        .support-section h2, .chat-section h2 {
             margin: 0;
             padding-left: 11px;
             border-left: 3px solid var(--accent);
@@ -161,16 +175,76 @@
             text-align: left;
             text-transform: uppercase;
         }
-        .poster-section h2 { margin-bottom: 14px; }
-        .fight-poster {
-            display: block;
-            width: min(100%, 760px);
-            height: auto;
-            margin: 0 auto;
+        .support-section h2 { margin-bottom: 14px; }
+        .support-card {
+            padding: 22px 20px;
             border: 1px solid var(--border);
-            border-radius: 10px;
-            box-shadow: 0 20px 55px rgba(0, 0, 0, .4);
+            border-radius: 12px;
+            background: linear-gradient(160deg, #1d1812, var(--panel));
+            text-align: center;
         }
+        .support-lead {
+            max-width: 48ch;
+            margin: 0 auto 14px;
+            color: var(--muted);
+            font-size: .88rem;
+            line-height: 1.55;
+        }
+        .iban {
+            margin: 0 0 6px;
+            color: var(--accent-bright);
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: clamp(.92rem, 3.6vw, 1.15rem);
+            font-weight: 700;
+            letter-spacing: .06em;
+            overflow-wrap: anywhere;
+            user-select: all;
+        }
+        .copy-button {
+            min-height: 40px;
+            margin: 6px 0 8px;
+            padding: 8px 18px;
+            border: 1px solid rgba(225, 178, 62, .5);
+            border-radius: 999px;
+            background: rgba(225, 178, 62, .12);
+            color: var(--accent-bright);
+            cursor: pointer;
+            font-size: .82rem;
+            font-weight: 800;
+        }
+        .copy-button:hover { background: rgba(225, 178, 62, .2); }
+        .support-note { margin: 0; color: var(--muted); font-size: .74rem; }
+        .stream-gate {
+            position: absolute;
+            z-index: 3;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 20px;
+            background: radial-gradient(ellipse at 50% 32%, #241d13, #060505 72%);
+            text-align: center;
+        }
+        .stream-gate[hidden] { display: none; }
+        .gate-label {
+            margin: 0;
+            color: var(--muted);
+            font-size: .74rem;
+            font-weight: 800;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+        }
+        .gate-clock {
+            margin: 4px 0 2px;
+            color: var(--accent-bright);
+            font-size: clamp(1.9rem, 7vw, 3rem);
+            font-variant-numeric: tabular-nums;
+            font-weight: 850;
+            letter-spacing: -.02em;
+        }
+        .gate-note { margin: 0; color: var(--muted); font-size: .76rem; }
         .chat-section {
             margin-top: 22px;
             padding: 20px;
@@ -257,6 +331,76 @@
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
         }
+        .player-toolbar {
+            position: absolute;
+            z-index: 2;
+            top: 12px;
+            right: 12px;
+            display: flex;
+            gap: 8px;
+        }
+        .icon-button {
+            display: grid;
+            width: 38px;
+            height: 38px;
+            place-items: center;
+            padding: 0;
+            border: 1px solid rgba(255, 255, 255, .16);
+            border-radius: 50%;
+            background: rgba(0, 0, 0, .62);
+            color: #fff;
+            cursor: pointer;
+            transition: background .18s ease, border-color .18s ease;
+        }
+        .icon-button:hover { background: rgba(0, 0, 0, .84); border-color: rgba(255, 255, 255, .32); }
+        .icon-button svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .player-status.is-error { border-color: rgba(225, 75, 66, .55); color: #ffc4be; }
+        .retry-button {
+            position: absolute;
+            z-index: 2;
+            top: calc(50% + 52px);
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 9px 18px;
+            border: 1px solid rgba(255, 255, 255, .22);
+            border-radius: 999px;
+            background: rgba(0, 0, 0, .72);
+            color: var(--text);
+            cursor: pointer;
+            font-size: .82rem;
+            font-weight: 750;
+            white-space: nowrap;
+        }
+        .retry-button:hover { border-color: var(--accent); color: var(--accent-bright); }
+        .play-button[hidden], .retry-button[hidden], .icon-button svg[hidden] { display: none; }
+        .player-container:fullscreen {
+            display: grid;
+            place-items: center;
+            border: 0;
+            border-radius: 0;
+        }
+        .player-container:fullscreen .video-wrapper { width: 100%; height: 100%; aspect-ratio: auto; }
+        .licence-note { margin: 14px 0 0; color: var(--muted); font-size: .75rem; text-align: center; }
+        .site-footer {
+            margin-top: 34px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: .74rem;
+            line-height: 1.6;
+            text-align: center;
+        }
+        .site-footer p { margin: 0 0 4px; }
+        .site-footer a { color: var(--accent); text-decoration: none; }
+        .site-footer a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
@@ -271,28 +415,59 @@
 
         <main id="top">
             <section class="event-banner" aria-labelledby="event-title">
-                <p class="eyebrow">ARES Fighting Championship · ARES 45</p>
-                <h1 id="event-title">Zebo vs Baki II</h1>
+                <p class="eyebrow">UFC Fight Night · Qatar</p>
+                <h1 id="event-title">Prochazka vs Stirling</h1>
+                <p class="event-meta">Top 5 des mi-lourds · direct à partir de 16h00</p>
             </section>
 
-            <section class="player-container" aria-label="Lecteur vidéo">
+            <section class="player-container" id="playerContainer" aria-label="Lecteur vidéo">
                 <div class="video-wrapper">
                     <video id="videoPlayer" playsinline preload="metadata" aria-label="Flux vidéo français de l’événement"></video>
-                    <div class="player-status" id="playerStatus" role="status" aria-live="polite">Préparation du lecteur…</div>
+                    <div class="player-status" id="playerStatus" role="status" aria-live="polite">Appuie sur Démarrer le direct.</div>
+                    <div class="player-toolbar">
+                        <button class="icon-button" id="muteButton" type="button" aria-label="Couper le son" aria-pressed="false">
+                            <svg id="volumeIcon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 9h3l4-3.5v13L7 15H4z"/>
+                                <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+                                <path d="M18.2 6a8.5 8.5 0 0 1 0 12"/>
+                            </svg>
+                            <svg id="mutedIcon" viewBox="0 0 24 24" aria-hidden="true" hidden>
+                                <path d="M4 9h3l4-3.5v13L7 15H4z"/>
+                                <path d="M16 9.5l5 5M21 9.5l-5 5"/>
+                            </svg>
+                        </button>
+                        <button class="icon-button" id="fullscreenButton" type="button" aria-label="Passer en plein écran">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 9V4h5"/>
+                                <path d="M20 9V4h-5"/>
+                                <path d="M4 15v5h5"/>
+                                <path d="M20 15v5h-5"/>
+                            </svg>
+                        </button>
+                    </div>
                     <button class="play-button" id="playButton" type="button" aria-label="Démarrer le direct">
                         <span class="play-button-icon" id="playButtonIcon" aria-hidden="true">▶</span>
                         <span id="playButtonLabel">Démarrer le direct</span>
                     </button>
+                    <button class="retry-button" id="retryButton" type="button" hidden>Réessayer</button>
+                    <div class="stream-gate" id="streamGate" hidden>
+                        <p class="gate-label">Le direct commence dans</p>
+                        <p class="gate-clock" id="gateClock">--:--:--</p>
+                        <p class="gate-note">Ouverture automatique à 16h00.</p>
+                    </div>
                 </div>
             </section>
+            <noscript>
+                <p class="licence-note">Le direct et le chat nécessitent JavaScript. Active-le pour les utiliser.</p>
+            </noscript>
 
             <section class="chat-section" aria-labelledby="chat-title">
                 <div class="section-heading">
                     <h2 id="chat-title">Chat en direct</h2>
-                    <span class="chat-status" id="chatStatus" role="status" aria-live="polite">Connexion à configurer</span>
+                    <span class="chat-status" id="chatStatus" role="status" aria-live="polite">Connexion…</span>
                 </div>
                 <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-relevant="additions text">
-                    <p class="chat-placeholder" id="chatPlaceholder">Le chat partagé sera disponible après la configuration du serveur.</p>
+                    <p class="chat-placeholder" id="chatPlaceholder">Connexion au chat…</p>
                 </div>
                 <form class="chat-form" id="chatForm">
                     <label class="sr-only" for="chatUsername">Ton pseudo</label>
@@ -304,27 +479,47 @@
                 <p class="chat-note">Les messages sont visibles par les visiteurs connectés. N’indique pas d’informations personnelles.</p>
             </section>
 
-            <section class="poster-section" aria-labelledby="poster-title">
-                <h2 id="poster-title" class="sr-only">Carte complète ARES 45</h2>
-                <img class="fight-poster" src="ares45-carte.jpg" alt="Affiche complète de la carte ARES 45 : Zebo contre Baki II, combats principaux et préliminaires" width="1638" height="2048" loading="lazy">
+            <section class="support-section" aria-labelledby="support-title">
+                <h2 id="support-title">Soutenir le site</h2>
+                <div class="support-card">
+                    <p class="support-lead">Le site reste gratuit et sans publicité. Un don aide à payer l’hébergement et la bande passante du direct, et permet de le garder en ligne.</p>
+                    <p class="iban" id="ibanValue">FR76 4061 8805 2200 0408 8378 609</p>
+                    <button class="copy-button" id="copyIban" type="button">Copier l’IBAN</button>
+                    <p class="support-note">Virement SEPA — merci pour le soutien.</p>
+                </div>
             </section>
         </main>
+
+        <footer class="site-footer">
+            <p>UFC Fight Night : Prochazka vs Stirling — diffusion en français.</p>
+            <p>Site indépendant, non affilié à l’UFC. Le flux vidéo est fourni par le diffuseur de l’événement.</p>
+        </footer>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
-        const FRENCH_STREAM_URL = "https://cf.leptisdigital.xyz/live/cf0a8b6e7f/0ce031848b/1686961.m3u8";
+        const FRENCH_STREAM_URL = "https://cf.leptisdigital.xyz/live/cf0a8b6e7f/0ce031848b/439513.m3u8";
+        const STREAM_START_HOUR = 16;
         // À renseigner avec l’URL du projet Supabase et sa clé anon/publishable publique.
         // Ne jamais mettre la clé service_role dans le code du site.
         const SUPABASE_URL = "https://jyvnqqqycjnvdnsnwtfq.supabase.co";
         const SUPABASE_ANON_KEY = "sb_publishable_AV9vlzpS0JIp9vHsztytCg_QAOAx8xz";
+        const CHAT_TABLE = "chat_messages";
+        const MAX_AUTO_RETRIES = 5;
+        const MIN_SEND_INTERVAL = 2000;
 
+        const playerContainer = document.getElementById('playerContainer');
         const video = document.getElementById('videoPlayer');
         const playerStatus = document.getElementById('playerStatus');
         const playButton = document.getElementById('playButton');
         const playButtonIcon = document.getElementById('playButtonIcon');
         const playButtonLabel = document.getElementById('playButtonLabel');
+        const retryButton = document.getElementById('retryButton');
+        const muteButton = document.getElementById('muteButton');
+        const volumeIcon = document.getElementById('volumeIcon');
+        const mutedIcon = document.getElementById('mutedIcon');
+        const fullscreenButton = document.getElementById('fullscreenButton');
         const visitorCount = document.getElementById('visitorCount');
         const chatStatus = document.getElementById('chatStatus');
         const chatMessages = document.getElementById('chatMessages');
@@ -333,73 +528,215 @@
         const chatUsername = document.getElementById('chatUsername');
         const chatMessage = document.getElementById('chatMessage');
         const chatSend = document.getElementById('chatSend');
+        const streamGate = document.getElementById('streamGate');
+        const gateClock = document.getElementById('gateClock');
+        const ibanValue = document.getElementById('ibanValue');
+        const copyIban = document.getElementById('copyIban');
+
+        /* ---------- Lecteur vidéo ---------- */
+
         let hls = null;
-
-        function setPlayerStatus(message) {
-            playerStatus.textContent = message;
-        }
-
+        let started = false;
         let streamReady = false;
         let playbackRequested = false;
+        let autoRetries = 0;
+        let retryTimer = null;
+        let mediaRecovered = false;
 
-        function playFrenchStream() {
+        function setPlayerStatus(message, isError = false) {
+            playerStatus.textContent = message;
+            playerStatus.classList.toggle('is-error', Boolean(isError));
+        }
+
+        function showRetry(show) {
+            retryButton.hidden = !show;
+            playButton.hidden = show;
+        }
+
+        function clearRetryTimer() {
+            if (retryTimer !== null) {
+                window.clearTimeout(retryTimer);
+                retryTimer = null;
+            }
+        }
+
+        function startPlayer() {
+            clearRetryTimer();
+            started = true;
             streamReady = false;
+            mediaRecovered = false;
             if (hls) {
                 hls.destroy();
                 hls = null;
             }
             video.pause();
             video.removeAttribute('src');
+            video.onerror = null;
             video.load();
+            showRetry(false);
             setPlayerStatus('Connexion au flux…');
 
-            if (window.Hls && Hls.isSupported()) {
-                hls = new Hls();
-                hls.on(Hls.Events.MANIFEST_PARSED, () => {
+            if (window.Hls && window.Hls.isSupported()) {
+                hls = new window.Hls({
+                    lowLatencyMode: false,
+                    liveSyncDurationCount: 3,
+                    backBufferLength: 60,
+                    manifestLoadingMaxRetry: 2,
+                    levelLoadingMaxRetry: 2,
+                    fragLoadingMaxRetry: 4,
+                    manifestLoadingRetryDelay: 1500,
+                    levelLoadingRetryDelay: 1500
+                });
+                hls.on(window.Hls.Events.MANIFEST_PARSED, () => {
                     streamReady = true;
+                    autoRetries = 0;
                     setPlayerStatus('Appuie sur Démarrer le direct.');
                     if (playbackRequested) {
-                        video.play().catch(() => setPlayerStatus('Appuie sur Démarrer le direct.'));
+                        video.play().catch(() => setPlayerStatus('Appuie sur Démarrer le direct.', true));
                     }
                 });
-                hls.on(Hls.Events.ERROR, (_event, data) => {
-                    if (data.fatal) {
-                        streamReady = false;
-                        setPlayerStatus('Le flux est indisponible. Réessaie plus tard.');
+                hls.on(window.Hls.Events.ERROR, (_event, data) => {
+                    if (!data.fatal) return;
+                    if (data.type === window.Hls.ErrorTypes.MEDIA_ERROR && !mediaRecovered) {
+                        mediaRecovered = true;
+                        setPlayerStatus('Reprise de la lecture…');
+                        hls.recoverMediaError();
+                        return;
                     }
+                    handleFatalError();
                 });
                 hls.loadSource(FRENCH_STREAM_URL);
                 hls.attachMedia(video);
-            } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+                return;
+            }
+
+            if (video.canPlayType('application/vnd.apple.mpegurl')) {
                 video.src = FRENCH_STREAM_URL;
                 video.onloadedmetadata = () => {
                     streamReady = true;
+                    autoRetries = 0;
                     setPlayerStatus('Appuie sur Démarrer le direct.');
                     if (playbackRequested) {
-                        video.play().catch(() => setPlayerStatus('Appuie sur Démarrer le direct.'));
+                        video.play().catch(() => setPlayerStatus('Appuie sur Démarrer le direct.', true));
                     }
                 };
-                video.onerror = () => {
-                    streamReady = false;
-                    setPlayerStatus('Le flux est indisponible. Réessaie plus tard.');
-                };
-            } else {
-                setPlayerStatus('La lecture HLS n’est pas prise en charge par ce navigateur.');
+                video.onerror = handleFatalError;
+                return;
+            }
+
+            showRetry(false);
+            setPlayerStatus('La lecture HLS n’est pas prise en charge par ce navigateur.', true);
+        }
+
+        function handleFatalError() {
+            streamReady = false;
+            if (autoRetries >= MAX_AUTO_RETRIES) {
+                setPlayerStatus('Le direct est momentanément indisponible.', true);
+                showRetry(true);
+                return;
+            }
+            autoRetries += 1;
+            const delay = Math.min(20, autoRetries * 4);
+            setPlayerStatus(`Reconnexion au direct dans ${delay} s…`, true);
+            clearRetryTimer();
+            retryTimer = window.setTimeout(startPlayer, delay * 1000);
+        }
+
+        function jumpToLiveEdge() {
+            if (!hls) return;
+            if (Number.isFinite(hls.liveSyncPosition)) {
+                video.currentTime = hls.liveSyncPosition;
+            } else if (video.buffered.length) {
+                video.currentTime = video.buffered.end(video.buffered.length - 1);
             }
         }
 
+        /* ---------- Compte à rebours avant le direct ---------- */
+
+        let gateInterval = null;
+        let streamOpen = false;
+
+        function streamStartTime() {
+            const start = new Date();
+            start.setHours(STREAM_START_HOUR, 0, 0, 0);
+            return start.getTime();
+        }
+
+        function formatCountdown(remaining) {
+            const total = Math.max(0, Math.floor(remaining / 1000));
+            const hours = Math.floor(total / 3600);
+            const minutes = Math.floor((total % 3600) / 60);
+            const seconds = total % 60;
+            return [hours, minutes, seconds].map((value) => String(value).padStart(2, '0')).join(':');
+        }
+
+        function openStreamGate() {
+            streamOpen = true;
+            if (gateInterval !== null) {
+                window.clearInterval(gateInterval);
+                gateInterval = null;
+            }
+            if (!streamGate.hidden) {
+                streamGate.hidden = true;
+                playButton.hidden = false;
+                setPlayerStatus('Le direct est ouvert. Appuie sur Démarrer.');
+            }
+        }
+
+        function updateStreamGate() {
+            const remaining = streamStartTime() - Date.now();
+            if (remaining <= 0) {
+                openStreamGate();
+                return;
+            }
+            gateClock.textContent = formatCountdown(remaining);
+            if (streamGate.hidden) {
+                streamGate.hidden = false;
+                playButton.hidden = true;
+            }
+        }
+
+        function initStreamGate() {
+            updateStreamGate();
+            if (!streamOpen) gateInterval = window.setInterval(updateStreamGate, 1000);
+        }
+
+        copyIban.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(ibanValue.textContent.replace(/\s/g, ''));
+                copyIban.textContent = 'IBAN copié';
+            } catch (_error) {
+                copyIban.textContent = 'Sélectionne l’IBAN à la main';
+            }
+            window.setTimeout(() => { copyIban.textContent = 'Copier l’IBAN'; }, 2500);
+        });
+
         playButton.addEventListener('click', () => {
+            if (!streamOpen) return;
+            if (!started) {
+                playbackRequested = true;
+                startPlayer();
+                return;
+            }
             if (video.paused) {
                 playbackRequested = true;
                 if (streamReady) {
-                    video.play().catch(() => setPlayerStatus('Le flux ne peut pas démarrer.'));
+                    if (hls) hls.startLoad(-1);
+                    video.play().catch(() => setPlayerStatus('Le flux ne peut pas démarrer. Réessaie.', true));
                 } else {
-                    setPlayerStatus('Le flux n’est pas prêt. Réessaie dans un instant.');
+                    setPlayerStatus('Reconnexion au direct en cours…');
                 }
                 return;
             }
             playbackRequested = false;
             video.pause();
+            if (hls) hls.stopLoad();
+        });
+
+        retryButton.addEventListener('click', () => {
+            autoRetries = 0;
+            playbackRequested = true;
+            startPlayer();
         });
 
         video.addEventListener('playing', () => {
@@ -413,10 +750,64 @@
             playButtonLabel.textContent = 'Démarrer le direct';
             playButton.setAttribute('aria-label', 'Démarrer le direct');
         });
+        video.addEventListener('waiting', () => {
+            if (playbackRequested && !video.paused) setPlayerStatus('Mise en mémoire tampon…');
+        });
+
+        function syncMuteButton() {
+            volumeIcon.toggleAttribute('hidden', video.muted);
+            mutedIcon.toggleAttribute('hidden', !video.muted);
+            muteButton.setAttribute('aria-pressed', String(video.muted));
+            muteButton.setAttribute('aria-label', video.muted ? 'Rétablir le son' : 'Couper le son');
+        }
+
+        muteButton.addEventListener('click', () => {
+            video.muted = !video.muted;
+            syncMuteButton();
+        });
+        video.addEventListener('volumechange', syncMuteButton);
+        syncMuteButton();
+
+        fullscreenButton.addEventListener('click', async () => {
+            if (document.fullscreenElement) {
+                if (document.exitFullscreen) await document.exitFullscreen();
+                return;
+            }
+            try {
+                if (playerContainer.requestFullscreen) {
+                    await playerContainer.requestFullscreen();
+                } else if (video.webkitEnterFullscreen) {
+                    video.webkitEnterFullscreen();
+                }
+            } catch (_error) {
+                setPlayerStatus('Le plein écran n’est pas disponible sur ce navigateur.', true);
+            }
+        });
+
+        document.addEventListener('fullscreenchange', () => {
+            const active = Boolean(document.fullscreenElement);
+            fullscreenButton.setAttribute('aria-label', active ? 'Quitter le plein écran' : 'Passer en plein écran');
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState !== 'visible') return;
+            if (!playbackRequested || video.paused) return;
+            jumpToLiveEdge();
+        });
+
+        /* ---------- Chat ---------- */
+
+        const renderedMessageIds = new Set();
+        let chatReady = false;
+        let lastSentAt = 0;
 
         function appendChatMessage(message) {
             if (!message || typeof message.text !== 'string' || typeof message.username !== 'string') return;
-            chatPlaceholder?.remove();
+            if (message.id && renderedMessageIds.has(message.id)) return;
+            if (message.id) renderedMessageIds.add(message.id);
+
+            const stickToBottom = chatMessages.scrollHeight - chatMessages.scrollTop - chatMessages.clientHeight < 80;
+            if (chatPlaceholder.isConnected) chatPlaceholder.remove();
 
             const item = document.createElement('article');
             item.className = 'chat-message';
@@ -438,10 +829,163 @@
             item.append(header, text);
             chatMessages.append(item);
             while (chatMessages.children.length > 100) chatMessages.firstElementChild.remove();
-            chatMessages.scrollTop = chatMessages.scrollHeight;
+            if (stickToBottom) chatMessages.scrollTop = chatMessages.scrollHeight;
         }
 
-        function configureRealtime() {
+        function toMessage(row) {
+            if (!row) return null;
+            return {
+                id: row.id === undefined || row.id === null ? undefined : String(row.id),
+                username: typeof row.username === 'string' ? row.username : '',
+                text: typeof row.text === 'string' ? row.text : '',
+                sentAt: typeof row.created_at === 'string' ? row.created_at : new Date().toISOString()
+            };
+        }
+
+        function enableChatForm() {
+            chatReady = true;
+            chatStatus.textContent = 'Connecté';
+            if (chatPlaceholder.isConnected) chatPlaceholder.textContent = 'Aucun message pour l’instant. Lance la discussion.';
+            chatUsername.disabled = false;
+            chatMessage.disabled = false;
+            chatSend.disabled = false;
+        }
+
+        function bindChatForm(sendMessage) {
+            chatForm.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                if (!chatReady) return;
+                const username = chatUsername.value.trim().slice(0, 24);
+                const text = chatMessage.value.trim().slice(0, 300);
+                if (!username || !text) return;
+                const now = Date.now();
+                if (now - lastSentAt < MIN_SEND_INTERVAL) {
+                    chatStatus.textContent = 'Un message toutes les 2 secondes.';
+                    return;
+                }
+                lastSentAt = now;
+                chatSend.disabled = true;
+                try {
+                    await sendMessage({ username, text, sentAt: new Date().toISOString() });
+                    chatMessage.value = '';
+                    chatStatus.textContent = 'Connecté';
+                } catch (_error) {
+                    chatStatus.textContent = 'Message non envoyé';
+                } finally {
+                    chatSend.disabled = false;
+                    chatMessage.focus();
+                }
+            });
+        }
+
+        function isMissingTable(error) {
+            if (!error) return false;
+            if (error.code === '42P01') return true;
+            return /does not exist|n’existe pas|n'existe pas/i.test(error.message || '');
+        }
+
+        function startBroadcastChat(client) {
+            const chatChannel = client.channel('mmkfight-public-chat', { config: { broadcast: { self: false } } });
+            chatChannel.on('broadcast', { event: 'message' }, ({ payload }) => appendChatMessage(payload));
+            chatChannel.subscribe((status) => {
+                if (status === 'SUBSCRIBED') {
+                    enableChatForm();
+                } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+                    chatStatus.textContent = 'Connexion impossible';
+                }
+            });
+
+            bindChatForm(async (message) => {
+                const id = window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+                const payload = { ...message, id };
+                const result = await chatChannel.send({ type: 'broadcast', event: 'message', payload });
+                if (result !== 'ok') throw new Error('Échec de l’envoi');
+                appendChatMessage(payload);
+            });
+        }
+
+        async function startChat(client) {
+            const probe = await client.from(CHAT_TABLE).select('id').limit(1);
+
+            if (probe.error) {
+                if (isMissingTable(probe.error)) {
+                    startBroadcastChat(client);
+                } else {
+                    chatStatus.textContent = 'Connexion impossible';
+                }
+                return;
+            }
+
+            const history = await client
+                .from(CHAT_TABLE)
+                .select('id, username, text, created_at')
+                .order('created_at', { ascending: false })
+                .limit(50);
+
+            if (history.error) {
+                chatStatus.textContent = 'Connexion impossible';
+                return;
+            }
+
+            history.data.slice().reverse().forEach((row) => appendChatMessage(toMessage(row)));
+
+            client
+                .channel('mmkfight-chat-rows')
+                .on('postgres_changes', { event: 'INSERT', schema: 'public', table: CHAT_TABLE }, (payload) => {
+                    appendChatMessage(toMessage(payload.new));
+                })
+                .subscribe((status) => {
+                    if (status === 'SUBSCRIBED') {
+                        enableChatForm();
+                    } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+                        chatStatus.textContent = 'Connexion impossible';
+                    }
+                });
+
+            bindChatForm(async (message) => {
+                const { data, error } = await client
+                    .from(CHAT_TABLE)
+                    .insert({ username: message.username, text: message.text })
+                    .select('id, username, text, created_at')
+                    .single();
+                if (error) throw error;
+                appendChatMessage(toMessage(data));
+            });
+        }
+
+        function startPresence(client) {
+            const visitorId = window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+            const visitorChannel = client.channel('mmkfight-visitors', { config: { presence: { key: visitorId } } });
+            let visitorSubscribed = false;
+
+            function updateVisitorCount() {
+                const presence = visitorChannel.presenceState();
+                const count = Object.values(presence).reduce((total, visitors) => total + visitors.length, 0);
+                visitorCount.textContent = `${count} ${count === 1 ? 'personne' : 'personnes'} en direct`;
+            }
+
+            visitorChannel.on('presence', { event: 'sync' }, updateVisitorCount).subscribe(async (status) => {
+                if (status === 'SUBSCRIBED') {
+                    visitorSubscribed = true;
+                    try {
+                        await visitorChannel.track({ online_at: new Date().toISOString() });
+                    } catch (_error) {
+                        visitorCount.textContent = 'Compteur indisponible';
+                    }
+                    updateVisitorCount();
+                } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+                    visitorCount.textContent = 'Compteur indisponible';
+                }
+            });
+
+            window.setInterval(() => {
+                if (!visitorSubscribed) return;
+                visitorChannel.track({ online_at: new Date().toISOString() }).catch(() => {});
+                updateVisitorCount();
+            }, 50000);
+        }
+
+        async function configureRealtime() {
             const configured = SUPABASE_URL.startsWith('https://') && SUPABASE_ANON_KEY.length > 20;
             if (!configured) {
                 visitorCount.textContent = 'Compteur à configurer';
@@ -454,69 +998,18 @@
                 return;
             }
 
+            chatStatus.textContent = 'Connexion…';
             const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-            const visitorId = window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-            const visitorChannel = client.channel('ares45-visitors', { config: { presence: { key: visitorId } } });
-            let visitorSubscribed = false;
-
-            function updateVisitorCount() {
-                const presence = visitorChannel.presenceState();
-                const count = Object.values(presence).reduce((total, visitors) => total + visitors.length, 0);
-                visitorCount.textContent = `${count} ${count === 1 ? 'personne' : 'personnes'} en direct`;
-            }
-
-            visitorChannel.on('presence', { event: 'sync' }, updateVisitorCount).subscribe(async (status) => {
-                if (status === 'SUBSCRIBED') {
-                    visitorSubscribed = true;
-                    await visitorChannel.track({ online_at: new Date().toISOString() });
-                    updateVisitorCount();
-                } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
-                    visitorCount.textContent = 'Compteur indisponible';
-                }
-            });
-            window.setInterval(async () => {
-                if (!visitorSubscribed) return;
-                await visitorChannel.track({ online_at: new Date().toISOString() });
-                updateVisitorCount();
-            }, 50000);
-
-            const chatChannel = client.channel('ares45-public-chat', { config: { broadcast: { self: false } } });
-            chatChannel.on('broadcast', { event: 'message' }, ({ payload }) => appendChatMessage(payload));
-            chatChannel.subscribe((status) => {
-                if (status === 'SUBSCRIBED') {
-                    chatStatus.textContent = 'Connecté';
-                    chatUsername.disabled = false;
-                    chatMessage.disabled = false;
-                    chatSend.disabled = false;
-                } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
-                    chatStatus.textContent = 'Connexion impossible';
-                }
-            });
-
-            chatForm.addEventListener('submit', async (event) => {
-                event.preventDefault();
-                const username = chatUsername.value.trim();
-                const text = chatMessage.value.trim();
-                if (!username || !text) return;
-                chatSend.disabled = true;
-                try {
-                    const message = { username: username.slice(0, 24), text: text.slice(0, 300), sentAt: new Date().toISOString() };
-                    const result = await chatChannel.send({ type: 'broadcast', event: 'message', payload: message });
-                    if (result !== 'ok') throw new Error('Échec de l’envoi');
-                    appendChatMessage(message);
-                    chatMessage.value = '';
-                    chatStatus.textContent = 'Connecté';
-                } catch (_error) {
-                    chatStatus.textContent = 'Message non envoyé';
-                } finally {
-                    chatSend.disabled = false;
-                    chatMessage.focus();
-                }
-            });
+            startPresence(client);
+            await startChat(client);
         }
 
-        playFrenchStream();
-        configureRealtime();
+        initStreamGate();
+
+        configureRealtime().catch(() => {
+            visitorCount.textContent = 'Compteur indisponible';
+            chatStatus.textContent = 'Connexion impossible';
+        });
     </script>
 </body>
 </html>
