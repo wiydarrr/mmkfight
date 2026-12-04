@@ -500,10 +500,10 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
         const FRENCH_STREAM_URL = "https://jmp2.uk/plu-5ff8c708653d080007361b14.m3u8";
-        // Coup d'envoi des premiers combats, donné en heure de Paris : samedi
-        // 5 décembre 2026 à 16h00. La date est absolue, donc identique pour tous
-        // les visiteurs quel que soit le fuseau horaire de leur appareil.
-        const STREAM_START_AT = '2026-12-05T16:00:00+01:00';
+        // Compte à rebours désactivé : la date est dans le passé, donc le direct est
+        // accessible immédiatement. Pour le réactiver, remettre
+        // '2026-12-05T16:00:00+01:00' (samedi 5 décembre, 16h00 heure de Paris).
+        const STREAM_START_AT = '2020-01-01T00:00:00+01:00';
         // À renseigner avec l’URL du projet Supabase et sa clé anon/publishable publique.
         // Ne jamais mettre la clé service_role dans le code du site.
         const SUPABASE_URL = "https://jyvnqqqycjnvdnsnwtfq.supabase.co";
