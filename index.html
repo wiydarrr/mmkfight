@@ -148,6 +148,7 @@
         }
         .play-button:hover { transform: translate(-50%, -50%) scale(1.04); filter: brightness(1.06); }
         .play-button:active { transform: translate(-50%, -50%) scale(.98); }
+        .play-button:disabled { opacity: .55; cursor: not-allowed; filter: grayscale(.5); transform: translate(-50%, -50%); }
         .play-button-icon {
             display: grid;
             width: 36px;
@@ -516,6 +517,10 @@
         const CHAT_TABLE = "chat_messages";
         const MAX_AUTO_RETRIES = 5;
         const MIN_SEND_INTERVAL = 2000;
+        // Au-delà de MAX_VIEWERS personnes, les nouveaux arrivants ne peuvent plus lancer le direct.
+        // Le direct se rouvre quand on repasse sous REOPEN_VIEWERS (marge pour éviter les allers-retours).
+        const MAX_VIEWERS = 30;
+        const REOPEN_VIEWERS = 25;
 
         const playerContainer = document.getElementById('playerContainer');
         const video = document.getElementById('videoPlayer');
@@ -690,7 +695,7 @@
             if (!streamGate.hidden) {
                 streamGate.hidden = true;
                 playButton.hidden = false;
-                setPlayerStatus('Le direct est ouvert. Appuie sur Démarrer.');
+                applyRoomStatus();
             }
         }
 
@@ -704,6 +709,29 @@
             if (streamGate.hidden) {
                 streamGate.hidden = false;
                 playButton.hidden = true;
+            }
+        }
+
+        let roomFull = false;
+
+        // Passe en « complet » au-delà de MAX_VIEWERS, et ne rouvre qu'en dessous de REOPEN_VIEWERS.
+        function updateRoomState(count) {
+            if (!roomFull && count > MAX_VIEWERS) roomFull = true;
+            else if (roomFull && count < REOPEN_VIEWERS) roomFull = false;
+            applyRoomStatus();
+        }
+
+        // Ne touche qu'aux visiteurs qui n'ont pas encore lancé le direct : ceux qui regardent déjà continuent.
+        function applyRoomStatus() {
+            if (!streamOpen || started) return;
+            if (roomFull) {
+                playButton.disabled = true;
+                playButtonLabel.textContent = 'Direct complet';
+                setPlayerStatus(`Le direct est complet (plus de ${MAX_VIEWERS} personnes connectées). Reviens dans quelques minutes.`, true);
+            } else {
+                playButton.disabled = false;
+                playButtonLabel.textContent = 'Démarrer le direct';
+                setPlayerStatus('Le direct est ouvert. Appuie sur Démarrer.');
             }
         }
 
@@ -1001,6 +1029,7 @@
                 const presence = visitorChannel.presenceState();
                 const count = Object.values(presence).reduce((total, visitors) => total + visitors.length, 0);
                 visitorCount.textContent = `${count} ${count === 1 ? 'personne' : 'personnes'} en direct`;
+                updateRoomState(count);
             }
 
             visitorChannel.on('presence', { event: 'sync' }, updateVisitorCount).subscribe(async (status) => {
