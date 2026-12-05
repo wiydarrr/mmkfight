@@ -144,7 +144,7 @@
             cursor: pointer;
             font-size: .95rem;
             font-weight: 850;
-            transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+            transition: transform .18s ease, box-shadow .18s ease, filter .18s ease, opacity .3s ease;
         }
         .play-button:hover { transform: translate(-50%, -50%) scale(1.04); filter: brightness(1.06); }
         .play-button:active { transform: translate(-50%, -50%) scale(.98); }
@@ -338,6 +338,7 @@
             right: 12px;
             display: flex;
             gap: 8px;
+            transition: opacity .3s ease;
         }
         .icon-button {
             display: grid;
@@ -381,6 +382,10 @@
         }
         .retry-button:hover { border-color: var(--accent); color: var(--accent-bright); }
         .play-button[hidden], .retry-button[hidden], .icon-button svg[hidden] { display: none; }
+        .retry-button { transition: opacity .3s ease; }
+        .player-container.controls-hidden .player-toolbar,
+        .player-container.controls-hidden .play-button,
+        .player-container.controls-hidden .retry-button { opacity: 0; pointer-events: none; }
         .player-container:fullscreen {
             display: grid;
             place-items: center;
@@ -747,25 +752,42 @@
 
         video.addEventListener('playing', () => {
             setPlayerStatus('Lecture en cours.');
-            playButton.hidden = true;
             playButtonIcon.textContent = 'Ⅱ';
             playButtonLabel.textContent = 'Mettre en pause';
             playButton.setAttribute('aria-label', 'Mettre le direct en pause');
+            scheduleHideControls();
         });
         video.addEventListener('pause', () => {
             playButtonIcon.textContent = '▶';
             playButtonLabel.textContent = 'Démarrer le direct';
             playButton.setAttribute('aria-label', 'Démarrer le direct');
-            if (!retryButton.hidden || !streamGate.hidden) return;
-            playButton.hidden = false;
-        });
-        // Le bouton disparaît pendant la lecture : un clic sur la vidéo met en pause.
-        video.addEventListener('click', () => {
-            if (started && !video.paused) playButton.click();
+            showControls();
         });
 
         video.addEventListener('waiting', () => {
             if (playbackRequested && !video.paused) setPlayerStatus('Mise en mémoire tampon…');
+        });
+
+        // Pendant la lecture, les boutons se cachent. Un tap sur la vidéo les réaffiche,
+        // puis ils se recachent après 3 secondes tant que le direct tourne.
+        const videoWrapper = document.querySelector('.video-wrapper');
+        let hideControlsTimer = null;
+
+        function showControls() {
+            window.clearTimeout(hideControlsTimer);
+            playerContainer.classList.remove('controls-hidden');
+        }
+
+        function scheduleHideControls() {
+            window.clearTimeout(hideControlsTimer);
+            hideControlsTimer = window.setTimeout(() => {
+                if (!video.paused) playerContainer.classList.add('controls-hidden');
+            }, 3000);
+        }
+
+        videoWrapper.addEventListener('click', () => {
+            showControls();
+            if (!video.paused) scheduleHideControls();
         });
 
         function syncMuteButton() {
