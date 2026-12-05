@@ -14,7 +14,7 @@ create index if not exists chat_messages_created_at_idx
 
 alter table public.chat_messages enable row level security;
 
--- Lecture : uniquement les messages des dernières 24 heures.
+-- Lecture : messages des dernières 24 heures (au minimum 12 h demandées côté site).
 drop policy if exists "Lecture publique récente" on public.chat_messages;
 create policy "Lecture publique récente"
     on public.chat_messages

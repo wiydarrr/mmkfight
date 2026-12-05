@@ -396,8 +396,8 @@
         .chat-status { color: var(--muted); font-size: .78rem; }
         .chat-messages {
             display: flex;
-            min-height: 190px;
-            max-height: 360px;
+            min-height: 300px;
+            max-height: 520px;
             flex-direction: column;
             gap: 10px;
             overflow-y: auto;
@@ -417,7 +417,7 @@
         .chat-message-head { display: flex; align-items: baseline; gap: 9px; margin-bottom: 4px; }
         .chat-message-name { color: var(--accent-bright); font-size: .82rem; font-weight: 800; }
         .chat-message-time { color: var(--muted); font-size: .7rem; }
-        .chat-message-text { margin: 0; color: var(--text); font-size: .9rem; line-height: 1.45; white-space: pre-wrap; }
+        .chat-message-text { margin: 0; color: var(--text); font-size: .86rem; line-height: 1.4; white-space: pre-wrap; }
         .chat-form { display: grid; grid-template-columns: minmax(120px, .32fr) minmax(0, 1fr) auto; gap: 9px; margin-top: 12px; }
         .chat-form input {
             width: 100%;
@@ -1442,6 +1442,8 @@
         const renderedMessageIds = new Set();
         let chatReady = false;
         let lastSentAt = 0;
+        // Pseudo gardé pendant toute la visite : il reste tant que la page n'est pas rafraîchie.
+        let sessionPseudo = '';
 
         function appendChatMessage(message) {
             if (!message || typeof message.text !== 'string' || typeof message.username !== 'string') return;
@@ -1492,6 +1494,10 @@
             chatUsername.disabled = false;
             chatMessage.disabled = false;
             chatSend.disabled = false;
+            if (sessionPseudo) {
+                chatUsername.value = sessionPseudo;
+                chatMessage.focus();
+            }
         }
 
         function bindChatForm(sendMessage) {
@@ -1501,6 +1507,7 @@
                 const username = chatUsername.value.trim().slice(0, 24);
                 const text = chatMessage.value.trim().slice(0, 300);
                 if (!username || !text) return;
+                sessionPseudo = username;
                 const now = Date.now();
                 if (now - lastSentAt < MIN_SEND_INTERVAL) {
                     setChatStatus('chatRate');
