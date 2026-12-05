@@ -431,6 +431,12 @@
                     <video id="videoPlayer" playsinline preload="metadata" aria-label="Flux vidéo français de l’événement"></video>
                     <div class="player-status" id="playerStatus" role="status" aria-live="polite">Appuie sur Démarrer le direct.</div>
                     <div class="player-toolbar">
+                        <button class="icon-button" id="reloadButton" type="button" aria-label="Relancer le direct" title="Relancer le direct">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M20 12a8 8 0 1 1-2.3-5.7"/>
+                                <path d="M20 4v5h-5"/>
+                            </svg>
+                        </button>
                         <button class="icon-button" id="muteButton" type="button" aria-label="Couper le son" aria-pressed="false">
                             <svg id="volumeIcon" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M4 9h3l4-3.5v13L7 15H4z"/>
@@ -529,6 +535,7 @@
         const playButtonIcon = document.getElementById('playButtonIcon');
         const playButtonLabel = document.getElementById('playButtonLabel');
         const retryButton = document.getElementById('retryButton');
+        const reloadButton = document.getElementById('reloadButton');
         const muteButton = document.getElementById('muteButton');
         const volumeIcon = document.getElementById('volumeIcon');
         const mutedIcon = document.getElementById('mutedIcon');
@@ -773,6 +780,14 @@
         });
 
         retryButton.addEventListener('click', () => {
+            autoRetries = 0;
+            playbackRequested = true;
+            startPlayer();
+        });
+
+        // Relance manuelle : recharge le flux depuis le direct, à tout moment pendant la diffusion.
+        reloadButton.addEventListener('click', () => {
+            if (!streamOpen || !started) return;
             autoRetries = 0;
             playbackRequested = true;
             startPlayer();
