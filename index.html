@@ -747,6 +747,7 @@
 
         video.addEventListener('playing', () => {
             setPlayerStatus('Lecture en cours.');
+            playButton.hidden = true;
             playButtonIcon.textContent = 'Ⅱ';
             playButtonLabel.textContent = 'Mettre en pause';
             playButton.setAttribute('aria-label', 'Mettre le direct en pause');
@@ -755,7 +756,14 @@
             playButtonIcon.textContent = '▶';
             playButtonLabel.textContent = 'Démarrer le direct';
             playButton.setAttribute('aria-label', 'Démarrer le direct');
+            if (!retryButton.hidden || !streamGate.hidden) return;
+            playButton.hidden = false;
         });
+        // Le bouton disparaît pendant la lecture : un clic sur la vidéo met en pause.
+        video.addEventListener('click', () => {
+            if (started && !video.paused) playButton.click();
+        });
+
         video.addEventListener('waiting', () => {
             if (playbackRequested && !video.paused) setPlayerStatus('Mise en mémoire tampon…');
         });
