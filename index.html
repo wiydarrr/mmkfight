@@ -3,33 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#090807">
-    <meta name="description" content="UFC 335 : Oliveira contre Lopes en direct en français, samedi 12 décembre, avec le chat des spectateurs." data-i18n-attr="content:metaDesc">
-    <title>MMK FIGHT — UFC 335 : Oliveira vs Lopes en direct</title>
+    <meta name="theme-color" content="#0a0a0c">
+    <meta name="description" content="Fury vs Joshua en direct en français, avec le chat des spectateurs.">
+    <title>MMK FIGHT — Fury vs Joshua en direct</title>
     <link rel="canonical" href="https://mmkfight.pages.dev/">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090807'/%3E%3Ctext x='32' y='41' font-family='Helvetica,Arial,sans-serif' font-size='23' font-weight='bold' text-anchor='middle' fill='%23e1b23e'%3EMMK%3C/text%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0c'/%3E%3Ctext x='32' y='41' font-family='Helvetica,Arial,sans-serif' font-size='23' font-weight='bold' text-anchor='middle' fill='%23d6a93a'%3EMMK%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="preconnect" href="https://jyvnqqqycjnvdnsnwtfq.supabase.co" crossorigin>
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="MMK Fight">
     <meta property="og:locale" content="fr_FR">
     <meta property="og:url" content="https://mmkfight.pages.dev/">
-    <meta property="og:title" content="UFC 335 : Oliveira vs Lopes en direct" data-i18n-attr="content:ogTitle">
-    <meta property="og:description" content="Samedi 12 décembre, à partir de 23h, avec le chat des spectateurs." data-i18n-attr="content:ogDesc">
+    <meta property="og:title" content="Fury vs Joshua en direct">
+    <meta property="og:description" content="Le direct en français, avec le chat des spectateurs.">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="UFC 335 : Oliveira vs Lopes en direct" data-i18n-attr="content:ogTitle">
-    <meta name="twitter:description" content="Samedi 12 décembre, à partir de 23h, avec le chat des spectateurs." data-i18n-attr="content:ogDesc">
+    <meta name="twitter:title" content="Fury vs Joshua en direct">
+    <meta name="twitter:description" content="Le direct en français, avec le chat des spectateurs.">
     <style>
         :root {
             color-scheme: dark;
-            --bg: #090807;
-            --panel: #141210;
-            --panel-soft: #1c1916;
-            --border: #332b20;
-            --text: #f4f1ea;
-            --muted: #aaa194;
-            --accent: #e1b23e;
-            --accent-bright: #f0ca62;
+            --bg: #0a0a0c;
+            --panel: #131316;
+            --panel-soft: #1b1b20;
+            --border: #2a2a31;
+            --text: #f2f2f4;
+            --muted: #9a9aa3;
+            --accent: #d6a93a;
+            --accent-bright: #f1c964;
             --live: #e14b42;
             --content-width: 1040px;
         }
@@ -39,7 +39,7 @@
             margin: 0;
             min-height: 100vh;
             padding: 20px 18px 48px;
-            background: radial-gradient(ellipse at 50% -18%, #382916 0, var(--bg) 55%);
+            background: radial-gradient(ellipse at 50% -18%, #2a2418 0, var(--bg) 55%);
             color: var(--text);
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             -webkit-font-smoothing: antialiased;
@@ -65,33 +65,15 @@
             text-transform: uppercase;
         }
         .logo span { color: var(--accent); }
-        .header-tools { display: flex; align-items: center; gap: 10px; }
-        .lang-select {
-            height: 34px;
-            padding: 0 30px 0 12px;
-            border: 1px solid rgba(225, 178, 62, .34);
-            border-radius: 999px;
-            background-color: #141210;
-            color: var(--text);
-            font-size: .76rem;
-            font-weight: 700;
-            cursor: pointer;
-            appearance: none;
-            -webkit-appearance: none;
-            background-image: linear-gradient(45deg, transparent 50%, var(--accent) 50%), linear-gradient(135deg, var(--accent) 50%, transparent 50%);
-            background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%;
-            background-size: 5px 5px;
-            background-repeat: no-repeat;
-        }
         .live-count {
             display: inline-flex;
             align-items: center;
             gap: 8px;
             height: 34px;
             padding: 0 12px;
-            border: 1px solid rgba(225, 178, 62, .34);
+            border: 1px solid rgba(214, 169, 58, .34);
             border-radius: 999px;
-            background: rgba(225, 178, 62, .08);
+            background: rgba(214, 169, 58, .08);
             color: var(--text);
             font-size: .78rem;
             font-weight: 750;
@@ -128,7 +110,7 @@
             font-weight: 850;
             letter-spacing: -.035em;
             line-height: 1.15;
-            background: linear-gradient(180deg, #ffffff 0%, #d8cdb3 100%);
+            background: linear-gradient(180deg, #ffffff 0%, #d9d6cc 100%);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
@@ -204,7 +186,7 @@
             border: 1px solid rgba(255, 241, 196, .72);
             border-radius: 999px;
             background: linear-gradient(135deg, var(--accent-bright), var(--accent));
-            box-shadow: 0 10px 34px rgba(225, 178, 62, .25), inset 0 1px rgba(255, 255, 255, .3);
+            box-shadow: 0 10px 34px rgba(214, 169, 58, .25), inset 0 1px rgba(255, 255, 255, .3);
             color: #17120a;
             cursor: pointer;
             font-size: .95rem;
@@ -230,38 +212,6 @@
             .play-button-icon { width: 32px; height: 32px; }
         }
         :focus-visible { outline: 3px solid var(--accent-bright); outline-offset: 3px; }
-        .player-toolbar {
-            position: absolute;
-            z-index: 2;
-            top: 12px;
-            right: 12px;
-            display: flex;
-            gap: 8px;
-            transition: opacity .3s ease;
-        }
-        .icon-button {
-            display: grid;
-            width: 38px;
-            height: 38px;
-            place-items: center;
-            padding: 0;
-            border: 1px solid rgba(255, 255, 255, .16);
-            border-radius: 50%;
-            background: rgba(0, 0, 0, .62);
-            color: #fff;
-            cursor: pointer;
-            transition: background .18s ease, border-color .18s ease;
-        }
-        .icon-button:hover { background: rgba(0, 0, 0, .84); border-color: rgba(255, 255, 255, .32); }
-        .icon-button svg {
-            width: 18px;
-            height: 18px;
-            stroke: currentColor;
-            stroke-width: 2;
-            fill: none;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
         .retry-button {
             position: absolute;
             z-index: 2;
@@ -279,17 +229,7 @@
             white-space: nowrap;
         }
         .retry-button:hover { border-color: var(--accent); color: var(--accent-bright); }
-        .icon-button[hidden], .play-button[hidden], .retry-button[hidden], .icon-button svg[hidden] { display: none; }
-        .player-container.controls-hidden .player-toolbar,
-        .player-container.controls-hidden .play-button,
-        .player-container.controls-hidden .retry-button { opacity: 0; pointer-events: none; }
-        .player-container:fullscreen {
-            display: grid;
-            place-items: center;
-            border: 0;
-            border-radius: 0;
-        }
-        .player-container:fullscreen .video-wrapper { width: 100%; height: 100%; aspect-ratio: auto; }
+        .retry-button[hidden] { display: none; }
         .stream-gate {
             position: absolute;
             z-index: 3;
@@ -300,7 +240,7 @@
             justify-content: center;
             gap: 4px;
             padding: 20px;
-            background: radial-gradient(ellipse at 50% 32%, #241d13, #060505 72%);
+            background: radial-gradient(ellipse at 50% 32%, #2a2418, #060505 72%);
             text-align: center;
         }
         .stream-gate[hidden] { display: none; }
@@ -352,7 +292,7 @@
             font-weight: 750;
             transition: border-color .2s ease, background .2s ease, color .2s ease;
         }
-        .stream-option:hover:not(:disabled) { border-color: rgba(225, 178, 62, .6); }
+        .stream-option:hover:not(:disabled) { border-color: rgba(214, 169, 58, .6); }
         .stream-option[aria-pressed="true"] {
             background: linear-gradient(135deg, var(--accent-bright), var(--accent));
             border-color: transparent;
@@ -366,8 +306,7 @@
             letter-spacing: .06em;
             text-transform: uppercase;
         }
-        .event-meta, .licence-note { color: var(--muted); }
-        .licence-note { margin: 14px 0 0; font-size: .75rem; text-align: center; }
+        .licence-note { margin: 14px 0 0; color: var(--muted); font-size: .75rem; text-align: center; }
         .chat-section {
             margin-top: 22px;
             padding: 20px;
@@ -404,12 +343,12 @@
             padding: 12px;
             border: 1px solid var(--border);
             border-radius: 8px;
-            background: #0d0c0b;
+            background: #0c0c0e;
         }
         .chat-placeholder { margin: auto; color: var(--muted); font-size: .88rem; text-align: center; }
         .chat-message {
             padding: 9px 11px;
-            border: 1px solid #29231b;
+            border: 1px solid #26262c;
             border-radius: 8px;
             background: var(--panel-soft);
             overflow-wrap: anywhere;
@@ -425,10 +364,10 @@
             padding: 10px 12px;
             border: 1px solid var(--border);
             border-radius: 8px;
-            background: #0d0c0b;
+            background: #0c0c0e;
             color: var(--text);
         }
-        .chat-form input::placeholder { color: #857d72; }
+        .chat-form input::placeholder { color: #6f6f78; }
         .chat-form button {
             min-height: 44px;
             padding: 10px 16px;
@@ -448,11 +387,11 @@
             padding: 22px 20px;
             border: 1px solid var(--border);
             border-radius: 12px;
-            background: linear-gradient(160deg, #1d1812, var(--panel));
+            background: linear-gradient(160deg, #1d1b16, var(--panel));
             text-align: center;
             transition: border-color .25s ease;
         }
-        .support-card:hover { border-color: rgba(225, 178, 62, .4); }
+        .support-card:hover { border-color: rgba(214, 169, 58, .4); }
         .support-lead {
             max-width: 48ch;
             margin: 0 auto 14px;
@@ -474,15 +413,15 @@
             min-height: 40px;
             margin: 6px 0 8px;
             padding: 8px 18px;
-            border: 1px solid rgba(225, 178, 62, .5);
+            border: 1px solid rgba(214, 169, 58, .5);
             border-radius: 999px;
-            background: rgba(225, 178, 62, .12);
+            background: rgba(214, 169, 58, .12);
             color: var(--accent-bright);
             cursor: pointer;
             font-size: .82rem;
             font-weight: 800;
         }
-        .copy-button:hover { background: rgba(225, 178, 62, .2); }
+        .copy-button:hover { background: rgba(214, 169, 58, .2); }
         .support-note { margin: 0; color: var(--muted); font-size: .74rem; }
         .sr-only {
             position: absolute;
@@ -504,13 +443,10 @@
             animation: rise .6s ease .24s both;
         }
         .site-footer p { margin: 0 0 4px; }
-        .site-footer a { color: var(--accent); text-decoration: none; }
-        .site-footer a:hover { text-decoration: underline; }
         @media (max-width: 560px) {
             body { padding: 12px 12px 32px; }
             .site-header { margin-bottom: 22px; padding-bottom: 14px; }
             .logo { font-size: 1.12rem; }
-            .lang-select { height: 30px; padding-left: 10px; padding-right: 26px; font-size: .7rem; }
             .live-count { height: 30px; gap: 6px; padding: 0 9px; font-size: .7rem; }
             .stream-option { min-height: 34px; padding: 0 12px; font-size: .76rem; }
             .chat-section { padding: 16px 13px; }
@@ -533,118 +469,84 @@
     <div class="page-shell">
         <header class="site-header">
             <a class="logo" href="#top">MMK<span>FIGHT</span></a>
-            <div class="header-tools">
-                <select id="langSelect" class="lang-select" data-i18n-attr="aria-label:langLabel"></select>
-                <div class="live-count" aria-live="polite">
-                    <span class="live-dot" aria-hidden="true"></span>
-                    <span id="visitorCount"></span>
-                </div>
+            <div class="live-count" aria-live="polite">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span id="visitorCount"></span>
             </div>
         </header>
 
         <main id="top">
             <section class="event-banner" aria-labelledby="event-title">
-                <p class="eyebrow" data-i18n="eyebrow">UFC 335 · Las Vegas</p>
-                <h1 id="event-title" data-i18n="eventTitle">Oliveira vs Lopes</h1>
-                <p class="event-meta" data-i18n="eventMeta">Samedi 12 décembre · pré-préliminaires à 23h00 · carte principale à 03h00 (nuit du 12 au 13)</p>
+                <p class="eyebrow">Boxe · Poids lourds</p>
+                <h1 id="event-title">Fury vs Joshua</h1>
+                <p class="event-meta">Le direct en français</p>
             </section>
 
-            <section class="player-container" id="playerContainer" data-i18n-attr="aria-label:playerAria">
+            <section class="player-container" id="playerContainer" aria-label="Lecteur vidéo">
                 <div class="video-wrapper">
-                    <video id="videoPlayer" playsinline preload="metadata" data-i18n-attr="aria-label:videoAria"></video>
-                    <span class="live-badge" aria-hidden="true"><span class="live-badge-dot"></span><span data-i18n="liveBadge">En direct</span></span>
+                    <video id="videoPlayer" playsinline preload="metadata" aria-label="Flux vidéo de l’événement"></video>
+                    <span class="live-badge" aria-hidden="true"><span class="live-badge-dot"></span><span>En direct</span></span>
                     <div class="player-status" id="playerStatus" role="status" aria-live="polite"></div>
-                    <div class="player-toolbar">
-                        <button class="icon-button" id="reloadButton" type="button" hidden data-i18n-attr="aria-label:reloadLabel;title:reloadLabel">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M20 12a8 8 0 1 1-2.3-5.7"/>
-                                <path d="M20 4v5h-5"/>
-                            </svg>
-                        </button>
-                        <button class="icon-button" id="muteButton" type="button" aria-label="Couper le son" aria-pressed="false">
-                            <svg id="volumeIcon" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M4 9h3l4-3.5v13L7 15H4z"/>
-                                <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
-                                <path d="M18.2 6a8.5 8.5 0 0 1 0 12"/>
-                            </svg>
-                            <svg id="mutedIcon" viewBox="0 0 24 24" aria-hidden="true" hidden>
-                                <path d="M4 9h3l4-3.5v13L7 15H4z"/>
-                                <path d="M16 9.5l5 5M21 9.5l-5 5"/>
-                            </svg>
-                        </button>
-                        <button class="icon-button" id="fullscreenButton" type="button" aria-label="Passer en plein écran">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M4 9V4h5"/>
-                                <path d="M20 9V4h-5"/>
-                                <path d="M4 15v5h5"/>
-                                <path d="M20 15v5h-5"/>
-                            </svg>
-                        </button>
-                    </div>
-                    <button class="play-button" id="playButton" type="button">
+                    <button class="play-button" id="playButton" type="button" aria-label="Démarrer le direct">
                         <span class="play-button-icon" id="playButtonIcon" aria-hidden="true">▶</span>
                         <span id="playButtonLabel">Démarrer le direct</span>
                     </button>
-                    <button class="retry-button" id="retryButton" type="button" hidden data-i18n="retry">Réessayer</button>
+                    <button class="retry-button" id="retryButton" type="button" hidden>Réessayer</button>
                     <div class="stream-gate" id="streamGate" hidden>
-                        <p class="gate-label" data-i18n="gateLabel">Le direct commence dans</p>
+                        <p class="gate-label">Le direct commence dans</p>
                         <p class="gate-clock" id="gateClock">--:--:--</p>
-                        <p class="gate-note" data-i18n="gateNote">Ouverture automatique le samedi 12 décembre à 23h00.</p>
+                        <p class="gate-note">Ouverture automatique à l’heure prévue.</p>
                     </div>
                 </div>
             </section>
 
-            <div class="stream-bar">
-                <span class="stream-label" data-i18n="streamLabel">Langue du flux</span>
-                <div class="stream-picker" id="streamPicker" role="group" data-i18n-attr="aria-label:streamLabel"></div>
-            </div>
-
             <noscript>
-                <p class="licence-note" data-i18n="noscript">Le direct et le chat nécessitent JavaScript. Active-le pour les utiliser.</p>
+                <p class="licence-note">Le direct et le chat nécessitent JavaScript. Active-le pour les utiliser.</p>
             </noscript>
 
             <section class="chat-section" aria-labelledby="chat-title">
                 <div class="section-heading">
-                    <h2 id="chat-title" data-i18n="chatTitle">Chat en direct</h2>
-                    <span class="chat-status" id="chatStatus" role="status" aria-live="polite"></span>
+                    <h2 id="chat-title">Chat en direct</h2>
+                    <span class="chat-status" id="chatStatus" role="status" aria-live="polite">Connexion…</span>
                 </div>
                 <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-relevant="additions text">
-                    <p class="chat-placeholder" id="chatPlaceholder"></p>
+                    <p class="chat-placeholder" id="chatPlaceholder">Connexion au chat…</p>
                 </div>
                 <form class="chat-form" id="chatForm">
-                    <label class="sr-only" for="chatUsername" data-i18n="chatUserLabel">Ton pseudo</label>
-                    <input id="chatUsername" name="username" type="text" maxlength="24" autocomplete="nickname" required disabled data-i18n-attr="placeholder:chatUserPh">
-                    <label class="sr-only" for="chatMessage" data-i18n="chatMessageLabel">Ton message</label>
-                    <input id="chatMessage" name="message" type="text" maxlength="300" autocomplete="off" required disabled data-i18n-attr="placeholder:chatMessagePh">
-                    <button id="chatSend" type="submit" disabled data-i18n="chatSend">Envoyer</button>
+                    <label class="sr-only" for="chatUsername">Ton pseudo</label>
+                    <input id="chatUsername" name="username" type="text" maxlength="24" placeholder="Ton pseudo" autocomplete="nickname" required disabled>
+                    <label class="sr-only" for="chatMessage">Ton message</label>
+                    <input id="chatMessage" name="message" type="text" maxlength="300" placeholder="Écris un message…" autocomplete="off" required disabled>
+                    <button id="chatSend" type="submit" disabled>Envoyer</button>
                 </form>
-                <p class="chat-note" data-i18n="chatNote">Les messages sont visibles par les visiteurs connectés. N’indique pas d’informations personnelles.</p>
+                <p class="chat-note">Les messages sont visibles par les visiteurs connectés. N’indique pas d’informations personnelles.</p>
             </section>
 
             <section class="support-section" aria-labelledby="support-title">
-                <h2 id="support-title" data-i18n="supportTitle">Soutenir le site</h2>
+                <h2 id="support-title">Soutenir le site</h2>
                 <div class="support-card">
-                    <p class="support-lead" data-i18n="supportLead">Le site reste gratuit et sans publicité. Un don aide à payer l’hébergement et la bande passante du direct, et permet de le garder en ligne.</p>
+                    <p class="support-lead">Le site reste gratuit et sans publicité. Un don aide à payer l’hébergement et la bande passante du direct, et permet de le garder en ligne.</p>
                     <p class="iban" id="ibanValue">FR76 4061 8805 2200 0408 8378 609</p>
-                    <button class="copy-button" id="copyIban" type="button" data-i18n="copyIban">Copier l’IBAN</button>
-                    <p class="support-note" data-i18n="supportNote">Virement SEPA — merci pour le soutien.</p>
+                    <button class="copy-button" id="copyIban" type="button">Copier l’IBAN</button>
+                    <p class="support-note">Virement SEPA — merci pour le soutien.</p>
                 </div>
             </section>
         </main>
 
         <footer class="site-footer">
-            <p data-i18n="footer1">UFC 335 : Oliveira vs Lopes — diffusion en français.</p>
-            <p data-i18n="footer2">Site indépendant, non affilié à l’UFC. Le flux vidéo est fourni par le diffuseur de l’événement.</p>
+            <p>Fury vs Joshua — diffusion en français.</p>
+            <p>Site indépendant, non affilié aux organisateurs de l’événement. Le flux vidéo est fourni par le diffuseur.</p>
         </footer>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
-        // Heure d’ouverture du direct, heure de Paris : samedi 12 décembre 2026 à 23h00.
-        // Tant que cette heure n’est pas passée, le bouton de lecture est masqué par le compte à rebours.
-        // Pour désactiver le compte à rebours, mettre une date passée, par exemple '2020-01-01T00:00:00+01:00'.
-        const STREAM_START_AT = '2026-12-12T23:00:00+01:00';
+        // Le direct est lancé à la main par le bouton Démarrer. Pas de compte à rebours :
+        // on le remet ici seulement si on veut bloquer le lancement avant une heure donnée.
+        // Format : '2026-12-12T23:00:00+01:00'. Une date passée désactive le blocage.
+        const STREAM_START_AT = '2020-01-01T00:00:00+01:00';
+        const STREAM_URL = 'https://prodigyliquise.ddns.net/kcb9g0m2-8507#k=eyJpIjoibmV0ZmxpeC0xIiwiYSI6IiMzNDk4ZGIiLCJwIjowLCJtIjoxLCJlIjoia2NiOWcwbTIifQ';
         // À renseigner avec l’URL du projet Supabase et sa clé anon/publishable publique.
         // Ne jamais mettre la clé service_role dans le code du site.
         const SUPABASE_URL = "https://jyvnqqqycjnvdnsnwtfq.supabase.co";
@@ -657,308 +559,6 @@
         const MAX_VIEWERS = 30;
         const REOPEN_VIEWERS = 25;
 
-        const LANG_NAMES = { fr: 'Français', en: 'English', es: 'Español', pt: 'Português' };
-
-        // Flux par langue. Une URL vide signifie que la langue n’est pas encore disponible :
-        // son bouton reste grisé avec la mention « Bientôt ». Ajouter ici une URL HTTPS autorisée pour l’activer.
-        const STREAMS = [
-            { id: 'fr', name: LANG_NAMES.fr, url: 'https://jmp2.uk/plu-5ff8c708653d080007361b14.m3u8' },
-            { id: 'en', name: LANG_NAMES.en, url: '' },
-            { id: 'es', name: LANG_NAMES.es, url: '' },
-            { id: 'pt', name: LANG_NAMES.pt, url: '' }
-        ];
-
-        const I18N = {
-            fr: {
-                locale: 'fr-FR',
-                htmlTitle: 'MMK FIGHT — UFC 335 : Oliveira vs Lopes en direct',
-                ogTitle: 'UFC 335 : Oliveira vs Lopes en direct',
-                metaDesc: 'UFC 335 : Oliveira contre Lopes en direct en français, samedi 12 décembre, avec le chat des spectateurs.',
-                ogDesc: 'Samedi 12 décembre, à partir de 23h, avec le chat des spectateurs.',
-                langLabel: 'Langue du site',
-                eyebrow: 'UFC 335 · Las Vegas',
-                eventTitle: 'Oliveira vs Lopes',
-                eventMeta: 'Samedi 12 décembre · pré-préliminaires à 23h00 · carte principale à 03h00 (nuit du 12 au 13)',
-                playerAria: 'Lecteur vidéo',
-                videoAria: 'Flux vidéo de l’événement',
-                liveBadge: 'En direct',
-                reloadLabel: 'Relancer le direct',
-                muteLabel: 'Couper le son',
-                unmuteLabel: 'Rétablir le son',
-                fullscreenLabel: 'Passer en plein écran',
-                exitFullscreenLabel: 'Quitter le plein écran',
-                play: 'Démarrer le direct',
-                pause: 'Mettre en pause',
-                playAria: 'Démarrer le direct',
-                pauseAria: 'Mettre le direct en pause',
-                roomFullBtn: 'Direct complet',
-                retry: 'Réessayer',
-                gateLabel: 'Le direct commence dans',
-                gateNote: 'Ouverture automatique le samedi 12 décembre à 23h00.',
-                dayShort: 'j',
-                statusIdle: 'Appuie sur Démarrer le direct.',
-                statusOpen: 'Le direct est ouvert. Appuie sur Démarrer.',
-                statusConnecting: 'Connexion au flux…',
-                statusReconnectIn: (s) => `Reconnexion au direct dans ${s} s…`,
-                statusUnavailable: 'Le direct est momentanément indisponible.',
-                statusPlaying: 'Lecture en cours.',
-                statusBuffering: 'Mise en mémoire tampon…',
-                statusRecovering: 'Reprise de la lecture…',
-                statusNoHls: 'La lecture HLS n’est pas prise en charge par ce navigateur.',
-                statusNoFullscreen: 'Le plein écran n’est pas disponible sur ce navigateur.',
-                statusCannotStart: 'Le flux ne peut pas démarrer. Réessaie.',
-                statusStillConnecting: 'Reconnexion au direct en cours…',
-                statusRoomFull: (max) => `Le direct est complet (plus de ${max} personnes connectées). Reviens dans quelques minutes.`,
-                statusNoStream: 'Ce direct n’est pas encore disponible dans cette langue.',
-                streamLabel: 'Langue du flux',
-                streamSoon: 'Bientôt',
-                visitors: (n) => (n === 1 ? '1 personne en direct' : `${n} personnes en direct`),
-                visitorsConfigure: 'Compteur à configurer',
-                visitorsUnavailable: 'Compteur indisponible',
-                chatTitle: 'Chat en direct',
-                chatConnecting: 'Connexion…',
-                chatConnected: 'Connecté',
-                chatConfigure: 'Connexion à configurer',
-                chatServiceUnavailable: 'Service de chat indisponible',
-                chatFailed: 'Connexion impossible',
-                chatRate: 'Un message toutes les 2 secondes.',
-                chatNotSent: 'Message non envoyé',
-                chatPlaceholderLoading: 'Connexion au chat…',
-                chatEmpty: 'Aucun message pour l’instant. Lance la discussion.',
-                chatUserLabel: 'Ton pseudo',
-                chatMessageLabel: 'Ton message',
-                chatUserPh: 'Ton pseudo',
-                chatMessagePh: 'Écris un message…',
-                chatSend: 'Envoyer',
-                chatNote: 'Les messages sont visibles par les visiteurs connectés. N’indique pas d’informations personnelles.',
-                supportTitle: 'Soutenir le site',
-                supportLead: 'Le site reste gratuit et sans publicité. Un don aide à payer l’hébergement et la bande passante du direct, et permet de le garder en ligne.',
-                copyIban: 'Copier l’IBAN',
-                ibanCopied: 'IBAN copié',
-                ibanSelect: 'Sélectionne l’IBAN à la main',
-                supportNote: 'Virement SEPA — merci pour le soutien.',
-                noscript: 'Le direct et le chat nécessitent JavaScript. Active-le pour les utiliser.',
-                footer1: 'UFC 335 : Oliveira vs Lopes — diffusion en français.',
-                footer2: 'Site indépendant, non affilié à l’UFC. Le flux vidéo est fourni par le diffuseur de l’événement.'
-            },
-            en: {
-                locale: 'en-GB',
-                htmlTitle: 'MMK FIGHT — UFC 335: Oliveira vs Lopes live',
-                ogTitle: 'UFC 335: Oliveira vs Lopes live',
-                metaDesc: 'UFC 335: Oliveira vs Lopes live, Saturday 12 December, with the viewers chat.',
-                ogDesc: 'Saturday 12 December, from 11 pm (Paris time), with the viewers chat.',
-                langLabel: 'Site language',
-                eyebrow: 'UFC 335 · Las Vegas',
-                eventTitle: 'Oliveira vs Lopes',
-                eventMeta: 'Saturday 12 December · early prelims at 11:00 pm · main card at 3:00 am (Paris time)',
-                playerAria: 'Video player',
-                videoAria: 'Event video stream',
-                liveBadge: 'Live',
-                reloadLabel: 'Reload the stream',
-                muteLabel: 'Mute',
-                unmuteLabel: 'Unmute',
-                fullscreenLabel: 'Enter fullscreen',
-                exitFullscreenLabel: 'Exit fullscreen',
-                play: 'Start the stream',
-                pause: 'Pause',
-                playAria: 'Start the stream',
-                pauseAria: 'Pause the stream',
-                roomFullBtn: 'Room full',
-                retry: 'Try again',
-                gateLabel: 'The stream starts in',
-                gateNote: 'Opens automatically on Saturday 12 December at 11:00 pm (Paris time).',
-                dayShort: 'd',
-                statusIdle: 'Press Start the stream.',
-                statusOpen: 'The stream is open. Press Start.',
-                statusConnecting: 'Connecting to the stream…',
-                statusReconnectIn: (s) => `Reconnecting in ${s} s…`,
-                statusUnavailable: 'The stream is temporarily unavailable.',
-                statusPlaying: 'Now playing.',
-                statusBuffering: 'Buffering…',
-                statusRecovering: 'Resuming playback…',
-                statusNoHls: 'HLS playback is not supported by this browser.',
-                statusNoFullscreen: 'Fullscreen is not available in this browser.',
-                statusCannotStart: 'The stream cannot start. Try again.',
-                statusStillConnecting: 'Reconnecting to the stream…',
-                statusRoomFull: (max) => `The stream is full (more than ${max} people connected). Come back in a few minutes.`,
-                statusNoStream: 'This stream is not available yet in this language.',
-                streamLabel: 'Stream language',
-                streamSoon: 'Soon',
-                visitors: (n) => (n === 1 ? '1 person watching' : `${n} people watching`),
-                visitorsConfigure: 'Counter not set up',
-                visitorsUnavailable: 'Counter unavailable',
-                chatTitle: 'Live chat',
-                chatConnecting: 'Connecting…',
-                chatConnected: 'Connected',
-                chatConfigure: 'Chat not set up',
-                chatServiceUnavailable: 'Chat service unavailable',
-                chatFailed: 'Connection failed',
-                chatRate: 'One message every 2 seconds.',
-                chatNotSent: 'Message not sent',
-                chatPlaceholderLoading: 'Connecting to chat…',
-                chatEmpty: 'No messages yet. Start the conversation.',
-                chatUserLabel: 'Your name',
-                chatMessageLabel: 'Your message',
-                chatUserPh: 'Your name',
-                chatMessagePh: 'Write a message…',
-                chatSend: 'Send',
-                chatNote: 'Messages are visible to all connected visitors. Do not share personal information.',
-                supportTitle: 'Support the site',
-                supportLead: 'The site stays free and ad-free. A donation helps pay for hosting and streaming bandwidth, and keeps the site online.',
-                copyIban: 'Copy the IBAN',
-                ibanCopied: 'IBAN copied',
-                ibanSelect: 'Select the IBAN by hand',
-                supportNote: 'SEPA transfer — thank you for your support.',
-                noscript: 'The stream and chat need JavaScript. Please enable it.',
-                footer1: 'UFC 335: Oliveira vs Lopes — French broadcast.',
-                footer2: 'Independent site, not affiliated with the UFC. The video stream is provided by the event broadcaster.'
-            },
-            es: {
-                locale: 'es-ES',
-                htmlTitle: 'MMK FIGHT — UFC 335: Oliveira vs Lopes en directo',
-                ogTitle: 'UFC 335: Oliveira contra Lopes en directo',
-                metaDesc: 'UFC 335: Oliveira contra Lopes en directo, sábado 12 de diciembre, con chat de espectadores.',
-                ogDesc: 'Sábado 12 de diciembre, desde las 23:00, con el chat de espectadores.',
-                langLabel: 'Idioma del sitio',
-                eyebrow: 'UFC 335 · Las Vegas',
-                eventTitle: 'Oliveira vs Lopes',
-                eventMeta: 'Sábado 12 de diciembre · previas a las 23:00 · evento principal a las 03:00 (hora de París)',
-                playerAria: 'Reproductor de vídeo',
-                videoAria: 'Señal de vídeo del evento',
-                liveBadge: 'En directo',
-                reloadLabel: 'Recargar la señal',
-                muteLabel: 'Silenciar',
-                unmuteLabel: 'Activar sonido',
-                fullscreenLabel: 'Pantalla completa',
-                exitFullscreenLabel: 'Salir de pantalla completa',
-                play: 'Iniciar el directo',
-                pause: 'Pausar',
-                playAria: 'Iniciar el directo',
-                pauseAria: 'Pausar el directo',
-                roomFullBtn: 'Sala llena',
-                retry: 'Reintentar',
-                gateLabel: 'El directo empieza en',
-                gateNote: 'Se abre automáticamente el sábado 12 de diciembre a las 23:00 (hora de París).',
-                dayShort: 'd',
-                statusIdle: 'Pulsa Iniciar el directo.',
-                statusOpen: 'El directo está abierto. Pulsa Iniciar.',
-                statusConnecting: 'Conectando con la señal…',
-                statusReconnectIn: (s) => `Reconectando en ${s} s…`,
-                statusUnavailable: 'El directo no está disponible en este momento.',
-                statusPlaying: 'Reproduciendo.',
-                statusBuffering: 'Cargando en búfer…',
-                statusRecovering: 'Reanudando la reproducción…',
-                statusNoHls: 'Este navegador no admite la reproducción HLS.',
-                statusNoFullscreen: 'La pantalla completa no está disponible en este navegador.',
-                statusCannotStart: 'La señal no puede iniciarse. Inténtalo de nuevo.',
-                statusStillConnecting: 'Reconectando con el directo…',
-                statusRoomFull: (max) => `El directo está completo (más de ${max} personas conectadas). Vuelve en unos minutos.`,
-                statusNoStream: 'Esta señal todavía no está disponible en este idioma.',
-                streamLabel: 'Idioma de la señal',
-                streamSoon: 'Pronto',
-                visitors: (n) => (n === 1 ? '1 persona en directo' : `${n} personas en directo`),
-                visitorsConfigure: 'Contador sin configurar',
-                visitorsUnavailable: 'Contador no disponible',
-                chatTitle: 'Chat en directo',
-                chatConnecting: 'Conectando…',
-                chatConnected: 'Conectado',
-                chatConfigure: 'Chat sin configurar',
-                chatServiceUnavailable: 'Servicio de chat no disponible',
-                chatFailed: 'No se pudo conectar',
-                chatRate: 'Un mensaje cada 2 segundos.',
-                chatNotSent: 'Mensaje no enviado',
-                chatPlaceholderLoading: 'Conectando al chat…',
-                chatEmpty: 'Todavía no hay mensajes. Empieza la conversación.',
-                chatUserLabel: 'Tu nombre',
-                chatMessageLabel: 'Tu mensaje',
-                chatUserPh: 'Tu nombre',
-                chatMessagePh: 'Escribe un mensaje…',
-                chatSend: 'Enviar',
-                chatNote: 'Los mensajes son visibles para los visitantes conectados. No compartas datos personales.',
-                supportTitle: 'Apoyar el sitio',
-                supportLead: 'El sitio sigue siendo gratuito y sin publicidad. Una donación ayuda a pagar el alojamiento y el ancho de banda del directo.',
-                copyIban: 'Copiar el IBAN',
-                ibanCopied: 'IBAN copiado',
-                ibanSelect: 'Selecciona el IBAN a mano',
-                supportNote: 'Transferencia SEPA — gracias por tu apoyo.',
-                noscript: 'El directo y el chat necesitan JavaScript. Actívalo para usarlos.',
-                footer1: 'UFC 335: Oliveira contra Lopes — emisión en francés.',
-                footer2: 'Sitio independiente, no afiliado a la UFC. La señal de vídeo la proporciona el emisor del evento.'
-            },
-            pt: {
-                locale: 'pt-BR',
-                htmlTitle: 'MMK FIGHT — UFC 335: Oliveira vs Lopes ao vivo',
-                ogTitle: 'UFC 335: Oliveira vs Lopes ao vivo',
-                metaDesc: 'UFC 335: Oliveira vs Lopes ao vivo, sábado, 12 de dezembro, com chat dos espectadores.',
-                ogDesc: 'Sábado, 12 de dezembro, a partir das 23h, com o chat dos espectadores.',
-                langLabel: 'Idioma do site',
-                eyebrow: 'UFC 335 · Las Vegas',
-                eventTitle: 'Oliveira vs Lopes',
-                eventMeta: 'Sábado, 12 de dezembro · pré-preliminares às 23h00 · card principal às 03h00 (horário de Paris)',
-                playerAria: 'Player de vídeo',
-                videoAria: 'Transmissão de vídeo do evento',
-                liveBadge: 'Ao vivo',
-                reloadLabel: 'Recarregar a transmissão',
-                muteLabel: 'Desativar o som',
-                unmuteLabel: 'Ativar o som',
-                fullscreenLabel: 'Tela cheia',
-                exitFullscreenLabel: 'Sair da tela cheia',
-                play: 'Iniciar a transmissão',
-                pause: 'Pausar',
-                playAria: 'Iniciar a transmissão',
-                pauseAria: 'Pausar a transmissão',
-                roomFullBtn: 'Sala cheia',
-                retry: 'Tentar de novo',
-                gateLabel: 'A transmissão começa em',
-                gateNote: 'Abre automaticamente no sábado, 12 de dezembro, às 23h00 (horário de Paris).',
-                dayShort: 'd',
-                statusIdle: 'Toque em Iniciar a transmissão.',
-                statusOpen: 'A transmissão está aberta. Toque em Iniciar.',
-                statusConnecting: 'Conectando à transmissão…',
-                statusReconnectIn: (s) => `Reconectando em ${s} s…`,
-                statusUnavailable: 'A transmissão está temporariamente indisponível.',
-                statusPlaying: 'Reproduzindo.',
-                statusBuffering: 'Carregando…',
-                statusRecovering: 'Retomando a reprodução…',
-                statusNoHls: 'Este navegador não suporta reprodução HLS.',
-                statusNoFullscreen: 'A tela cheia não está disponível neste navegador.',
-                statusCannotStart: 'A transmissão não pôde começar. Tente de novo.',
-                statusStillConnecting: 'Reconectando à transmissão…',
-                statusRoomFull: (max) => `A transmissão está cheia (mais de ${max} pessoas conectadas). Volte em alguns minutos.`,
-                statusNoStream: 'Esta transmissão ainda não está disponível neste idioma.',
-                streamLabel: 'Idioma da transmissão',
-                streamSoon: 'Em breve',
-                visitors: (n) => (n === 1 ? '1 pessoa assistindo' : `${n} pessoas assistindo`),
-                visitorsConfigure: 'Contador não configurado',
-                visitorsUnavailable: 'Contador indisponível',
-                chatTitle: 'Chat ao vivo',
-                chatConnecting: 'Conectando…',
-                chatConnected: 'Conectado',
-                chatConfigure: 'Chat não configurado',
-                chatServiceUnavailable: 'Serviço de chat indisponível',
-                chatFailed: 'Falha na conexão',
-                chatRate: 'Uma mensagem a cada 2 segundos.',
-                chatNotSent: 'Mensagem não enviada',
-                chatPlaceholderLoading: 'Conectando ao chat…',
-                chatEmpty: 'Ainda não há mensagens. Comece a conversa.',
-                chatUserLabel: 'Seu nome',
-                chatMessageLabel: 'Sua mensagem',
-                chatUserPh: 'Seu nome',
-                chatMessagePh: 'Escreva uma mensagem…',
-                chatSend: 'Enviar',
-                chatNote: 'As mensagens são visíveis para os visitantes conectados. Não compartilhe dados pessoais.',
-                supportTitle: 'Apoie o site',
-                supportLead: 'O site continua gratuito e sem anúncios. Uma doação ajuda a pagar a hospedagem e a banda da transmissão.',
-                copyIban: 'Copiar o IBAN',
-                ibanCopied: 'IBAN copiado',
-                ibanSelect: 'Selecione o IBAN manualmente',
-                supportNote: 'Transferência SEPA — obrigado pelo apoio.',
-                noscript: 'A transmissão e o chat precisam de JavaScript. Ative-o para usá-los.',
-                footer1: 'UFC 335: Oliveira vs Lopes — transmissão em francês.',
-                footer2: 'Site independente, não afiliado ao UFC. O vídeo é fornecido pela emissora do evento.'
-            }
-        };
-
         const playerContainer = document.getElementById('playerContainer');
         const videoWrapper = document.querySelector('.video-wrapper');
         const video = document.getElementById('videoPlayer');
@@ -967,13 +567,6 @@
         const playButtonIcon = document.getElementById('playButtonIcon');
         const playButtonLabel = document.getElementById('playButtonLabel');
         const retryButton = document.getElementById('retryButton');
-        const reloadButton = document.getElementById('reloadButton');
-        const muteButton = document.getElementById('muteButton');
-        const volumeIcon = document.getElementById('volumeIcon');
-        const mutedIcon = document.getElementById('mutedIcon');
-        const fullscreenButton = document.getElementById('fullscreenButton');
-        const streamPicker = document.getElementById('streamPicker');
-        const langSelect = document.getElementById('langSelect');
         const visitorCount = document.getElementById('visitorCount');
         const chatStatus = document.getElementById('chatStatus');
         const chatMessages = document.getElementById('chatMessages');
@@ -987,158 +580,6 @@
         const ibanValue = document.getElementById('ibanValue');
         const copyIban = document.getElementById('copyIban');
 
-        /* ---------- Langue ---------- */
-
-        function detectLang() {
-            try {
-                const saved = localStorage.getItem('mmk-lang');
-                if (saved && I18N[saved]) return saved;
-            } catch (_error) { /* stockage indisponible : on suit la langue de l’appareil */ }
-            const preferred = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
-            const match = preferred.map((value) => String(value).slice(0, 2).toLowerCase()).find((code) => I18N[code]);
-            return match || 'en';
-        }
-
-        let lang = detectLang();
-
-        function t(key, ...args) {
-            const value = (I18N[lang] && I18N[lang][key]) ?? I18N.en[key] ?? key;
-            return typeof value === 'function' ? value(...args) : value;
-        }
-
-        function applyLang(code) {
-            lang = I18N[code] ? code : 'en';
-            try { localStorage.setItem('mmk-lang', lang); } catch (_error) { /* choix limité à cette visite */ }
-            document.documentElement.lang = lang;
-            document.title = t('htmlTitle');
-            document.querySelectorAll('[data-i18n]').forEach((element) => {
-                element.textContent = t(element.dataset.i18n);
-            });
-            document.querySelectorAll('[data-i18n-attr]').forEach((element) => {
-                element.dataset.i18nAttr.split(';').forEach((pair) => {
-                    const [attribute, key] = pair.split(':');
-                    element.setAttribute(attribute, t(key));
-                });
-            });
-            langSelect.value = lang;
-            renderStreamPicker();
-            renderPlayerStatus();
-            renderChatStatus();
-            renderVisitors();
-            renderPlaceholder();
-            renderPlayButton();
-            syncMuteButton();
-            renderFullscreenLabel();
-            if (streamOpen) applyRoomStatus();
-        }
-
-        function renderLangSelect() {
-            Object.entries(LANG_NAMES).forEach(([code, name]) => {
-                const option = document.createElement('option');
-                option.value = code;
-                option.textContent = name;
-                langSelect.append(option);
-            });
-            langSelect.addEventListener('change', () => applyLang(langSelect.value));
-        }
-
-        /* ---------- Flux par langue ---------- */
-
-        let currentStream = STREAMS.find((stream) => stream.url) || STREAMS[0];
-
-        function renderStreamPicker() {
-            streamPicker.innerHTML = '';
-            STREAMS.forEach((stream) => {
-                const button = document.createElement('button');
-                button.type = 'button';
-                button.className = 'stream-option';
-                button.setAttribute('aria-pressed', String(stream.id === currentStream.id));
-                const name = document.createElement('span');
-                name.textContent = stream.name;
-                button.append(name);
-                if (!stream.url) {
-                    button.disabled = true;
-                    const soon = document.createElement('small');
-                    soon.textContent = t('streamSoon');
-                    button.append(soon);
-                }
-                button.addEventListener('click', () => selectStream(stream.id));
-                streamPicker.append(button);
-            });
-        }
-
-        function selectStream(id) {
-            const stream = STREAMS.find((item) => item.id === id);
-            if (!stream || !stream.url || stream.id === currentStream.id) return;
-            currentStream = stream;
-            renderStreamPicker();
-            if (started) {
-                playbackRequested = !video.paused;
-                startPlayer();
-            }
-        }
-
-        /* ---------- États affichés (rendus à nouveau au changement de langue) ---------- */
-
-        let statusState = { key: 'statusIdle', args: [], error: false };
-        let visitorState = { key: 'visitorsConfigure', args: [] };
-        let chatStatusKey = 'chatConnecting';
-        let placeholderKey = 'chatPlaceholderLoading';
-
-        function setPlayerStatus(key, { args = [], error = false } = {}) {
-            statusState = { key, args, error };
-            renderPlayerStatus();
-        }
-
-        function renderPlayerStatus() {
-            playerStatus.textContent = t(statusState.key, ...statusState.args);
-            playerStatus.classList.toggle('is-error', statusState.error);
-        }
-
-        function setChatStatus(key) {
-            chatStatusKey = key;
-            renderChatStatus();
-        }
-
-        function renderChatStatus() {
-            chatStatus.textContent = t(chatStatusKey);
-        }
-
-        function setVisitors(key, args = []) {
-            visitorState = { key, args };
-            renderVisitors();
-        }
-
-        function renderVisitors() {
-            visitorCount.textContent = t(visitorState.key, ...visitorState.args);
-        }
-
-        function renderPlaceholder() {
-            if (chatPlaceholder.isConnected) chatPlaceholder.textContent = t(placeholderKey);
-        }
-
-        function renderFullscreenLabel() {
-            fullscreenButton.setAttribute('aria-label', t(document.fullscreenElement ? 'exitFullscreenLabel' : 'fullscreenLabel'));
-        }
-
-        function syncMuteButton() {
-            volumeIcon.toggleAttribute('hidden', video.muted);
-            mutedIcon.toggleAttribute('hidden', !video.muted);
-            muteButton.setAttribute('aria-pressed', String(video.muted));
-            muteButton.setAttribute('aria-label', t(video.muted ? 'unmuteLabel' : 'muteLabel'));
-        }
-
-        function renderPlayButton() {
-            const playing = started && !video.paused;
-            const blocked = roomFull && !started;
-            playButtonIcon.textContent = playing ? 'Ⅱ' : '▶';
-            playButtonLabel.textContent = blocked ? t('roomFullBtn') : t(playing ? 'pause' : 'play');
-            playButton.setAttribute('aria-label', t(playing ? 'pauseAria' : 'playAria'));
-            playButton.disabled = blocked;
-            reloadButton.hidden = !started;
-            videoWrapper.classList.toggle('is-live', playing);
-        }
-
         /* ---------- Lecteur vidéo ---------- */
 
         let hls = null;
@@ -1149,6 +590,24 @@
         let retryTimer = null;
         let mediaRecovered = false;
         let hideControlsTimer = null;
+        let gateInterval = null;
+        let streamOpen = false;
+        let roomFull = false;
+
+        function setPlayerStatus(message, isError = false) {
+            playerStatus.textContent = message;
+            playerStatus.classList.toggle('is-error', Boolean(isError));
+        }
+
+        function renderPlayButton() {
+            const playing = started && !video.paused;
+            const blocked = roomFull && !started;
+            playButtonIcon.textContent = playing ? 'Ⅱ' : '▶';
+            playButtonLabel.textContent = blocked ? 'Direct complet' : (playing ? 'Mettre en pause' : 'Démarrer le direct');
+            playButton.setAttribute('aria-label', playing ? 'Mettre le direct en pause' : 'Démarrer le direct');
+            playButton.disabled = blocked;
+            videoWrapper.classList.toggle('is-live', playing);
+        }
 
         function showRetry(show) {
             retryButton.hidden = !show;
@@ -1164,11 +623,6 @@
 
         function startPlayer() {
             clearRetryTimer();
-            const url = currentStream.url;
-            if (!url) {
-                setPlayerStatus('statusNoStream', { error: true });
-                return;
-            }
             started = true;
             streamReady = false;
             mediaRecovered = false;
@@ -1181,19 +635,19 @@
             video.onerror = null;
             video.load();
             showRetry(false);
-            setPlayerStatus('statusConnecting');
+            setPlayerStatus('Connexion au flux…');
             renderPlayButton();
 
             // Sur WebKit (Safari, iPhone, iPad), la lecture HLS native ignore les règles CORS
             // et suit les redirections que hls.js ne peut pas franchir.
             if (video.canPlayType('application/vnd.apple.mpegurl')) {
-                video.src = url;
+                video.src = STREAM_URL;
                 video.onloadedmetadata = () => {
                     streamReady = true;
                     autoRetries = 0;
-                    setPlayerStatus('statusIdle');
+                    setPlayerStatus('Appuie sur Démarrer le direct.');
                     if (playbackRequested) {
-                        video.play().catch(() => setPlayerStatus('statusIdle', { error: true }));
+                        video.play().catch(() => setPlayerStatus('Appuie sur Démarrer le direct.', true));
                     }
                 };
                 video.onerror = handleFatalError;
@@ -1214,40 +668,40 @@
                 hls.on(window.Hls.Events.MANIFEST_PARSED, () => {
                     streamReady = true;
                     autoRetries = 0;
-                    setPlayerStatus('statusIdle');
+                    setPlayerStatus('Appuie sur Démarrer le direct.');
                     if (playbackRequested) {
-                        video.play().catch(() => setPlayerStatus('statusIdle', { error: true }));
+                        video.play().catch(() => setPlayerStatus('Appuie sur Démarrer le direct.', true));
                     }
                 });
                 hls.on(window.Hls.Events.ERROR, (_event, data) => {
                     if (!data.fatal) return;
                     if (data.type === window.Hls.ErrorTypes.MEDIA_ERROR && !mediaRecovered) {
                         mediaRecovered = true;
-                        setPlayerStatus('statusRecovering');
+                        setPlayerStatus('Reprise de la lecture…');
                         hls.recoverMediaError();
                         return;
                     }
                     handleFatalError();
                 });
-                hls.loadSource(url);
+                hls.loadSource(STREAM_URL);
                 hls.attachMedia(video);
                 return;
             }
 
             showRetry(false);
-            setPlayerStatus('statusNoHls', { error: true });
+            setPlayerStatus('La lecture HLS n’est pas prise en charge par ce navigateur.', true);
         }
 
         function handleFatalError() {
             streamReady = false;
             if (autoRetries >= MAX_AUTO_RETRIES) {
-                setPlayerStatus('statusUnavailable', { error: true });
+                setPlayerStatus('Le direct est momentanément indisponible.', true);
                 showRetry(true);
                 return;
             }
             autoRetries += 1;
             const delay = Math.min(20, autoRetries * 4);
-            setPlayerStatus('statusReconnectIn', { args: [delay], error: true });
+            setPlayerStatus(`Reconnexion au direct dans ${delay} s…`, true);
             clearRetryTimer();
             retryTimer = window.setTimeout(startPlayer, delay * 1000);
         }
@@ -1266,8 +720,7 @@
             playerContainer.classList.remove('controls-hidden');
         }
 
-        // Pendant la lecture, les boutons se cachent. Un tap sur la vidéo les réaffiche,
-        // puis ils se recachent après 3 secondes tant que le direct tourne.
+        // Pendant la lecture, le bouton se cache ; un tap sur la vidéo le réaffiche.
         function scheduleHideControls() {
             window.clearTimeout(hideControlsTimer);
             hideControlsTimer = window.setTimeout(() => {
@@ -1276,10 +729,6 @@
         }
 
         /* ---------- Compte à rebours et limite de visiteurs ---------- */
-
-        let gateInterval = null;
-        let streamOpen = false;
-        let roomFull = false;
 
         function streamStartTime() {
             return new Date(STREAM_START_AT).getTime();
@@ -1292,7 +741,7 @@
             const minutes = Math.floor((total % 3600) / 60);
             const seconds = total % 60;
             const clock = [hours, minutes, seconds].map((value) => String(value).padStart(2, '0')).join(':');
-            return days > 0 ? `${days} ${t('dayShort')} ${clock}` : clock;
+            return days > 0 ? `${days} j ${clock}` : clock;
         }
 
         function openStreamGate() {
@@ -1334,9 +783,9 @@
         function applyRoomStatus() {
             if (!streamOpen || started) return;
             if (roomFull) {
-                setPlayerStatus('statusRoomFull', { args: [MAX_VIEWERS], error: true });
+                setPlayerStatus(`Le direct est complet (plus de ${MAX_VIEWERS} personnes connectées). Reviens dans quelques minutes.`, true);
             } else {
-                setPlayerStatus('statusOpen');
+                setPlayerStatus('Le direct est ouvert. Appuie sur Démarrer.');
             }
             renderPlayButton();
         }
@@ -1346,11 +795,11 @@
         copyIban.addEventListener('click', async () => {
             try {
                 await navigator.clipboard.writeText(ibanValue.textContent.replace(/\s/g, ''));
-                copyIban.textContent = t('ibanCopied');
+                copyIban.textContent = 'IBAN copié';
             } catch (_error) {
-                copyIban.textContent = t('ibanSelect');
+                copyIban.textContent = 'Sélectionne l’IBAN à la main';
             }
-            window.setTimeout(() => { copyIban.textContent = t('copyIban'); }, 2500);
+            window.setTimeout(() => { copyIban.textContent = 'Copier l’IBAN'; }, 2500);
         });
 
         playButton.addEventListener('click', () => {
@@ -1364,9 +813,9 @@
                 playbackRequested = true;
                 if (streamReady) {
                     if (hls) hls.startLoad(-1);
-                    video.play().catch(() => setPlayerStatus('statusCannotStart', { error: true }));
+                    video.play().catch(() => setPlayerStatus('Le flux ne peut pas démarrer. Réessaie.', true));
                 } else {
-                    setPlayerStatus('statusStillConnecting');
+                    setPlayerStatus('Reconnexion au direct en cours…');
                 }
                 return;
             }
@@ -1381,16 +830,8 @@
             startPlayer();
         });
 
-        // Relance manuelle : recharge le flux depuis le direct, à tout moment pendant la diffusion.
-        reloadButton.addEventListener('click', () => {
-            if (!streamOpen || !started) return;
-            autoRetries = 0;
-            playbackRequested = true;
-            startPlayer();
-        });
-
         video.addEventListener('playing', () => {
-            setPlayerStatus('statusPlaying');
+            setPlayerStatus('Lecture en cours.');
             renderPlayButton();
             scheduleHideControls();
         });
@@ -1399,37 +840,13 @@
             showControls();
         });
         video.addEventListener('waiting', () => {
-            if (playbackRequested && !video.paused) setPlayerStatus('statusBuffering');
+            if (playbackRequested && !video.paused) setPlayerStatus('Mise en mémoire tampon…');
         });
 
         videoWrapper.addEventListener('click', () => {
             showControls();
             if (!video.paused) scheduleHideControls();
         });
-
-        muteButton.addEventListener('click', () => {
-            video.muted = !video.muted;
-            syncMuteButton();
-        });
-        video.addEventListener('volumechange', syncMuteButton);
-
-        fullscreenButton.addEventListener('click', async () => {
-            if (document.fullscreenElement) {
-                if (document.exitFullscreen) await document.exitFullscreen();
-                return;
-            }
-            try {
-                if (playerContainer.requestFullscreen) {
-                    await playerContainer.requestFullscreen();
-                } else if (video.webkitEnterFullscreen) {
-                    video.webkitEnterFullscreen();
-                }
-            } catch (_error) {
-                setPlayerStatus('statusNoFullscreen', { error: true });
-            }
-        });
-
-        document.addEventListener('fullscreenchange', renderFullscreenLabel);
 
         document.addEventListener('visibilitychange', () => {
             if (document.visibilityState !== 'visible') return;
@@ -1465,7 +882,7 @@
             const timestamp = typeof message.sentAt === 'string' ? Date.parse(message.sentAt) : Date.now();
             const date = Number.isFinite(timestamp) ? new Date(timestamp) : new Date();
             time.dateTime = date.toISOString();
-            time.textContent = new Intl.DateTimeFormat(t('locale'), { hour: '2-digit', minute: '2-digit' }).format(date);
+            time.textContent = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit' }).format(date);
             const text = document.createElement('p');
             text.className = 'chat-message-text';
             text.textContent = message.text.slice(0, 300);
@@ -1488,9 +905,8 @@
 
         function enableChatForm() {
             chatReady = true;
-            setChatStatus('chatConnected');
-            placeholderKey = 'chatEmpty';
-            renderPlaceholder();
+            chatStatus.textContent = 'Connecté';
+            if (chatPlaceholder.isConnected) chatPlaceholder.textContent = 'Aucun message pour l’instant. Lance la discussion.';
             chatUsername.disabled = false;
             chatMessage.disabled = false;
             chatSend.disabled = false;
@@ -1510,7 +926,7 @@
                 sessionPseudo = username;
                 const now = Date.now();
                 if (now - lastSentAt < MIN_SEND_INTERVAL) {
-                    setChatStatus('chatRate');
+                    chatStatus.textContent = 'Un message toutes les 2 secondes.';
                     return;
                 }
                 lastSentAt = now;
@@ -1518,9 +934,9 @@
                 try {
                     await sendMessage({ username, text, sentAt: new Date().toISOString() });
                     chatMessage.value = '';
-                    setChatStatus('chatConnected');
+                    chatStatus.textContent = 'Connecté';
                 } catch (_error) {
-                    setChatStatus('chatNotSent');
+                    chatStatus.textContent = 'Message non envoyé';
                 } finally {
                     chatSend.disabled = false;
                     chatMessage.focus();
@@ -1543,7 +959,7 @@
                 if (status === 'SUBSCRIBED') {
                     enableChatForm();
                 } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
-                    setChatStatus('chatFailed');
+                    chatStatus.textContent = 'Connexion impossible';
                 }
             });
 
@@ -1563,7 +979,7 @@
                 if (isMissingTable(probe.error)) {
                     startBroadcastChat(client);
                 } else {
-                    setChatStatus('chatFailed');
+                    chatStatus.textContent = 'Connexion impossible';
                 }
                 return;
             }
@@ -1575,7 +991,7 @@
                 .limit(50);
 
             if (history.error) {
-                setChatStatus('chatFailed');
+                chatStatus.textContent = 'Connexion impossible';
                 return;
             }
 
@@ -1590,7 +1006,7 @@
                     if (status === 'SUBSCRIBED') {
                         enableChatForm();
                     } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
-                        setChatStatus('chatFailed');
+                        chatStatus.textContent = 'Connexion impossible';
                     }
                 });
 
@@ -1613,7 +1029,7 @@
             function updateVisitorCount() {
                 const presence = visitorChannel.presenceState();
                 const count = Object.values(presence).reduce((total, visitors) => total + visitors.length, 0);
-                setVisitors('visitors', [count]);
+                visitorCount.textContent = `${count} ${count === 1 ? 'personne' : 'personnes'} en direct`;
                 updateRoomState(count);
             }
 
@@ -1623,11 +1039,11 @@
                     try {
                         await visitorChannel.track({ online_at: new Date().toISOString() });
                     } catch (_error) {
-                        setVisitors('visitorsUnavailable');
+                        visitorCount.textContent = 'Compteur indisponible';
                     }
                     updateVisitorCount();
                 } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
-                    setVisitors('visitorsUnavailable');
+                    visitorCount.textContent = 'Compteur indisponible';
                 }
             });
 
@@ -1641,31 +1057,27 @@
         async function configureRealtime() {
             const configured = SUPABASE_URL.startsWith('https://') && SUPABASE_ANON_KEY.length > 20;
             if (!configured) {
-                setVisitors('visitorsConfigure');
-                setChatStatus('chatConfigure');
+                visitorCount.textContent = 'Compteur à configurer';
+                chatStatus.textContent = 'Connexion à configurer';
                 return;
             }
             if (!window.supabase) {
-                setVisitors('visitorsUnavailable');
-                setChatStatus('chatServiceUnavailable');
+                visitorCount.textContent = 'Compteur indisponible';
+                chatStatus.textContent = 'Service de chat indisponible';
                 return;
             }
 
-            setChatStatus('chatConnecting');
+            chatStatus.textContent = 'Connexion…';
             const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
             startPresence(client);
             await startChat(client);
         }
 
-        /* ---------- Démarrage ---------- */
-
-        renderLangSelect();
-        applyLang(lang);
         initStreamGate();
 
         configureRealtime().catch(() => {
-            setVisitors('visitorsUnavailable');
-            setChatStatus('chatFailed');
+            visitorCount.textContent = 'Compteur indisponible';
+            chatStatus.textContent = 'Connexion impossible';
         });
     </script>
 </body>
