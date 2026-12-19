@@ -1,0 +1,60 @@
+MMK FIGHT — Guide de mise en ligne
+
+1. Choisir la version
+Le ZIP contient le site modifiable. Décompresse-le et garde index.html, les
+fichiers CSS et JS et le dossier assets côte à côte à la racine du site.
+Tu peux aussi déployer le ZIP directement avec Cloudflare Pages Direct Upload.
+Le fichier HTML autonome fourni séparément embarque l’affiche, les scripts et
+les polices. Il peut remplacer le site entier. Pour la vignette des réseaux
+sociaux, publie aussi assets/affiche.webp à l’adresse indiquée dans og:image.
+
+2. Brancher la diffusion anglaise
+Ouvre index.html dans un éditeur. Les réglages sont dans CONFIG, en haut.
+Colle l’URL HLS autorisée dans les guillemets vides de streams.en.
+Le lecteur attend un manifeste .m3u8, pas une page web.
+Teste avec testMode réglé sur true en HTTPS, puis remets false en production.
+Le flux et ses segments doivent accepter l’origine du site dans leurs règles
+CORS si les domaines diffèrent. Ne place aucun secret dans le HTML public.
+La langue de l’interface et celle de la piste audio sont indépendantes.
+La source choisie doit elle-même diffuser en anglais.
+Sans adresse, le site garde le compte à rebours et renvoie vers l’événement UFC
+et Paramount+ US (abonnement, selon le territoire).
+La fin à 05 h à Paris est estimée. Modifie end si nécessaire. Un lecteur déjà
+actif peut continuer au-delà. Les nouveaux visiteurs voient la fin de la soirée.
+
+3. Vérifier le chat
+Le projet Supabase et la clé publiable proviennent du code fourni.
+Dans le tableau de bord Supabase, vérifier les permissions de lecture et
+d’insertion, les règles RLS, les limites côté serveur et la publication Realtime
+des INSERT sur public.chat_messages (id, username, text, created_at).
+Ne jamais remplacer la clé publique par une clé secrète ou service_role.
+Si la table est absente, le site essaie le canal Broadcast sans historique.
+Si la connexion initiale échoue, le mode « Chat local » permet de discuter
+entre onglets du même navigateur et de la même origine. Cliquer sur le statut
+pour retenter la connexion. Les messages locaux ne sont pas publiés.
+Tester avec deux navigateurs avant la soirée. La présence compte les onglets
+connectés, pas les lectures vidéo réelles. Le seuil 30, la réouverture sous 25
+et le délai de 2 secondes entre messages ne sont que des contrôles d’interface.
+Ils ne garantissent pas une capacité ni une protection anti-spam côté serveur.
+Mettre chatEnabled sur false pour masquer le chat.
+
+4. Personnaliser
+L’IBAN de soutien est visible dans le code public. Pour retirer le bouton,
+remplace la valeur de iban par une chaîne vide et supprime le numéro.
+Le site utilise l’adresse mmkfight.pages.dev. Si elle change, mettre à jour
+les balises canonical, Open Graph, siteURL et l’identifiant du calendrier.
+L’affiche générée est une illustration. Pour la remplacer, modifie poster.
+La sélection de combats et les statistiques dans app.js sont statiques.
+Vérifie la carte officielle avant le direct. Les pronostics et la feuille de
+score restent dans le navigateur. Les pronostics ferment au début des préliminaires.
+Raccourcis vidéo hors des champs de saisie et des boutons
+Espace ou K pour la pause, M pour le son, F pour le plein écran, C pour le cinéma.
+
+Sources
+https://www.ufc.com/event/ufc-fight-night-january-16-2027
+https://www.ufc.com/athlete/yair-rodriguez
+https://www.ufc.com/athlete/steve-garcia
+https://www.paramountplus.com/shows/ufc-fight-night/
+
+Bibliothèques fournies sous licence dans assets
+HLS.js 1.7.5, Supabase JS 2.120.1, polices Inter, Anton et Oswald.
