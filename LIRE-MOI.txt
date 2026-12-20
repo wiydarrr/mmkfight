@@ -1,7 +1,7 @@
 MMK FIGHT — Exploitation
 
-L’aperçu de 30 secondes affiche le programme courant de la chaîne UFC de
-Pluto TV. Le flux est en anglais et ne garantit pas la retransmission de
+L’aperçu de 30 secondes affiche le programme courant de la chaîne UFC.
+Le flux est en anglais et ne garantit pas la retransmission de
 Rodriguez–Garcia. La disponibilité varie selon la région et les droits locaux.
 Les conditions du diffuseur restent applicables.
 
