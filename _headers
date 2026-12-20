@@ -3,7 +3,7 @@
   X-Frame-Options: DENY
   Referrer-Policy: no-referrer
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; base-uri 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://mmkfight.pages.dev wss://mmkfight.pages.dev https://*.plutotv.net https://jyvnqqqycjnvdnsnwtfq.supabase.co wss://jyvnqqqycjnvdnsnwtfq.supabase.co; media-src 'self' blob: https://mmkfight.pages.dev https://*.plutotv.net; img-src 'self' data:; worker-src 'self' blob:; frame-ancestors 'none'; object-src 'none'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://mmkfight.pages.dev wss://mmkfight.pages.dev https://*.plutotv.net https://jyvnqqqycjnvdnsnwtfq.supabase.co wss://jyvnqqqycjnvdnsnwtfq.supabase.co; media-src 'self' data: blob: https://mmkfight.pages.dev https://*.plutotv.net; img-src 'self' data:; worker-src 'self' blob:; frame-ancestors 'none'; object-src 'none'; form-action 'self'
 /assets/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /app.js
