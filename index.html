@@ -14,8 +14,8 @@
 <meta property="og:image" content="https://mmkfight.pages.dev/assets/affiche.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 36'%3E%3Crect width='42' height='36' rx='8' fill='%23090a0b'/%3E%3Cpath fill='%23c4fc37' d='M4 29L13 7h7l-9 22zm10 0 9-22h7l-9 22zm10 0 9-22h6l-9 22z'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=90f85b545a32">
-<script defer src="app.js?v=e3ee8ff8a3a0"></script>
+<link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=e0a574c55e81">
+<script defer src="app.js?v=201b5b1e3e4f"></script>
 </head>
 <body id="top">
 <header class="mast">
@@ -89,10 +89,14 @@
               <button id="start" class="btn bright"></button>
             </div>
           </div>
-          <div class="previewBar" id="previewBar" hidden>
-            <span data-t="nowPlaying"></span>
-            <b id="secondsLeft" role="timer">0:30</b>
-            <button class="square" id="closePreview" data-label="close"><i data-icon="close"></i></button>
+          <div class="videoOverlay">
+            <span class="watermark" aria-hidden="true">MMK<span>FIGHT</span></span>
+            <div class="previewBar" id="previewBar" hidden>
+              <span data-t="nowPlaying"></span>
+              <span data-t="preview"></span>
+              <b id="secondsLeft" role="timer">0:30</b>
+              <button class="square" id="closePreview" data-label="close"><i data-icon="close"></i></button>
+            </div>
           </div>
           <button id="exitFull" class="square" hidden data-label="exitFull"><i data-icon="shrink"></i></button>
           <span id="load" role="status" hidden></span>
