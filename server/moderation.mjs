@@ -67,10 +67,18 @@ function abusive(raw){
  if(/(?:^| )(?:allah|allahu|dieu|jesus|god|islam|coran|bible|prophete|mahomet|religion)(?: |$)/.test(words)&&/\b(?:vrai|faux|seul|insulte|merde|pute|haine|supreme|akbar|meilleur|superieur|inferieur|nique|mort|sale)\b/.test(words))return true;
  return /(?:انا|أنا)\s*(?:هو\s*)?الله|я\s+(?:настоящий\s+)?(?:бог|аллах)/iu.test(raw);
 }
+// Les annonces copiées par ce spammeur enchaînent des noms et des années.
+export function yearListSpam(text) {
+  const clean = fold(text).replace(/[^a-z0-9]+/g, " ").trim();
+  const pairs = clean.match(/\b[a-z]{3,18} (?:19\d{2}|20\d{2}|2100)\b/g) ?? [];
+  if (pairs.length < 3) return false;
+  const matched = pairs.reduce((count, pair) => count + pair.length, 0);
+  return matched + pairs.length - 1 >= clean.length * 0.8;
+}
 export function moderation(name,text,allowLinks=false){
  if(/mmk-[0-9a-f]{32}/i.test(text+name))return "secret";
  if(abusive(name)||spamArt(name)||offTopic(name)||hateful(name,true)||hasLink(name))return "name";
  if(!allowLinks&&hasLink(text))return "link";
- if(abusive(text)||spamArt(text)||offTopic(text)||hateful(text,false))return "text";
+ if(yearListSpam(text)||abusive(text)||spamArt(text)||offTopic(text)||hateful(text,false))return "text";
  return null;
 }

@@ -5,7 +5,8 @@ import { ReviewQueue } from "./review.mjs";
 import { SlowMode } from "./slow.mjs";
 import { SupportBot } from "./support.mjs";
 import { Staff } from "./staff.mjs";
-import { moderation } from "./moderation.mjs";
+import { NetworkLimit } from "./network.mjs";
+import { moderation, yearListSpam } from "./moderation.mjs";
 
 const start = 1798138800000;
 const publicKey = {"kty":"EC","x":"vEOtlX-6nF3ZtidpWGQgI1xgzVEs50k3M9QpmPBZxEE","y":"Q5p3-ku9IfeLUt9KmrQHhN6JiUQEDKQ1J6JZmqoq_xo","crv":"P-256"};
@@ -86,19 +87,41 @@ export class FightRoom extends DurableObject {
     this.slow=new SlowMode();
     this.staff=new Staff(this,start,publicKey);
     this.bot=new SupportBot(this);
+    this.network=new NetworkLimit(this.sql);
+    this.cleanYearSpam();
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair("ping","pong"));
   }
-  async fetch(){
+  cleanYearSpam(){
+    const migration="clean-year-list-spam";
+    if(this.sql.exec("SELECT key FROM room_settings WHERE key=?",migration).toArray().length)return;
+    this.ctx.storage.transactionSync(()=>{
+      for(const row of this.sql.exec("SELECT id,body FROM messages").toArray()){
+        if(!yearListSpam(JSON.parse(row.body).text))continue;
+        this.sql.exec("DELETE FROM messages WHERE id=?",row.id);
+      }
+      const pin=this.staff.pin();
+      if(pin&&yearListSpam(pin.text))this.sql.exec("DELETE FROM room_settings WHERE key='pin'");
+      this.sql.exec("INSERT INTO room_settings VALUES(?,?)",migration,String(Date.now()));
+    });
+    for(const ws of this.ctx.getWebSockets(channel)){
+      if(!ws.deserializeAttachment()?.network){
+        try{ws.close(1012,"reconnect")}catch{}
+      }
+    }
+  }
+  async fetch(request){
     // Au retour du premier spectateur, émettre au plus une annonce, sans rattrapage.
     if(this.bot.state.link&&!this.ctx.getWebSockets(channel).length){
       this.bot.tick(true);
       await this.schedule(true);
     }
+    // Cette adresse vient de Cloudflare. Le navigateur ne fournit pas la clé du quota.
+    const network=await this.network.bucket(request.headers.get("CF-Connecting-IP"));
     const pair=new WebSocketPair();
     const socket=pair[1];
     this.ctx.acceptWebSocket(socket,[channel]);
     const nonce=crypto.randomUUID();
-    socket.serializeAttachment({nonce,version});
+    socket.serializeAttachment({nonce,version,network});
     const rows=this.sql.exec("SELECT body FROM messages WHERE stamp > ? ORDER BY seq DESC LIMIT 100",Date.now()-DAY)
       .toArray().reverse().map(row=>JSON.parse(row.body));
     socket.send(encode({type:"ready",nonce,pin:this.bot.active()||this.staff.pin(),online:this.ctx.getWebSockets(channel).length,rows}));
@@ -167,6 +190,9 @@ export class FightRoom extends DurableObject {
       row.replyTo=replyTo;
     }
     if(spectator){
+      if(!session.network)return socket.close(1012,"reconnect");
+      const wait=this.network.reserve(session.network,stamp);
+      if(wait)return reject("rate",wait);
       session.name=username;
       this.slow.accepted(socket,session,text,stamp);
       return this.review.add(socket,session,row,stamp);
@@ -184,7 +210,7 @@ export class FightRoom extends DurableObject {
   async schedule(online=this.ctx.getWebSockets(channel).length>0){
     // L’objet dispose d’une seule alarme pour le bot et la rétention de l’historique.
     const first=this.sql.exec("SELECT MIN(stamp) AS stamp FROM messages").one().stamp;
-    const due=Math.min(first==null?Infinity:first+DAY,this.bot.deadline(online),this.review.deadline());
+    const due=Math.min(first==null?Infinity:first+DAY,this.bot.deadline(online),this.review.deadline(),this.network.deadline());
     if(Number.isFinite(due))await this.ctx.storage.setAlarm(due);
     else await this.ctx.storage.deleteAlarm();
   }
@@ -192,7 +218,9 @@ export class FightRoom extends DurableObject {
     this.sql.exec("DELETE FROM messages WHERE stamp <= ?",Date.now()-DAY);
     if(!this.staff.pin())this.sql.exec("DELETE FROM room_settings WHERE key='pin'");
     const online=this.ctx.getWebSockets(channel).length>0;
-    this.review.publishDue(Date.now());
+    const now=Date.now();
+    this.review.publishDue(now);
+    this.network.prune(now);
     this.bot.tick(online);
     await this.schedule(online);
   }
