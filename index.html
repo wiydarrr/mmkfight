@@ -14,8 +14,8 @@
 <meta property="og:image" content="https://mmkfight.pages.dev/assets/paul-doumbe.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 36'%3E%3Crect width='42' height='36' rx='8' fill='%23090a0b'/%3E%3Cpath fill='%23ff293e' d='M4 29L13 7h7l-9 22zm10 0 9-22h7l-9 22zm10 0 9-22h6l-9 22z'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=79977db7893b">
-<script defer src="app.js?v=066bb773507a"></script>
+<link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=fef4e11f5504">
+<script defer src="app.js?v=a8c0fb29fd52"></script>
 </head>
 <body id="top">
 <header class="mast">
@@ -111,7 +111,10 @@
         </div>
         <form id="form">
           <div class="emojis" id="emojis"></div>
-          <label class="field"><i data-icon="user"></i><input id="username" maxlength="24" autocomplete="nickname" data-label="username" required></label>
+          <label class="field"><i data-icon="user"></i><input id="username" maxlength="24" autocomplete="nickname" data-label="username" required>
+            <span id="nameLock" hidden><i data-icon="lock"></i><span id="lockHint" class="sr" data-t="nameLocked"></span></span>
+            <span hidden id="ownerChip"></span>
+          </label>
           <div class="row compose">
             <label class="field"><input id="text" maxlength="300" autocomplete="off" data-label="message" required></label>
             <button class="btn bright" type="submit" id="send" data-label="send"><i data-icon="send"></i></button>
@@ -154,7 +157,9 @@
 <footer class="wrap">
   <a class="brand" href="#top">MMK<span>FIGHT</span></a>
   <span data-t="independent"></span>
-  <span>© <span id="year"></span> MMK FIGHT</span>
+  <div class="row"><span>© <span id="year"></span> MMK FIGHT</span>
+    <button class="square" id="adminAccess" data-label="adminAccess"><i data-icon="lock"></i></button>
+  </div>
 </footer>
 <dialog id="modal" aria-labelledby="modalTitle">
   <div class="row"><h2 id="modalTitle"></h2><button class="square" id="close" data-label="close"><i data-icon="close"></i></button></div>

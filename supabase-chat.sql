@@ -9,6 +9,9 @@ create table if not exists public.chat_messages (
     created_at timestamptz not null default now()
 );
 
+-- Le navigateur vérifie la signature de chaque badge.
+alter table public.chat_messages add column if not exists admin_proof jsonb;
+
 create index if not exists chat_messages_created_at_idx
     on public.chat_messages (created_at desc);
 

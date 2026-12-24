@@ -19,3 +19,10 @@ L’affiche est une création générée pour MMK FIGHT. Informations sportives
 et carte principale selon Most Valuable Promotions.
 https://www.mostvaluablepromotions.com/event/paul-vs-doumbe/
 https://www.mostvaluablepromotions.com/jake-paul-vs-cedric-doumbe-free-prelims-how-to-watch/
+
+Après le premier envoi réussi, le pseudo reste fixe jusqu’au prochain
+chargement de la page. Ce verrou est une règle de l’interface du chat.
+Le badge ADMIN exige une signature vérifiée sur chaque message. La clé
+privée se garde hors du dépôt. Le menu du cadenas permet au propriétaire
+de connecter ou déconnecter son navigateur sur le domaine principal.
+Le badge identifie le propriétaire du chat, sans privilège sur la base de données.
