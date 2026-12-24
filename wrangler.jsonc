@@ -5,7 +5,7 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/chat"]
+    "run_worker_first": ["/api/chat","/api/preview"]
   },
   "durable_objects": {
     "bindings": [{ "name": "ROOMS", "class_name": "FightRoom" }]

@@ -8,9 +8,12 @@ l’affiche à 20 h et demande la lecture automatique en sourdine. Le public
 peut activer le son dans le lecteur. Certains appareils exigent un appui.
 L’accès à l’URL du lecteur relève des réglages Cloudflare.
 
-Le chat public de mmkfight.com, www.mmkfight.com, mmkfight.pages.dev
+Les visiteurs de mmkfight.pages.dev sont redirigés vers mmkfight.com.
+Réimporte la clé admin d’origine sur https://mmkfight.com/#admin. Les modos
+qui utilisaient le domaine Pages doivent recevoir un nouveau code.
+Le chat public de mmkfight.com, www.mmkfight.com
 et wiydarrr.github.io/mmkfight utilise le même salon Cloudflare sur
-wss://mmkfight.com/api/chat?v=2. Le Worker mmkfight-com utilise le Durable
+wss://mmkfight.com/api/chat?v=3. Le Worker mmkfight-com utilise le Durable
 Object FightRoom pour cette soirée. Le serveur conserve au plus 100
 messages, visibles pendant 24 heures. Les copies de l’ancienne maquette
 restent locales et ne sont jamais publiées. Les clients se reconnectent
@@ -38,7 +41,7 @@ prochain chargement de la page. Les modos peuvent choisir leur pseudo
 avec le code, puis le modifier dans le chat.
 Le badge ADMIN exige une signature vérifiée sur chaque message. La clé
 privée se garde hors du dépôt. Le menu du cadenas permet au propriétaire
-de connecter ou déconnecter son navigateur sur mmkfight.pages.dev.
+de connecter ou déconnecter son navigateur sur mmkfight.com.
 Pour inviter un modo, ouvre le bouclier du chat comme admin, donne un nom
 à l’invitation et transmets le code en privé. Ton ami saisit le code dans
 le même menu sous 10 minutes. Le code à usage unique associe les droits
@@ -50,13 +53,15 @@ pendant au plus 24 h à compter de la publication du message d’origine.
 Seul l’admin peut supprimer ses propres messages ou gérer les invitations.
 Seuls l’admin et les modos peuvent publier des liens. Les filtres de mots
 et de liens restent imparfaits. L’envoi est limité à un message toutes les
-10 secondes. Le serveur bloque les répétitions et suspend temporairement
+60 secondes. Les messages des spectateurs restent privés pendant
+10 secondes pour vérifier les abus et les copier-coller entre comptes.
+L’admin et les modos publient immédiatement. Le serveur bloque les répétitions et suspend temporairement
 l’envoi en cas d’abus. Les visiteurs restent anonymes. Le délai et la mise
 en sourdine sont liés à la connexion et à un identifiant local aléatoire.
 Un autre navigateur ne peut pas être reconnu comme la même personne.
 
 Bot de soutien PayPal
-Dans https://mmkfight.pages.dev/#admin, ouvre le bouclier du chat puis
+Dans https://mmkfight.com/#admin, ouvre le bouclier du chat puis
 « Bot PayPal ». Colle ton adresse publique PayPal.Me ou ton lien de don
 PayPal. Vérifie le destinataire avant de cliquer sur « Activer le bot ».
 Le lien devient public. Seul l’admin peut le modifier ou arrêter le bot.
@@ -67,7 +72,7 @@ précédente revient sauf si la modération l’a retirée ou remplacée.
 L’arrêt du bot ou le remplacement du lien retire ses anciennes annonces.
 Le réglage reste enregistré pour ce salon après la déconnexion de l’admin.
 
-Avant 20 h, sur https://mmkfight.pages.dev/#admin, la clé admin validée
+Avant 20 h, sur https://mmkfight.com/#admin, la clé admin validée
 permet d’alterner entre Direct et Compte à rebours sous le lecteur.
 Le direct s’ouvre par défaut en sourdine. La déconnexion retire cet accès.
 À 20 h, la diffusion publique prend le relais sans recharger le lecteur.

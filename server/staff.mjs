@@ -113,6 +113,7 @@ export class Staff {
       const state=target.deserializeAttachment();
       if(!state||this.active(state))return deny();
       this.room.slow.mute(target,state);
+      this.room.review.cancel(state.nonce);
       safeSend(target,{type:"muted",retryMs:TTL});
     }
     this.sql.exec("DELETE FROM messages WHERE id=?",value);

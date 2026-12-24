@@ -1,6 +1,6 @@
 // Le serveur fait foi pour chaque connexion. Un identifiant aléatoire privé
 // prolonge le délai lors d'un rechargement sans pénaliser une IP partagée.
-const GAP=10000, WINDOW=60000, MUTE=600000;
+const GAP=60000, WINDOW=180000, MUTE=600000;
 function compact(text){
   return text.normalize("NFKD").toLowerCase().replace(/[^\p{L}\p{N}\p{S}]/gu,"")
     .replace(/(.)\1{2,}/gu,"$1$1") || text;

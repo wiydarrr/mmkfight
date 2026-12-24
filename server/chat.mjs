@@ -1,5 +1,7 @@
 import { DurableObject } from "cloudflare:workers";
 
+import { onRequest as preview } from "../functions/api/preview.js";
+import { ReviewQueue } from "./review.mjs";
 import { SlowMode } from "./slow.mjs";
 import { SupportBot } from "./support.mjs";
 import { Staff } from "./staff.mjs";
@@ -9,7 +11,7 @@ const start = 1798138800000;
 const publicKey = {"kty":"EC","x":"vEOtlX-6nF3ZtidpWGQgI1xgzVEs50k3M9QpmPBZxEE","y":"Q5p3-ku9IfeLUt9KmrQHhN6JiUQEDKQ1J6JZmqoq_xo","crv":"P-256"};
 const origins = new Set(["https://mmkfight.com","https://www.mmkfight.com","https://mmkfight.pages.dev","https://wiydarrr.github.io"]);
 const DAY = 86400000;
-const version="2";
+const version="3";
 const channel="chat-"+version;
 // Les anciens onglets se reconnectent automatiquement. Ils restent isolés du salon
 // et n’obtiennent qu’un avis de mise à jour, sans boucle de reconnexion.
@@ -28,6 +30,7 @@ function updateNotice(){
 export default {
   async fetch(request,env) {
     const url = new URL(request.url);
+    if(url.pathname==="/api/preview")return preview({request});
     if(url.pathname !== "/api/chat") return env.ASSETS.fetch(request);
     if(request.method!=="GET" || request.headers.get("Upgrade")?.toLowerCase()!=="websocket"){
       return Response.json({status:"websocket"},{status:426,headers:{"Cache-Control":"no-store"}});
@@ -65,32 +68,24 @@ export class FightRoom extends DurableObject {
     this.sql=ctx.storage.sql;
     this.sql.exec("CREATE TABLE IF NOT EXISTS messages (seq INTEGER PRIMARY KEY, id TEXT UNIQUE, stamp INTEGER, body TEXT)");
     this.sql.exec("CREATE TABLE IF NOT EXISTS room_settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)");
-    // Remise à zéro unique demandée par le propriétaire pour la soirée du 24 décembre.
-    if(start===1798138800000 && !this.sql.exec("SELECT key FROM room_settings WHERE key='reset-2026-12-24'").toArray().length){
+    this.review=new ReviewQueue(this);
+    // Effacement unique de la discussion, sans toucher aux rôles ni à la configuration.
+    const reset="reset-2026-12-24-review";
+    if(start===1798138800000&&!this.sql.exec("SELECT key FROM room_settings WHERE key=?",reset).toArray().length){
       ctx.storage.transactionSync(()=>{
         this.sql.exec("DELETE FROM messages");
-        this.sql.exec("INSERT INTO room_settings VALUES('reset-2026-12-24',?)",String(Date.now()));
-      });
-    }
-    this.slow=new SlowMode();
-    this.staff=new Staff(this,start,publicKey);
-    this.bot=new SupportBot(this);
-    const migration="filtered-"+version;
-    if(!this.sql.exec("SELECT key FROM room_settings WHERE key=?",migration).toArray().length){
-      // Nettoyer aussi les messages déjà enregistrés et l’éventuel épinglage.
-      const blocked=r=>moderation(r.username,r.text,!!(r.admin_proof||r.moderator));
-      ctx.storage.transactionSync(()=>{
-        for(const row of this.sql.exec("SELECT id,body FROM messages").toArray()){
-          if(blocked(JSON.parse(row.body)))this.sql.exec("DELETE FROM messages WHERE id=?",row.id);
-        }
-        const pin=this.staff.pin();
-        if(pin&&blocked(pin))this.sql.exec("DELETE FROM room_settings WHERE key='pin'");
-        this.sql.exec("INSERT INTO room_settings VALUES(?,?)",migration,String(Date.now()));
+        this.sql.exec("DELETE FROM pending_chat");
+        this.sql.exec("DELETE FROM room_settings WHERE key='pin'");
+        this.sql.exec("UPDATE room_settings SET value=json_remove(value,'$.pin') WHERE key='support'");
+        this.sql.exec("INSERT INTO room_settings VALUES(?,?)",reset,String(Date.now()));
       });
       for(const ws of ctx.getWebSockets()){
         try{if(ws.deserializeAttachment()?.version!==version)ws.close(4012,"reload")}catch{}
       }
     }
+    this.slow=new SlowMode();
+    this.staff=new Staff(this,start,publicKey);
+    this.bot=new SupportBot(this);
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair("ping","pong"));
   }
   async fetch(){
@@ -168,6 +163,11 @@ export class FightRoom extends DurableObject {
       if(!source.length)return reject("replyGone");
       row.replyTo=replyTo;
     }
+    if(!proof&&!moderator){
+      session.name=username;
+      this.slow.accepted(socket,session,text,stamp);
+      return this.review.add(socket,session,row,stamp);
+    }
     const stored=this.sql.exec("INSERT OR IGNORE INTO messages(id,stamp,body) VALUES(?,?,?)",row.id,stamp,JSON.stringify(row));
     if(!stored.rowsWritten)return reject("duplicate");
     if(!proof)session.name=username;
@@ -183,7 +183,7 @@ export class FightRoom extends DurableObject {
   async schedule(online=this.ctx.getWebSockets(channel).length>0){
     // L’objet dispose d’une seule alarme pour le bot et la rétention de l’historique.
     const first=this.sql.exec("SELECT MIN(stamp) AS stamp FROM messages").one().stamp;
-    const due=Math.min(first==null?Infinity:first+DAY,this.bot.deadline(online));
+    const due=Math.min(first==null?Infinity:first+DAY,this.bot.deadline(online),this.review.deadline());
     if(Number.isFinite(due))await this.ctx.storage.setAlarm(due);
     else await this.ctx.storage.deleteAlarm();
   }
@@ -191,6 +191,7 @@ export class FightRoom extends DurableObject {
     this.sql.exec("DELETE FROM messages WHERE stamp <= ?",Date.now()-DAY);
     if(!this.staff.pin())this.sql.exec("DELETE FROM room_settings WHERE key='pin'");
     const online=this.ctx.getWebSockets(channel).length>0;
+    this.review.publishDue(Date.now());
     this.bot.tick(online);
     await this.schedule(online);
   }

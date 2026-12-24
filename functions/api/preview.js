@@ -1,7 +1,7 @@
 // Seule la clé publique sert à valider la preuve envoyée par le navigateur.
 const publicKey = {"kty":"EC","x":"vEOtlX-6nF3ZtidpWGQgI1xgzVEs50k3M9QpmPBZxEE","y":"Q5p3-ku9IfeLUt9KmrQHhN6JiUQEDKQ1J6JZmqoq_xo","crv":"P-256"};
 const player = "https://customer-avrw63lkhh2z8xs4.cloudflarestream.com/766fb39d90f712c9f6444ce94d169e2e/iframe";
-const origin = "https://mmkfight.pages.dev";
+const origin = "https://mmkfight.com";
 
 export async function onRequest({request}) {
   const reply = (data, status=200) => Response.json(data, {

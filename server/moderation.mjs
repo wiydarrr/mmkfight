@@ -55,10 +55,22 @@ function spamArt(raw){
  if(/(.)\1{13,}/u.test(compact)||/(.{2,48})\1{3}/u.test(compact)||/(.{8,80})\1{2}/u.test(compact))return true;
  return false;
 }
+// Provocations religieuses, attaques ciblées et insultes. Ne pas bloquer les
+// prénoms de combattants ou les formulations courantes comme « inchallah ».
+function abusive(raw){
+ const s=fold(raw).replace(/[0134578@$!|+]/g,c=>({"0":"o","1":"i","3":"e","4":"a","5":"s","7":"t","8":"b","@":"a","$":"s","!":"i","|":"i","+":"t"})[c]);
+ const words=s.replace(/[^a-z]+/g," ").trim();
+ const short=words.replace(/ /g,"").replace(/([a-z])\1+/g,"$1");
+ if(/\b(?:fdp|ntm|ntmr|ntr|ntp|nqm|pd|pds|pute[s]?|salope[s]?|encule[es]?|encules|suceur[s]?|nique[s]?|niquer|niquez|connar[ds]*|pedes?|kike|tapete|tapette|zob|kafir|koufar|kouffar)\b/.test(words))return true;
+ if(/(?:fils?|filse|fis|fise|bande|espece)(?:de|d)?(?:put|pute|putin|pout|chiene|chien|salop|batard|pede)|(?:niq|nik|nek|nq|baise|bais|encul|bz|n[iy]k)(?:ue|er|e|ez|r)?(?:ta|sa|les|le|la|vos|ton|tes|des|votre|tous|tout|mo[iy])(?:mer|soeur|soer|famile|rac|dar|mort|per|pute|religion|arabe|noir|juif|musul|islam|chretien|alah|dieu|jesus)|(?:vas?|ale[zr]?)t?faire(?:encul|foutre)|encule|salop[e]?|n[iy]quetamer|ntm(?:la|les|sale|toi|fils)|suce(?:ma|la|mon)|(?:ta|sa)merelaput|(?:^|sale)(?:fdp|ntm|pd)$/.test(short))return true;
+ if(/(?:jesuis|jsuis|chui|chuis|jesui|jsui|moi|cestmoi|cmoi|im|iam|an[a]?|ici|voici|vrai|seul|faux|real)(?:le|la|un|une|the|ton|votre|vrai|seul|real|vraie){0,4}(?:alah|dieu|jesus|jesuschrist|god|prophete|mohamet|mahomet|muhamad)|(?:alah|dieu|jesus|prophete)(?:cestmoi|cmoi|estmort|nexistepas|estun|estune|akbar|uakbar)|(?:nique|nik|fuck|mort[a-z]{0,4}|insulte|hate|baise|chiesur|pisesur)(?:le|les|la|ton|du|des|sur|aux|au|l){0,2}(?:alah|dieu|jesus|coran|islam|bible|prophete|religion|eglise|mosque|synagogue|mohamed)|(?:sale|mortaux|dehorsles|tousles|nikles|niqueles|tuezles|gazezles)(?:rebeu|renoi|feuj|youd|y[a]?houd|arabe|musulman|juif|chretien|catho|neg|noir|blanc|bougnoul|islamiste|gay|pede|gitan|etranger|immigre|francais)|(?:creve|suicidetoi|vatetuer|jevaiste(?:tuer|violer)|jevaisvous(?:tuer|violer))/.test(short))return true;
+ if(/(?:^| )(?:allah|allahu|dieu|jesus|god|islam|coran|bible|prophete|mahomet|religion)(?: |$)/.test(words)&&/\b(?:vrai|faux|seul|insulte|merde|pute|haine|supreme|akbar|meilleur|superieur|inferieur|nique|mort|sale)\b/.test(words))return true;
+ return /(?:انا|أنا)\s*(?:هو\s*)?الله|я\s+(?:настоящий\s+)?(?:бог|аллах)/iu.test(raw);
+}
 export function moderation(name,text,allowLinks=false){
  if(/mmk-[0-9a-f]{32}/i.test(text+name))return "secret";
- if(spamArt(name)||offTopic(name)||hateful(name,true)||hasLink(name))return "name";
+ if(abusive(name)||spamArt(name)||offTopic(name)||hateful(name,true)||hasLink(name))return "name";
  if(!allowLinks&&hasLink(text))return "link";
- if(spamArt(text)||offTopic(text)||hateful(text,false))return "text";
+ if(abusive(text)||spamArt(text)||offTopic(text)||hateful(text,false))return "text";
  return null;
 }
