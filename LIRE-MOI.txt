@@ -33,3 +33,15 @@ Le badge ADMIN exige une signature vérifiée sur chaque message. La clé
 privée se garde hors du dépôt. Le menu du cadenas permet au propriétaire
 de connecter ou déconnecter son navigateur sur le domaine principal.
 Le badge identifie le propriétaire du chat, sans privilège sur la base de données.
+
+Avant 20 h, sur https://mmkfight.pages.dev/#admin, la clé admin validée
+permet d’alterner entre Direct et Compte à rebours sous le lecteur.
+Le direct s’ouvre par défaut en sourdine. La déconnexion retire cet accès.
+À 20 h, la diffusion publique prend le relais sans recharger le lecteur.
+Le choix de l’admin ne modifie ni les pronostics ni la vue des visiteurs.
+
+La fonction Cloudflare Pages /api/preview vérifie une signature distincte
+de celles du chat. La clé privée reste dans le navigateur. Le lien Stream
+déjà public reste utilisable directement. Pour en interdire l’accès en dehors
+du site, il faut activer les URL signées dans Cloudflare Stream et adapter
+la diffusion publique pour fournir des jetons de lecture à partir de 20 h.
