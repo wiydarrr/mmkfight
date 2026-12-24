@@ -1,32 +1,21 @@
-MMK FIGHT — Exploitation
+MMK FIGHT — Jake Paul vs Cédric Doumbé
 
-L’aperçu de 30 secondes affiche le programme courant de la chaîne UFC.
-Le flux est en anglais et ne garantit pas la retransmission de
-Rodriguez–Garcia. La disponibilité varie selon la région et les droits locaux.
-Les conditions du diffuseur restent applicables.
+Le compteur, les rappels et les pronostics visent la carte principale du
+24 décembre 2026 à 20 h à Paris, soit 19 h UTC et 23 h à Dubaï. Le choix
+du fuseau dans Programme ne change pas cette échéance. À zéro le compteur
+s'arrête et les pronostics sont clos. Ce site ne lit aucune vidéo.
 
-Cloudflare Pages exécute la fonction du lecteur. GitHub Pages sert une seconde
-copie du site et utilise la même fonction HTTPS. Le site, le compte à rebours
-et les pronostics restent indépendants des serveurs vidéo et du chat.
-L’aperçu démarre au clic. Le chronomètre commence à la première lecture,
-continue pendant la pause et revient à l’affiche si on quitte l’onglet.
-La durée d’accès côté serveur comprend une marge pour le chargement.
-Pendant la soirée, le bouton de la chaîne remplace l’aperçu.
-Début le 16 janvier 2027 à 23 h à Paris. Fin estimée le 17 à 5 h.
+La maquette utilise uniquement le chat local du navigateur. Les deux
+domaines publics de MMK FIGHT utilisent le chat Supabase existant.
+En mode Broadcast, chaque navigateur conserve pour cette soirée les
+100 derniers messages envoyés avec succès ou reçus pendant la connexion.
+Fermer l’onglet ne les efface pas. Effacer les données du site réinitialise
+cet historique. Les messages du mode local restent séparés du chat public.
+Si la table chat_messages existe, le site charge jusqu’à 100 messages
+depuis la table selon les règles de lecture Supabase.
+Les pronostics et la feuille de score des huit rounds sont privés.
 
-Les nouvelles connexions ne sont plus bloquées selon le nombre de visiteurs.
-Les segments vidéo viennent du réseau du fournisseur. Les lecteurs compatibles
-groupent les actualisations de listes sur WebSocket et peuvent reprendre sur
-HTTPS. Les limites du diffuseur, du plan Cloudflare et de Supabase demeurent.
-Surveiller les requêtes, les refus et les erreurs avant et pendant la soirée.
-Une capacité garantie nécessite un diffuseur autorisé et dimensionné.
-
-Aucune clé secrète ne doit être publiée. La clé Supabase cliente est publique.
-Les politiques RLS et la modération doivent être assurées côté Supabase.
-Les pronostics et la feuille de score sont enregistrés dans le navigateur.
-Le chat local ne partage les messages qu’entre onglets de même origine.
-
-Distribution optimisée, sans cartes de sources. Les licences des polices,
-de HLS.js et de Supabase JS sont conservées dans assets.
-Le dépôt contient les versions compilées. Conserver les sources modifiables
-séparément et ne pas déposer l’archive de développement dans le site public.
+L’affiche est une création générée pour MMK FIGHT. Informations sportives
+et carte principale selon Most Valuable Promotions.
+https://www.mostvaluablepromotions.com/event/paul-vs-doumbe/
+https://www.mostvaluablepromotions.com/jake-paul-vs-cedric-doumbe-free-prelims-how-to-watch/

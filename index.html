@@ -4,26 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0b0d">
-<title>MMK FIGHT — UFC Fight Night · Rodriguez vs Garcia</title>
-<meta name="description" content="Rodriguez vs Garcia à Dallas. Horaires, carte des combats, pronostics, diffusion et chat de la soirée MMA sur MMK FIGHT.">
+<title>Jake Paul vs Cédric Doumbé — MMK FIGHT</title>
+<meta name="description" content="Jake Paul contre Cédric Doumbé à la Coca-Cola Arena de Dubaï. Carte principale le 24 décembre 2026 à 20 h, heure de Paris. Pronostics, chat et feuille de score.">
 <link rel="canonical" href="https://mmkfight.pages.dev/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="MMK FIGHT — UFC Fight Night · Rodriguez vs Garcia">
-<meta property="og:description" content="American Airlines Center · Dallas, Texas · 16.01.2027">
+<meta property="og:title" content="MMK FIGHT — Jake Paul vs Cédric Doumbé">
+<meta property="og:description" content="Boxe anglaise · Dubaï · 24 décembre 2026 à 20 h, heure de Paris">
 <meta property="og:url" content="https://mmkfight.pages.dev/">
-<meta property="og:image" content="https://mmkfight.pages.dev/assets/affiche.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 36'%3E%3Crect width='42' height='36' rx='8' fill='%23090a0b'/%3E%3Cpath fill='%23c4fc37' d='M4 29L13 7h7l-9 22zm10 0 9-22h7l-9 22zm10 0 9-22h6l-9 22z'/%3E%3C/svg%3E">
+<meta property="og:image" content="https://mmkfight.pages.dev/assets/paul-doumbe.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 36'%3E%3Crect width='42' height='36' rx='8' fill='%23090a0b'/%3E%3Cpath fill='%23ff293e' d='M4 29L13 7h7l-9 22zm10 0 9-22h7l-9 22zm10 0 9-22h6l-9 22z'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=bf87af106607">
-<script defer src="app.js?v=4585c3493bfc"></script>
+<link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=79977db7893b">
+<script defer src="app.js?v=066bb773507a"></script>
 </head>
 <body id="top">
 <header class="mast">
   <div class="wrap head">
     <a class="brand" href="#top" aria-label="MMK Fight"><i></i>MMK<span>FIGHT</span></a>
     <nav>
-      <a href="#direct" class="active"><i data-icon="radio"></i><span data-t="direct"></span></a>
-      <a href="#fights"><i data-icon="octagon"></i><span data-t="bouts"></span></a>
+      <a href="#direct" class="active"><i data-icon="star"></i><span data-t="event"></span></a>
+      <a href="#fights"><i data-icon="glove"></i><span data-t="bouts"></span></a>
       <a href="#schedule"><i data-icon="calendar"></i><span data-t="schedule"></span></a>
     </nav>
     <div class="row right">
@@ -38,12 +38,12 @@
   <section id="direct">
     <div class="intro">
       <div class="event">
-        <div class="kicker"><i></i><span id="event"></span></div>
-        <h1><span id="a"></span> <em>VS</em> <span id="b"></span></h1>
+        <div class="kicker"><i></i><span data-t="boxing"></span><b></b><span data-t="weight"></span></div>
+        <h1><span id="a">Jake Paul</span> <em>VS</em> <span id="b">Cédric Doumbé</span></h1>
         <div class="meta">
           <span><i data-icon="calendar"></i><time id="date"></time></span>
+          <span><i data-icon="clock"></i><time id="parisTime"></time></span>
           <span><i data-icon="pin"></i><span id="city"></span></span>
-          <span><i data-icon="feather"></i><span data-t="feather"></span></span>
         </div>
       </div>
       <div class="row actions">
@@ -54,9 +54,8 @@
     <div class="grid" id="watch">
       <section id="screen" class="panel">
         <div id="stage">
-          <video id="video" crossorigin="anonymous" playsinline preload="none" lang="en" data-label="direct" hidden></video>
           <div id="cover">
-            <img id="poster" src="assets/affiche.webp" width="1672" height="941" decoding="async" fetchpriority="high" alt="">
+            <img id="poster" src="assets/paul-doumbe.webp" width="1672" height="941" decoding="async" fetchpriority="high" alt="Jake Paul face à Cédric Doumbé">
             <span class="badge"><i></i><span id="state"></span></span>
             <span class="watermark">MMK<span>FIGHT</span></span>
             <svg class="versus" aria-hidden="true" viewBox="0 0 170 150" fill="currentColor">
@@ -72,53 +71,23 @@
                 <path d="M10 128 15 38 17 43ZM36 145 121 107 110 116ZM35 95 94 13 61 55ZM46 110 85 49 62 89ZM89 61 158 35 120 46ZM80 130 158 98 119 117Z"/>
               </g>
             </svg>
-            <button type="button" class="btn bright" id="preview" hidden>
-              <i data-icon="play"></i><span data-t="preview"></span><b data-t="duration"></b>
-            </button>
             <div class="countbox" id="countbox">
-              <div class="caption" data-t="starts"></div>
-              <div class="count" role="timer">
-                <div><b id="days">00</b><small data-t="days"></small></div><i></i>
+              <div class="caption" id="caption"></div>
+              <div class="count" role="timer" aria-live="off">
+                <div id="dayUnit" hidden><b id="days">00</b><small data-t="days"></small></div><i id="dayDots" hidden></i>
                 <div><b id="hours">00</b><small data-t="hours"></small></div><i></i>
                 <div><b id="min">00</b><small data-t="min"></small></div><i></i>
                 <div><b id="sec">00</b><small data-t="sec"></small></div>
               </div>
             </div>
-            <div class="launch" id="launch" hidden>
-              <span id="info" role="status"></span>
-              <button id="start" class="btn bright"></button>
-            </div>
-          </div>
-          <div class="videoOverlay">
-            <span class="watermark" aria-hidden="true">MMK<span>FIGHT</span></span>
-            <div class="previewBar" id="previewBar" hidden>
-              <span data-t="nowPlaying"></span>
-              <span data-t="preview"></span>
-              <b id="secondsLeft" role="timer">0:30</b>
-              <button class="square" id="closePreview" data-label="close"><i data-icon="close"></i></button>
-            </div>
-          </div>
-          <button id="exitFull" class="square" hidden data-label="exitFull"><i data-icon="shrink"></i></button>
-          <span id="load" role="status" hidden></span>
-          <div class="tools" id="controls" hidden>
-            <button id="play" class="square"></button>
-            <button id="mute" class="square"></button>
-            <input id="volume" type="range" min="0" max="1" step=".05" value="1" data-label="volume">
-            <button id="edge" class="badge" data-label="edge"><i></i><span data-t="live"></span></button>
-            <select id="quality" data-label="quality" hidden></select>
-            <button id="reset" class="square" data-label="reset"><i data-icon="reset"></i></button>
-            <button id="pip" class="square" data-label="pip" hidden><i data-icon="pip"></i></button>
-            <button id="expand" class="square" data-label="full"><i data-icon="expand"></i></button>
+            <span class="sr" id="announcement" role="status"></span>
           </div>
         </div>
-        <div id="playbackNote" hidden><span id="notice" role="status"></span>
-          <button class="link" id="noteAction" data-t="where"></button></div>
-        <div class="bar">
-          <div class="row audio"><i data-icon="audio"></i><span lang="en">English</span><span class="us" aria-hidden="true"></span></div>
-          <button id="where" class="row"><span data-t="where"></span><i data-icon="info"></i></button>
-          <button id="cinema" class="row" aria-pressed="false"><i data-icon="cinema"></i><span></span></button>
-          <button id="full" class="square" data-label="full"><i data-icon="expand"></i></button>
-        </div>
+        <button id="compare" data-label="compare">
+          <span class="competitor"><i class="flag usa" aria-hidden="true"></i><span id="nameA"></span><small id="recordA"></small></span>
+          <span class="compareAction"><i data-icon="compare"></i><span data-t="duel"></span></span>
+          <span class="competitor"><i class="flag france" aria-hidden="true"></i><span id="nameB"></span><small id="recordB"></small></span>
+        </button>
       </section>
       <aside class="panel" id="chat">
         <div class="chatHead">
@@ -132,7 +101,7 @@
               <g stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
                 <path d="m31 25-6-5m18-3-2-9m-17 30-10-2m96 29 6 6m-2-19 9 2M98 22v10m-5-5h10M28 66v7m-3-3h6"/>
                 <g transform="rotate(10 78 53)"><path d="M58 62V46q0-8 9-8h26q9 0 9 9v18q0 7-7 7h-1v10L81 72H67q-9 0-9-10Z" fill="#222429" stroke="#82868d"/></g>
-                <g transform="rotate(-9 58 45)"><path d="M36 55V34q0-9 9-9h29q10 0 10 10v19q0 8-9 8H58L44 73V62q-8 0-8-7Z" fill="#23271a"/><path d="M50 44h.2M60 44h.2M70 44h.2" stroke-width="4.3"/></g>
+                <g transform="rotate(-9 58 45)"><path d="M36 55V34q0-9 9-9h29q10 0 10 10v19q0 8-9 8H58L44 73V62q-8 0-8-7Z" fill="#34181d"/><path d="M50 44h.2M60 44h.2M70 44h.2" stroke-width="4.3"/></g>
               </g>
             </svg>
             <strong id="welcome"></strong>
@@ -154,28 +123,23 @@
   </section>
   <div class="grid bottom">
     <section id="fights">
-      <div class="sectionHead"><h2><i></i><span data-t="card"></span></h2>
+      <div class="sectionHead"><h2><i></i><span data-t="main"></span></h2>
         <button id="picks" class="btn"><i data-icon="target"></i><span data-t="picks"></span><b id="total"></b></button>
       </div>
       <div class="panel">
-        <div class="tabs">
-          <button data-t="main" aria-pressed="true" id="main"></button>
-          <button data-t="prelims" aria-pressed="false" id="prelims"></button>
-        </div>
         <p data-t="pickHint" class="muted hint"></p>
         <div id="bouts"></div>
-        <a class="more" target="_blank" rel="noopener" data-url="ufc"><span data-t="all"></span><i data-icon="external"></i></a>
       </div>
     </section>
     <section id="schedule">
       <div class="sectionHead"><h2><i></i><span data-t="schedule"></span></h2>
         <label class="picker btn"><i data-icon="clock"></i><span id="zoneName"></span><i data-icon="down"></i>
-          <select id="zone" data-label="zone"><option value="Europe/Paris">Paris</option><option value="America/Chicago">Dallas</option><option value="local" data-t="local"></option></select>
+          <select id="zone" data-label="zone"><option value="Europe/Paris">Paris</option><option value="Asia/Dubai" data-t="city">Dubaï</option><option value="local" data-t="local"></option></select>
         </label>
       </div>
       <div class="panel times">
-        <div><i data-icon="clock"></i><div><span data-t="prelims"></span><time id="preTime"></time></div></div>
-        <div><i data-icon="bolt"></i><div><span data-t="main"></span><time id="mainTime"></time></div></div>
+        <div><i data-icon="clock"></i><div><span data-t="main"></span><time id="mainTime"></time></div></div>
+        <div><i data-icon="bell"></i><div><span data-t="format"></span><strong data-t="roundDuration"></strong></div></div>
         <div><i data-icon="pin"></i><div><span data-t="venue"></span><strong id="arena"></strong></div></div>
         <button id="scheduleAction" class="btn"><i data-icon="calendar"></i><span data-t="calendar"></span></button>
       </div>
