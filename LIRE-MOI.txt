@@ -11,6 +11,10 @@ En mode Broadcast, chaque navigateur conserve pour cette soirée les
 100 derniers messages envoyés avec succès ou reçus pendant la connexion.
 Fermer l’onglet ne les efface pas. Effacer les données du site réinitialise
 cet historique. Les messages du mode local restent séparés du chat public.
+Après une coupure, le chat public suspend les envois et se reconnecte.
+En l’absence de table, les onglets connectés peuvent transmettre aux
+nouveaux arrivants jusqu’à 20 messages publics reçus en direct au cours
+des cinq dernières minutes. Ce rattrapage ne lit pas le stockage local.
 Si la table chat_messages existe, le site charge jusqu’à 100 messages
 depuis la table selon les règles de lecture Supabase.
 Les pronostics et la feuille de score des huit rounds sont privés.
