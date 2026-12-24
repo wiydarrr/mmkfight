@@ -39,7 +39,18 @@ export default {
     if(!origins.has(request.headers.get("Origin"))) return new Response(null,{status:403});
     if(url.searchParams.get("v")!==version)return updateNotice();
     const id = env.ROOMS.idFromName("mmk-"+start);
-    return env.ROOMS.get(id).fetch(request);
+    try {
+      return await env.ROOMS.get(id).fetch(request);
+    } catch (error) {
+      console.error("Chat WebSocket indisponible", error);
+      const message=String(error?.message??"");
+      let reason="chat-unavailable";
+      if(/daily|quota|free tier|billing|plan limit/i.test(message))reason="chat-quota";
+      else if(error?.overloaded||/overload|too many|cpu|memory/i.test(message))reason="chat-busy";
+      else if(/storage|sqlite|sql|database/i.test(message))reason="chat-storage";
+      else if(/restart|reset|disconnect/i.test(message))reason="chat-restarting";
+      return Response.json({status:reason},{status:503,headers:{"Cache-Control":"no-store","Retry-After":"15"}});
+    }
   }
 };
 
