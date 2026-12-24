@@ -14,9 +14,9 @@
 <meta property="og:image" content="https://mmkfight.pages.dev/assets/paul-doumbe.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 36'%3E%3Crect width='42' height='36' rx='8' fill='%23090a0b'/%3E%3Cpath fill='%23ff293e' d='M4 29L13 7h7l-9 22zm10 0 9-22h7l-9 22zm10 0 9-22h6l-9 22z'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=616a24c31b7c">
+<link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=ea6eef5d5768">
 <script defer src="autoplay.js?v=8e54b3dbac4c"></script>
-<script defer src="site.js?v=90fecdc001a6"></script>
+<script defer src="site.js?v=87faeed2d6a0"></script>
 <script defer src="admin-view.js?v=fbb3bd8dbc86"></script>
 </head>
 <body id="top">
@@ -130,6 +130,14 @@
             <span id="nameLock" hidden><i data-icon="lock"></i><span id="lockHint" class="sr" data-t="nameLocked"></span></span>
             <span hidden id="ownerChip"></span>
           </label>
+          <div id="replyBar" hidden>
+            <i data-icon="reply"></i>
+            <div id="replyPreview" role="status" aria-atomic="true">
+              <span id="replyName"></span>
+              <span id="replyExcerpt" dir="auto"></span>
+            </div>
+            <button type="button" class="square" id="cancelReply" data-label="cancelReply"><i data-icon="close"></i></button>
+          </div>
           <div class="row compose">
             <label class="field"><input id="text" maxlength="300" autocomplete="off" data-label="message" required></label>
             <button class="btn bright" type="submit" id="send" data-label="send"><i data-icon="send"></i></button>

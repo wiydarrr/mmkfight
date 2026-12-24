@@ -15,6 +15,10 @@ Object FightRoom pour cette soirée. Le serveur conserve au plus 100
 messages, visibles pendant 24 heures. Les copies de l’ancienne maquette
 restent locales et ne sont jamais publiées. Les clients se reconnectent
 automatiquement et ne valident un envoi qu’après confirmation du serveur.
+Pour répondre, touche un message ou sa flèche. La croix et la touche Échap
+annulent la sélection sans effacer le brouillon. Appuie sur une citation
+pour retrouver le message d’origine. Seule sa référence est enregistrée.
+La citation devient indisponible lorsque le message sort de l’historique.
 Le chat ne nécessite plus Supabase. Ne pas exécuter l’ancien script SQL.
 Le fichier site.js est chargé par la page. L’ancien app.js reste disponible
 pour le bouton de soutien et les versions précédentes du site.

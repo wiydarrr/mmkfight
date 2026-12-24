@@ -19,13 +19,15 @@ export default {
 
 const uuid = value => typeof value==="string" && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(value);
 const reserved = name => /^(?:mmk|mmkfight|mmkfightadmin)$|^admin/.test(name.normalize("NFKC").toLowerCase().replace(/[^a-z0-9]/g,""));
-async function adminProof(proof,text){
+async function adminProof(proof,text,replyTo){
   if(!uuid(proof?.id)||!Number.isSafeInteger(proof.at)||Math.abs(proof.at-Date.now())>300000 ||
       typeof proof.sig!=="string"||proof.sig.length!==88) return null;
   try {
     const {id,at,sig}=proof;
     const key=await crypto.subtle.importKey("jwk",publicKey,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);
-    const data=new TextEncoder().encode(JSON.stringify(["mmkfight:chat:1",start,"MMK FIGHT",id,at,text]));
+    const data=new TextEncoder().encode(JSON.stringify(replyTo
+      ? ["mmkfight:reply:1",start,"MMK FIGHT",id,at,text,replyTo]
+      : ["mmkfight:chat:1",start,"MMK FIGHT",id,at,text]));
     const valid=await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},key,Uint8Array.from(atob(sig),s=>s.charCodeAt(0)),data);
     return valid ? {id,at,sig} : null;
   }catch{return null}
@@ -81,9 +83,11 @@ export class FightRoom extends DurableObject {
     if(stamp-session.last<1800)return reject("rate");
     session.last=stamp;
     socket.serializeAttachment(session);
+    const replyTo=msg.replyTo;
+    if(replyTo!=null && (typeof replyTo!=="string"||!uuid(replyTo.replace(/^owner-/,""))))return reject("invalid");
     let proof=null;
     if(username==="MMK FIGHT"){
-      proof=await adminProof(msg.admin_proof,text);
+      proof=await adminProof(msg.admin_proof,text,replyTo);
       if(!proof)return reject("reserved");
     }else{
       if(reserved(username)||(session.name && session.name!==username))return reject("reserved");
@@ -91,6 +95,12 @@ export class FightRoom extends DurableObject {
       socket.serializeAttachment(session);
     }
     const row={id:proof?"owner-"+proof.id:msg.id,username,text,sentAt:new Date(stamp).toISOString(),admin_proof:proof};
+    // Seule la référence est conservée. Le texte cité vient du message d'origine.
+    if(replyTo){
+      const source=this.sql.exec("SELECT id FROM messages WHERE id=? AND stamp>?",replyTo,Date.now()-DAY).toArray();
+      if(!source.length)return reject("replyGone");
+      row.replyTo=replyTo;
+    }
     const stored=this.sql.exec("INSERT OR IGNORE INTO messages(id,stamp,body) VALUES(?,?,?)",row.id,stamp,JSON.stringify(row));
     if(!stored.rowsWritten)return reject("duplicate");
     this.sql.exec("DELETE FROM messages WHERE seq <= (SELECT MAX(seq) FROM messages)-100");
