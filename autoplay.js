@@ -1,0 +1,1 @@
+"use strict";(()=>{(()=>{const t=document.getElementById("broadcast");function s(){const r=t.querySelector("iframe[src]");if(!r)return;const e=new URL(r.src);e.hostname.endsWith(".cloudflarestream.com")&&(e.searchParams.set("autoplay","true"),e.searchParams.set("muted","true"),r.src!==e.href&&(r.src=e.href))}new MutationObserver(s).observe(t,{childList:!0}),s()})();})();
