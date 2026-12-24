@@ -8,18 +8,16 @@ l’affiche à 20 h et demande la lecture automatique en sourdine. Le public
 peut activer le son dans le lecteur. Certains appareils exigent un appui.
 L’accès à l’URL du lecteur relève des réglages Cloudflare.
 
-La maquette utilise uniquement le chat local du navigateur. Les deux
-domaines publics de MMK FIGHT utilisent le chat Supabase existant.
-En mode Broadcast, chaque navigateur conserve pour cette soirée les
-100 derniers messages envoyés avec succès ou reçus pendant la connexion.
-Fermer l’onglet ne les efface pas. Effacer les données du site réinitialise
-cet historique. Les messages du mode local restent séparés du chat public.
-Après une coupure, le chat public suspend les envois et se reconnecte.
-En l’absence de table, les onglets connectés peuvent transmettre aux
-nouveaux arrivants jusqu’à 20 messages publics reçus en direct au cours
-des cinq dernières minutes. Ce rattrapage ne lit pas le stockage local.
-Si la table chat_messages existe, le site charge jusqu’à 100 messages
-depuis la table selon les règles de lecture Supabase.
+Le chat public de mmkfight.com, www.mmkfight.com, mmkfight.pages.dev
+et wiydarrr.github.io/mmkfight utilise le même salon Cloudflare sur
+wss://mmkfight.com/api/chat. Le Worker mmkfight-com utilise le Durable
+Object FightRoom pour cette soirée. Le serveur conserve au plus 100
+messages, visibles pendant 24 heures. Les copies de l’ancienne maquette
+restent locales et ne sont jamais publiées. Les clients se reconnectent
+automatiquement et ne valident un envoi qu’après confirmation du serveur.
+Le chat ne nécessite plus Supabase. Ne pas exécuter l’ancien script SQL.
+Le fichier site.js est chargé par la page. L’ancien app.js reste disponible
+pour le bouton de soutien et les versions précédentes du site.
 Les pronostics et la feuille de score des huit rounds sont privés.
 
 L’affiche est une création générée pour MMK FIGHT. Informations sportives
