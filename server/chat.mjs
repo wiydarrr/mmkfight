@@ -146,12 +146,15 @@ export class FightRoom extends DurableObject {
     const session=socket.deserializeAttachment()||{},stamp=Date.now();
     if(!session.slow&&!session.client&&uuid(msg.client))session.client=msg.client;
     const moderator=!proof&&this.staff.active(session);
+    const spectator=!proof&&!moderator;
     if(!proof&&(reserved(username)||(!moderator&&session.name&&session.name!==username)))return reject("reserved");
-    const denied=this.slow.check(socket,session,text,stamp,!!proof);
-    if(denied)return reject(denied.reason,denied.retryMs);
+    if(spectator){
+      const denied=this.slow.check(socket,session,text,stamp,false);
+      if(denied)return reject(denied.reason,denied.retryMs);
+    }
     const violation=moderation(username,text,!!proof||moderator);
     if(violation){
-      if(!proof&&!moderator&&["link","text"].includes(violation)&&this.slow.violation(socket,session,stamp))
+      if(spectator&&["link","text"].includes(violation)&&this.slow.violation(socket,session,stamp))
         return reject("muted",600000);
       return reject(violation);
     }
@@ -163,15 +166,13 @@ export class FightRoom extends DurableObject {
       if(!source.length)return reject("replyGone");
       row.replyTo=replyTo;
     }
-    if(!proof&&!moderator){
+    if(spectator){
       session.name=username;
       this.slow.accepted(socket,session,text,stamp);
       return this.review.add(socket,session,row,stamp);
     }
     const stored=this.sql.exec("INSERT OR IGNORE INTO messages(id,stamp,body) VALUES(?,?,?)",row.id,stamp,JSON.stringify(row));
     if(!stored.rowsWritten)return reject("duplicate");
-    if(!proof)session.name=username;
-    this.slow.accepted(socket,session,text,stamp);
     this.staff.remember(row,socket);
     this.trimHistory();
     if(await this.ctx.storage.getAlarm()===null)await this.schedule();
