@@ -1,6 +1,14 @@
 {
-  // Le domaine secondaire sert les fichiers statiques. L'admin utilise mmkfight.pages.dev.
   "name": "mmkfight-com",
+  "main": "server/chat.mjs",
   "compatibility_date": "2026-12-17",
-  "assets": { "directory": "." }
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/chat"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "ROOMS", "class_name": "FightRoom" }]
+  },
+  "migrations": [{ "tag": "mmk-chat-v1", "new_sqlite_classes": ["FightRoom"] }]
 }

@@ -3,7 +3,7 @@
   X-Frame-Options: DENY
   Referrer-Policy: no-referrer
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; base-uri 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://jyvnqqqycjnvdnsnwtfq.supabase.co wss://jyvnqqqycjnvdnsnwtfq.supabase.co; media-src 'none'; frame-src https://customer-avrw63lkhh2z8xs4.cloudflarestream.com; img-src 'self' data:; frame-ancestors 'none'; object-src 'none'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' wss://mmkfight.com https://jyvnqqqycjnvdnsnwtfq.supabase.co wss://jyvnqqqycjnvdnsnwtfq.supabase.co; media-src 'none'; frame-src https://customer-avrw63lkhh2z8xs4.cloudflarestream.com; img-src 'self' data:; frame-ancestors 'none'; object-src 'none'; form-action 'self'
 /assets/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /app.js
