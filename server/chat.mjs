@@ -164,13 +164,16 @@ export class FightRoom extends DurableObject {
   }
   countLater(){
     if(this.pending)return;
+    const largeRoom=this.onlineCount>=5000;
     this.pending=setTimeout(()=>{
       this.pending=null;
       this.onlineCount=this.ctx.getWebSockets(channel).length;
-      if(this.onlineCount===this.lastOnlineCount)return;
+      const change=Math.abs(this.onlineCount-(this.lastOnlineCount??-1));
+      const threshold=this.onlineCount>=5000?Math.ceil(this.onlineCount*.05):1;
+      if(change<threshold)return;
       this.lastOnlineCount=this.onlineCount;
       this.publish({type:"online",online:this.onlineCount});
-    },12000);
+    },largeRoom?45000:12000);
   }
   webSocketClose(socket,code,reason){
     try{socket.close(code,reason)}catch{}
