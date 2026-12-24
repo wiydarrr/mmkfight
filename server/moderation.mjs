@@ -6,7 +6,8 @@ function fold(s){
 const dots=/\s*(?:\[\s*(?:dot|point|\.)\s*\]|\(\s*(?:dot|point|\.)\s*\)|[.。｡․·])\s*/gu;
 export function hasLink(raw){
  const source=fold(raw);
- const s=source.replace(/\s+(?:dot|point)\s+/gu,".").replace(dots,".");
+ // Une phrase terminée par un point peut être suivie de « Ça », « De », etc.
+ const s=source.replace(/(\p{L})\.\s+(?=(?:ca|de|es|it|me|in|so|ai|eu|on|be|to|pro|plus|lol|one)\b(?!\s*\/))/gu,"$1 ").replace(/\s+(?:dot|point)\s+/gu,".").replace(dots,".");
  const compact=s.replace(/\s+/gu,"");
  if(/(?:h(?:tt|xx)ps?|ftp|tg|whatsapp|discord|mailto):|(?:h(?:tt|xx)ps?|ftp)\W*\/\/|www\d*\.|(?:discord\.gg|t\.me|wa\.me|bit\.ly|tinyurl\.com|linktr\.ee)\//i.test(compact))return true;
  if(/(?:^|[^\d])(?:\d{1,3}\.){3}\d{1,3}(?!\d)/.test(compact))return true;
@@ -17,15 +18,17 @@ export function hasLink(raw){
 function hateful(raw,isName){
  const folded=fold(raw);
  const plain=folded.replace(/[^a-z0-9]+/g," ").trim();
- const small=folded.replace(/[0134578@$!|+]/g,c=>({"0":"o","1":"i","3":"e","4":"a","5":"s","7":"t","8":"b","@":"a","$":"s","!":"i","|":"i","+":"t"})[c]).replace(/[^a-z]/g,"").replace(/([a-z])\1+/g,"$1");
+ const decoded=folded.replace(/[0134578@$!|+]/g,c=>({"0":"o","1":"i","3":"e","4":"a","5":"s","7":"t","8":"b","@":"a","$":"s","!":"i","|":"i","+":"t"})[c]).replace(/[^a-z]/g,"");
+ const small=decoded.replace(/([a-z])\1+/g,"$1");
  const report=!isName && /\b(?:signalez?|signaler|supprime[rz]?|bannir|bannez|bloquez|denonce|condamne|arretez|stop|contre|dehors|report|denounce|gegen|bannissez|degag(?:e|ez)|virer|virez|interdit|honte|anti|horreur|pas de|on ne veut pas)\b/.test(plain);
  if(/[卐卍࿕࿖࿗࿘]/u.test(raw)||/(?:heilhit|siegheil|whitepower|gas(?:the)?jews|kill(?:all|the)jews|vivehit|vivelena[sz]isme|gloireahit|ilovehit|hitleravaitraison|hitlerwasright|freehitler)/.test(small))return true;
  if(/(?:^|\D)14[\s._-]*88(?:\D|$)/.test(folded)||/гитлер|зиг\s*хайль|هتلر|هيتلر/iu.test(raw))return !report;
  if(/h[iyl]t(?:[li]e?u?r|erl|ler|lar)|hilter|(?:adol[fph]+|heil)hit|fuhrer|(?:neo)?nazi(?!r|m|a|h)|natz[iy]|thirdreich|troisiemereich|ku[ck]luxklan|auschwitz/.test(small)||/\b(?:nazi(?:s|sme)?|hitl+e?u?r|hitler|adolf|h1tl3r|kkk)\b/.test(plain))return !report;
- if(/nig{2,}(?:er|a)/.test(plain)||/nig(?:a)(?!tion)|negro|b(o|ou)gnoul|bicot|youpin|youtre|fagot|chintok|sale(?:juif|arabe|noir|blanc|musulman|neg[r]?e|gay|pede)|bandede(?:pede|gay|negro|juif|sale)|(?:mort(?:aux|auf?|atousles)|tue(?:r|z)?(?:tous)?les|gaz(?:ez|er)?(?:tous)?les|brule(?:r|z)?(?:tous)?les|deportezles)(?:juif|arab|musulman|blanc|noir|neg|gay|homo|chretien|israelien|palestinien|immigre|etranger)|(?:juifs?|arabes?|musulmans?|noirs?|blancs?|immigres?)(?:augaz|ausfour|aufour|alamer|dehors)/.test(small))return !report;
+ if(/nig{2,}(?:er|a)/.test(decoded)||/nig(?:a)(?!tion)|negro|b(o|ou)gnoul|bicot|youpin|youtre|fagot|chintok|sale(?:juif|arabe|noir|blanc|musulman|neg[r]?e|gay|pede)|bandede(?:pede|gay|negro|juif|sale)|(?:mort(?:aux|auf?|atousles)|tue(?:r|z)?(?:tous)?les|gaz(?:ez|er)?(?:tous)?les|brule(?:r|z)?(?:tous)?les|deportezles)(?:juif|arab|musulman|blanc|noir|neg|gay|homo|chretien|israelien|palestinien|immigre|etranger)|(?:juifs?|arabes?|musulmans?|noirs?|blancs?|immigres?)(?:augaz|ausfour|aufour|alamer|dehors)/.test(small))return !report;
  return false;
 }
 export function moderation(name,text,allowLinks=false){
+ if(/mmk-[0-9a-f]{32}/i.test(text+name))return "secret";
  if(hateful(name,true)||hasLink(name))return "name";
  if(!allowLinks&&hasLink(text))return "link";
  if(hateful(text,false))return "text";

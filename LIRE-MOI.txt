@@ -33,8 +33,20 @@ Après le premier envoi réussi, le pseudo reste fixe jusqu’au prochain
 chargement de la page. Ce verrou est une règle de l’interface du chat.
 Le badge ADMIN exige une signature vérifiée sur chaque message. La clé
 privée se garde hors du dépôt. Le menu du cadenas permet au propriétaire
-de connecter ou déconnecter son navigateur sur le domaine principal.
-Le badge identifie le propriétaire du chat, sans privilège sur la base de données.
+de connecter ou déconnecter son navigateur sur mmkfight.pages.dev.
+Pour inviter un modo, ouvre le bouclier du chat comme admin, donne un nom
+à l’invitation et transmets le code en privé. Ton ami saisit le code dans
+le même menu sous 10 minutes. Le code à usage unique associe les droits
+au navigateur de cet ami pour cette soirée. Le bouton Retirer les révoque.
+Le menu ⋯ permet de supprimer un message ou de le supprimer et de rendre
+son auteur muet pendant 10 minutes. Seul l’admin peut épingler une de ses
+annonces pour tous, pendant au plus 24 h à compter de sa publication.
+Seuls l’admin et les modos peuvent publier des liens. Les filtres de mots
+et de liens restent imparfaits. L’envoi est limité à un message toutes les
+10 secondes. Le serveur bloque les répétitions et suspend temporairement
+l’envoi en cas d’abus. Les visiteurs restent anonymes. Le délai et la mise
+en sourdine sont liés à la connexion et à un identifiant local aléatoire.
+Un autre navigateur ne peut pas être reconnu comme la même personne.
 
 Avant 20 h, sur https://mmkfight.pages.dev/#admin, la clé admin validée
 permet d’alterner entre Direct et Compte à rebours sous le lecteur.

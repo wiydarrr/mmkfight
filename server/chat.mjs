@@ -1,5 +1,7 @@
 import { DurableObject } from "cloudflare:workers";
 
+import { SlowMode } from "./slow.mjs";
+import { Staff } from "./staff.mjs";
 import { moderation } from "./moderation.mjs";
 
 const start = 1798138800000;
@@ -20,7 +22,7 @@ export default {
 };
 
 const uuid = value => typeof value==="string" && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(value);
-const reserved = name => /^(?:mmk|mmkfight|mmkfightadmin)$|^admin/.test(name.normalize("NFKC").toLowerCase().replace(/[^a-z0-9]/g,""));
+const reserved = name => /^(?:mmk|mmkfight|mmkfightadmin)$|^admin|^(?:modo|moderateur|moderator)\d*$/.test(name.normalize("NFKC").toLowerCase().replace(/[^a-z0-9]/g,""));
 async function adminProof(proof,text,replyTo){
   if(!uuid(proof?.id)||!Number.isSafeInteger(proof.at)||Math.abs(proof.at-Date.now())>300000 ||
       typeof proof.sig!=="string"||proof.sig.length!==88) return null;
@@ -48,15 +50,19 @@ export class FightRoom extends DurableObject {
         this.sql.exec("INSERT INTO room_settings VALUES('reset-2026-12-24',?)",String(Date.now()));
       });
     }
+    this.slow=new SlowMode();
+    this.staff=new Staff(this,start,publicKey);
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair("ping","pong"));
   }
   async fetch(){
     const pair=new WebSocketPair();
     const socket=pair[1];
     this.ctx.acceptWebSocket(socket);
+    const nonce=crypto.randomUUID();
+    socket.serializeAttachment({nonce});
     const rows=this.sql.exec("SELECT body FROM messages WHERE stamp > ? ORDER BY seq DESC LIMIT 100",Date.now()-DAY)
       .toArray().reverse().map(row=>JSON.parse(row.body));
-    socket.send(JSON.stringify({type:"ready",online:this.ctx.getWebSockets().length,rows}));
+    socket.send(JSON.stringify({type:"ready",nonce,pin:this.staff.pin(),online:this.ctx.getWebSockets().length,rows}));
     this.countLater();
     return new Response(null,{status:101,webSocket:pair[0]});
   }
@@ -85,32 +91,32 @@ export class FightRoom extends DurableObject {
     if(typeof raw!=="string"||raw.length>3200)return socket.close(1009,"size");
     let msg;
     try{msg=JSON.parse(raw)}catch{return socket.close(1003,"json")}
-    const reject=reason=>socket.send(JSON.stringify({type:"error",reason}));
+    if(msg?.type==="tool")return this.staff.handle(socket,msg);
+    const reject=(reason,retryMs)=>socket.send(JSON.stringify({type:"error",reason,retryMs}));
     if(!uuid(msg?.id)||typeof msg.username!=="string"||typeof msg.text!=="string")return reject("invalid");
-    const username=msg.username.trim(),text=msg.text.trim(),stamp=Date.now();
+    const username=msg.username.trim(),text=msg.text.trim();
     if(!username||username.length>24||!text||text.length>300||/[\u0000-\u001f]/.test(username))return reject("invalid");
-    const session=socket.deserializeAttachment()||{};
-    if(stamp-session.last<1800)return reject("rate");
-    session.last=stamp;
-    socket.serializeAttachment(session);
     const replyTo=msg.replyTo;
     if(replyTo!=null && (typeof replyTo!=="string"||!uuid(replyTo.replace(/^owner-/,""))))return reject("invalid");
     let proof=null;
     if(username==="MMK FIGHT"){
       proof=await adminProof(msg.admin_proof,text,replyTo);
       if(!proof)return reject("reserved");
-    }else{
-      if(reserved(username)||(session.name && session.name!==username))return reject("reserved");
-
     }
-    const violation=moderation(username,text,!!proof);
-    if(violation)return reject(violation);
-    if(!proof){
-      if(session.previous===text&&stamp-session.previousAt<20000)return reject("rate");
-      session.previous=text;session.previousAt=stamp;session.name=username;
-      socket.serializeAttachment(session);
+    const session=socket.deserializeAttachment()||{},stamp=Date.now();
+    if(!session.slow&&!session.client&&uuid(msg.client))session.client=msg.client;
+    if(!proof&&(reserved(username)||(session.name && session.name!==username)))return reject("reserved");
+    const denied=this.slow.check(socket,session,text,stamp,!!proof);
+    if(denied)return reject(denied.reason,denied.retryMs);
+    const moderator=!proof&&this.staff.active(session);
+    const violation=moderation(username,text,!!proof||moderator);
+    if(violation){
+      if(!proof&&!moderator&&["link","text"].includes(violation)&&this.slow.violation(socket,session,stamp))
+        return reject("muted",600000);
+      return reject(violation);
     }
     const row={id:proof?"owner-"+proof.id:msg.id,username,text,sentAt:new Date(stamp).toISOString(),admin_proof:proof};
+    if(moderator)row.moderator=true;
     // Seule la référence est conservée. Le texte cité vient du message d'origine.
     if(replyTo){
       const source=this.sql.exec("SELECT id FROM messages WHERE id=? AND stamp>?",replyTo,Date.now()-DAY).toArray();
@@ -119,12 +125,16 @@ export class FightRoom extends DurableObject {
     }
     const stored=this.sql.exec("INSERT OR IGNORE INTO messages(id,stamp,body) VALUES(?,?,?)",row.id,stamp,JSON.stringify(row));
     if(!stored.rowsWritten)return reject("duplicate");
+    if(!proof)session.name=username;
+    this.slow.accepted(socket,session,text,stamp);
+    this.staff.remember(row,socket);
     this.sql.exec("DELETE FROM messages WHERE seq <= (SELECT MAX(seq) FROM messages)-100");
     if(await this.ctx.storage.getAlarm()===null)await this.ctx.storage.setAlarm(stamp+DAY);
-    this.publish({type:"message",row});
+    if(this.staff.senders.has(row.id))this.publish({type:"message",row});
   }
   async alarm(){
     this.sql.exec("DELETE FROM messages WHERE stamp <= ?",Date.now()-DAY);
+    if(!this.staff.pin())this.sql.exec("DELETE FROM room_settings WHERE key='pin'");
     const first=this.sql.exec("SELECT MIN(stamp) AS stamp FROM messages").one().stamp;
     if(first!=null)await this.ctx.storage.setAlarm(first+DAY);
   }
