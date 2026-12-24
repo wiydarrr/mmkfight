@@ -8,6 +8,22 @@ const start = 1798138800000;
 const publicKey = {"kty":"EC","x":"vEOtlX-6nF3ZtidpWGQgI1xgzVEs50k3M9QpmPBZxEE","y":"Q5p3-ku9IfeLUt9KmrQHhN6JiUQEDKQ1J6JZmqoq_xo","crv":"P-256"};
 const origins = new Set(["https://mmkfight.com","https://www.mmkfight.com","https://mmkfight.pages.dev","https://wiydarrr.github.io"]);
 const DAY = 86400000;
+const version="2";
+const channel="chat-"+version;
+// Les anciens onglets se reconnectent automatiquement. Ils restent isolés du salon
+// et n’obtiennent qu’un avis de mise à jour, sans boucle de reconnexion.
+function updateNotice(){
+  const [client,ws]=Object.values(new WebSocketPair());
+  const row={id:"reload-"+version,username:"Chat suspendu",sentAt:new Date().toISOString(),
+    text:"Actualise la page pour rejoindre le nouveau chat. Tu peux continuer à regarder le direct sans le chat."};
+  ws.accept();
+  ws.addEventListener("message",event=>{
+    if(event.data==="ping")return ws.send("pong");
+    ws.send(JSON.stringify({type:"error",reason:"upgrade"}));
+  });
+  ws.send(JSON.stringify({type:"ready",reload:true,rows:[row]}));
+  return new Response(null,{status:101,webSocket:client});
+}
 export default {
   async fetch(request,env) {
     const url = new URL(request.url);
@@ -16,6 +32,7 @@ export default {
       return Response.json({status:"websocket"},{status:426,headers:{"Cache-Control":"no-store"}});
     }
     if(!origins.has(request.headers.get("Origin"))) return new Response(null,{status:403});
+    if(url.searchParams.get("v")!==version)return updateNotice();
     const id = env.ROOMS.idFromName("mmk-"+start);
     return env.ROOMS.get(id).fetch(request);
   }
@@ -52,23 +69,39 @@ export class FightRoom extends DurableObject {
     }
     this.slow=new SlowMode();
     this.staff=new Staff(this,start,publicKey);
+    const migration="filtered-"+version;
+    if(!this.sql.exec("SELECT key FROM room_settings WHERE key=?",migration).toArray().length){
+      // Nettoyer aussi les messages déjà enregistrés et l’éventuel épinglage.
+      const blocked=r=>moderation(r.username,r.text,!!(r.admin_proof||r.moderator));
+      ctx.storage.transactionSync(()=>{
+        for(const row of this.sql.exec("SELECT id,body FROM messages").toArray()){
+          if(blocked(JSON.parse(row.body)))this.sql.exec("DELETE FROM messages WHERE id=?",row.id);
+        }
+        const pin=this.staff.pin();
+        if(pin&&blocked(pin))this.sql.exec("DELETE FROM room_settings WHERE key='pin'");
+        this.sql.exec("INSERT INTO room_settings VALUES(?,?)",migration,String(Date.now()));
+      });
+      for(const ws of ctx.getWebSockets()){
+        try{if(ws.deserializeAttachment()?.version!==version)ws.close(4012,"reload")}catch{}
+      }
+    }
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair("ping","pong"));
   }
   async fetch(){
     const pair=new WebSocketPair();
     const socket=pair[1];
-    this.ctx.acceptWebSocket(socket);
+    this.ctx.acceptWebSocket(socket,[channel]);
     const nonce=crypto.randomUUID();
-    socket.serializeAttachment({nonce});
+    socket.serializeAttachment({nonce,version});
     const rows=this.sql.exec("SELECT body FROM messages WHERE stamp > ? ORDER BY seq DESC LIMIT 100",Date.now()-DAY)
       .toArray().reverse().map(row=>JSON.parse(row.body));
-    socket.send(JSON.stringify({type:"ready",nonce,pin:this.staff.pin(),online:this.ctx.getWebSockets().length,rows}));
+    socket.send(JSON.stringify({type:"ready",nonce,pin:this.staff.pin(),online:this.ctx.getWebSockets(channel).length,rows}));
     this.countLater();
     return new Response(null,{status:101,webSocket:pair[0]});
   }
   publish(packet){
     const json=JSON.stringify(packet);
-    for(const ws of this.ctx.getWebSockets()){
+    for(const ws of this.ctx.getWebSockets(channel)){
       try { ws.send(json); } catch { /* L'onglet vient de fermer. */ }
     }
   }
@@ -76,7 +109,7 @@ export class FightRoom extends DurableObject {
     if(this.pending)return;
     this.pending=setTimeout(()=>{
       this.pending=null;
-      this.publish({type:"online",online:this.ctx.getWebSockets().length});
+      this.publish({type:"online",online:this.ctx.getWebSockets(channel).length});
     },1500);
   }
   webSocketClose(socket,code,reason){
@@ -88,6 +121,7 @@ export class FightRoom extends DurableObject {
     this.countLater();
   }
   async webSocketMessage(socket,raw){
+    if(socket.deserializeAttachment()?.version!==version)return socket.close(4012,"reload");
     if(typeof raw!=="string"||raw.length>3200)return socket.close(1009,"size");
     let msg;
     try{msg=JSON.parse(raw)}catch{return socket.close(1003,"json")}
@@ -105,10 +139,10 @@ export class FightRoom extends DurableObject {
     }
     const session=socket.deserializeAttachment()||{},stamp=Date.now();
     if(!session.slow&&!session.client&&uuid(msg.client))session.client=msg.client;
-    if(!proof&&(reserved(username)||(session.name && session.name!==username)))return reject("reserved");
+    const moderator=!proof&&this.staff.active(session);
+    if(!proof&&(reserved(username)||(!moderator&&session.name&&session.name!==username)))return reject("reserved");
     const denied=this.slow.check(socket,session,text,stamp,!!proof);
     if(denied)return reject(denied.reason,denied.retryMs);
-    const moderator=!proof&&this.staff.active(session);
     const violation=moderation(username,text,!!proof||moderator);
     if(violation){
       if(!proof&&!moderator&&["link","text"].includes(violation)&&this.slow.violation(socket,session,stamp))

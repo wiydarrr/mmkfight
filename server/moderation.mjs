@@ -27,10 +27,38 @@ function hateful(raw,isName){
  if(/nig{2,}(?:er|a)/.test(decoded)||/nig(?:a)(?!tion)|negro|b(o|ou)gnoul|bicot|youpin|youtre|fagot|chintok|sale(?:juif|arabe|noir|blanc|musulman|neg[r]?e|gay|pede)|bandede(?:pede|gay|negro|juif|sale)|(?:mort(?:aux|auf?|atousles)|tue(?:r|z)?(?:tous)?les|gaz(?:ez|er)?(?:tous)?les|brule(?:r|z)?(?:tous)?les|deportezles)(?:juif|arab|musulman|blanc|noir|neg|gay|homo|chretien|israelien|palestinien|immigre|etranger)|(?:juifs?|arabes?|musulmans?|noirs?|blancs?|immigres?)(?:augaz|ausfour|aufour|alamer|dehors)/.test(small))return !report;
  return false;
 }
+// Ce salon est consacré au combat. Les mêmes règles valent quel que soit le camp.
+function offTopic(raw){
+ const s=fold(raw);
+ const letters=s.replace(/[@0134578!|$]/g,c=>({"@":"a","0":"o","1":"i","3":"e","4":"a","5":"s","7":"t","8":"b","!":"i","|":"i","$":"s"})[c]);
+ const clean=letters.replace(/[^a-z]/g,"").replace(/([a-z])\1+/g,"$1");
+ const words=s.replace(/[^a-z0-9]/g," ");
+ if(/🇵🇸|🇮🇱|فلسطين|اسرائيل|غزة|ישראל|פלסטין|палестин|израил/iu.test(raw.normalize("NFKC").replace(/[\p{Cf}\p{M}\sـ]/gu,"")))return true;
+ if(/pal[eia]st(?:in|yn)|isra(?:el|il)|isreal|isral|israhel|gaza|hamas|hezbolah|[sz]ioni(?:s|z)|tsahal/.test(clean))return true;
+ if(/(?:marine)?lepen|bardela|melench?on|melanchon|zemour|lisnard|macron|rasemblementnational|franceinsoumise|reconquete|presidentiele|sarkozy|francoisholande|edouardphilipe|glucksman|retaileau|atalpresident|vot(?:e|ez)pour|auxurnes/.test(clean))return true;
+ if(/(?:^| )(?:r +n|l +f +i|j +l +m|lfi|jlm|rn|rnfrance|lrem|nfp|renaissance2027|ump|reconquete|fachos?|antifas?|france?[ ]+insoumise)(?: *\d+)?(?: |$)/.test(words))return true;
+ if(/(?:niq(?:ue?r?)?|nik|ntm|nq|vive|vote[z]?|ale[z]?|fuck|a?bas|anti|stop|mortau|soutien|forcea|macron|go)(?:a|le|la|au|les|l|du|un|ta|dela){0,2}(?:rn|lfi|jlm|nfp|marine)/.test(clean))return true;
+ if(/(?:lfi|rn|jlm|marine)(?:president|au[pb]ouvoir|aufour|dehors|encule|enforce|vaincra|forever)/.test(clean))return true;
+ const year=s.replace(/[o]/g,"0").replace(/[^a-z0-9]/g,"");
+ return /2027/.test(year)&&(/marine|david|jordan|vote|jlm|lfi|rn|zem|president|elyse|parti|france|election|politique|nfp|mlp|gauche|droite|enforce/.test(clean)||year==="2027"||year.indexOf("2027")!==year.lastIndexOf("2027"));
+}
+function spamArt(raw){
+ // Dessins composés de blocs, de braille, de contrôles invisibles ou de ponctuation.
+ if(/[\u0000-\u001f\u007f-\u009f\u2028\u2029\u202a-\u202e\u2066-\u2069]/u.test(raw))return true;
+ if((raw.match(/[\u2500-\u259f\u25a0-\u25ff\u2800-\u28ff\u3164\uffa0\u{1fb00}-\u{1fbff}⬛⬜🟥🟫🟩🟨🟦🟧🟪]/gu)||[]).length>=4)return true;
+ const normalized=raw.normalize("NFKC");
+ if((normalized.match(/[\u200b\u200c\u2060\ufeff]/gu)||[]).length>=3||/\p{M}{4}/u.test(normalized))return true;
+ const compact=fold(normalized).replace(/\s/g,"");
+ if(!compact||/\s{8}/u.test(normalized))return true;
+ if((compact.match(/[^\p{L}\p{N}]/gu)||[]).length>=14||/(?:[^\p{L}\p{N}]){10}/u.test(compact))return true;
+ // Limiter les copier-coller en rafale, y compris sans espace entre les mots.
+ if(/(.)\1{13,}/u.test(compact)||/(.{2,48})\1{3}/u.test(compact)||/(.{8,80})\1{2}/u.test(compact))return true;
+ return false;
+}
 export function moderation(name,text,allowLinks=false){
  if(/mmk-[0-9a-f]{32}/i.test(text+name))return "secret";
- if(hateful(name,true)||hasLink(name))return "name";
+ if(spamArt(name)||offTopic(name)||hateful(name,true)||hasLink(name))return "name";
  if(!allowLinks&&hasLink(text))return "link";
- if(hateful(text,false))return "text";
+ if(spamArt(text)||offTopic(text)||hateful(text,false))return "text";
  return null;
 }

@@ -10,7 +10,7 @@ L’accès à l’URL du lecteur relève des réglages Cloudflare.
 
 Le chat public de mmkfight.com, www.mmkfight.com, mmkfight.pages.dev
 et wiydarrr.github.io/mmkfight utilise le même salon Cloudflare sur
-wss://mmkfight.com/api/chat. Le Worker mmkfight-com utilise le Durable
+wss://mmkfight.com/api/chat?v=2. Le Worker mmkfight-com utilise le Durable
 Object FightRoom pour cette soirée. Le serveur conserve au plus 100
 messages, visibles pendant 24 heures. Les copies de l’ancienne maquette
 restent locales et ne sont jamais publiées. Les clients se reconnectent
@@ -29,8 +29,13 @@ et carte principale selon Most Valuable Promotions.
 https://www.mostvaluablepromotions.com/event/paul-vs-doumbe/
 https://www.mostvaluablepromotions.com/jake-paul-vs-cedric-doumbe-free-prelims-how-to-watch/
 
-Après le premier envoi réussi, le pseudo reste fixe jusqu’au prochain
-chargement de la page. Ce verrou est une règle de l’interface du chat.
+Le chat des anciennes pages ne reçoit qu’un avis de mise à jour. Actualise
+la page pour participer. La vidéo continue tant que tu ne recharges pas.
+Le salon filtre les slogans politiques, les messages liés au conflit
+israélo-palestinien, les propos haineux et les dessins en caractères.
+Après le premier envoi, le pseudo des spectateurs reste fixe jusqu’au
+prochain chargement de la page. Les modos peuvent choisir leur pseudo
+avec le code, puis le modifier dans le chat.
 Le badge ADMIN exige une signature vérifiée sur chaque message. La clé
 privée se garde hors du dépôt. Le menu du cadenas permet au propriétaire
 de connecter ou déconnecter son navigateur sur mmkfight.pages.dev.
@@ -39,8 +44,10 @@ Pour inviter un modo, ouvre le bouclier du chat comme admin, donne un nom
 le même menu sous 10 minutes. Le code à usage unique associe les droits
 au navigateur de cet ami pour cette soirée. Le bouton Retirer les révoque.
 Le menu ⋯ permet de supprimer un message ou de le supprimer et de rendre
-son auteur muet pendant 10 minutes. Seul l’admin peut épingler une de ses
-annonces pour tous, pendant au plus 24 h à compter de sa publication.
+son auteur muet pendant 10 minutes. Les modos et l’admin peuvent épingler
+ou détacher le message de leur choix. Une seule épingle est affichée,
+pendant au plus 24 h à compter de la publication du message d’origine.
+Seul l’admin peut supprimer ses propres messages ou gérer les invitations.
 Seuls l’admin et les modos peuvent publier des liens. Les filtres de mots
 et de liens restent imparfaits. L’envoi est limité à un message toutes les
 10 secondes. Le serveur bloque les répétitions et suspend temporairement

@@ -57,7 +57,7 @@ export class Staff {
     ws.serializeAttachment(session);
     const {op,actor,value}=cmd;
     const owner=actor==="owner";
-    if(!owner&&!["claim","resume","remove","mute"].includes(op))return deny();
+    if(!owner&&!["claim","resume","remove","mute","pin","unpin"].includes(op))return deny();
     if(!owner&&op==="claim"&&!this.sql.exec("SELECT id FROM mods WHERE invite=? AND until>?",value,Date.now()).toArray().length)return deny("badInvite");
     if(!owner&&op!=="claim"&&!this.sql.exec("SELECT id FROM mods WHERE device=?",actor).toArray().length)return deny("revoked");
     if(!await verify(this.ownerKey,this.start,session.nonce,cmd))return deny();
@@ -90,13 +90,12 @@ export class Staff {
       return send({mods:this.list()});
     }
     const pinned=this.pin();
-    if(op==="unpin"&&owner&&pinned?.id===value){this.setPin(null);return send()}
+    if(op==="unpin"&&pinned?.id===value){this.setPin(null);return send()}
     if(!["pin","mute","remove"].includes(op))return deny();
     const rec=this.sql.exec("SELECT body FROM messages WHERE id=? AND stamp>?",value,Date.now()-DAY).toArray()[0];
     const row=rec?JSON.parse(rec.body):pinned?.id===value?pinned:null;
     if(!row)return deny("replyGone");
     if(op==="pin"){
-      if(!owner||!row.admin_proof||row.username!=="MMK FIGHT")return deny();
       this.setPin(row);return send();
     }
     if(row.admin_proof&&!owner)return deny();
