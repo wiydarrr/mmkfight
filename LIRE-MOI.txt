@@ -21,8 +21,8 @@ annulent la sélection sans effacer le brouillon. Appuie sur une citation
 pour retrouver le message d’origine. Seule sa référence est enregistrée.
 La citation devient indisponible lorsque le message sort de l’historique.
 Le chat ne nécessite plus Supabase. Ne pas exécuter l’ancien script SQL.
-Le fichier site.js est chargé par la page. L’ancien app.js reste disponible
-pour le bouton de soutien et les versions précédentes du site.
+Le bouton Soutenir ouvre un lien PayPal. Modifie supportURL dans index.html
+pour changer la destination avant de reconstruire le site.
 Les pronostics restent enregistrés dans le navigateur.
 Horaires et carte UFC : https://www.ufc.com/event/ufc-fight-night-january-16-2027
 
