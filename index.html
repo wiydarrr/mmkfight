@@ -4,22 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0b0d">
-<title>Jake Paul vs Cédric Doumbé — MMK FIGHT</title>
-<meta name="description" content="Jake Paul contre Cédric Doumbé à la Coca-Cola Arena de Dubaï. Carte principale le 24 décembre 2026 à 20 h, heure de Paris. Pronostics, chat et feuille de score.">
+<title>Rodriguez vs Garcia — MMK FIGHT</title>
+<meta name="description" content="UFC Fight Night à Dallas. Yair Rodriguez vs Steve Garcia. Préliminaires le 16 janvier 2027 à 23 h, heure de Paris.">
 <link rel="canonical" href="https://mmkfight.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="MMK FIGHT — Jake Paul vs Cédric Doumbé">
-<meta property="og:description" content="Boxe anglaise · Dubaï · 24 décembre 2026 à 20 h, heure de Paris">
+<meta property="og:title" content="MMK FIGHT — Rodriguez vs Garcia">
+<meta property="og:description" content="UFC Fight Night · Dallas · Préliminaires le 16 janvier à 23 h, heure de Paris">
 <meta property="og:url" content="https://mmkfight.com/">
-<meta property="og:image" content="https://mmkfight.com/assets/paul-doumbe.webp">
+<meta property="og:image" content="https://mmkfight.com/assets/rodriguez-garcia.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 36'%3E%3Crect width='42' height='36' rx='8' fill='%23090a0b'/%3E%3Cpath fill='%23ff293e' d='M4 29L13 7h7l-9 22zm10 0 9-22h7l-9 22zm10 0 9-22h6l-9 22z'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=7cbb922d402c">
-<script defer src="autoplay.js?v=ebac641b7344"></script>
-<script defer src="site.js?v=228bbddf3cf9"></script>
-<script defer src="admin-view.js?v=78108c90fa02"></script>
+<link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=9d743c491dc6">
+<script defer src="autoplay.js?v=91852ab6c1e6"></script>
+<script defer src="site.js?v=cc60f835e75e"></script>
 </head>
-<body id="top">
+<body id="top" class="ufc-night">
 <header class="mast">
   <div class="wrap head">
     <a class="brand" href="#top" aria-label="MMK Fight"><i></i>MMK<span>FIGHT</span></a>
@@ -40,8 +39,8 @@
   <section id="direct">
     <div class="intro">
       <div class="event">
-        <div class="kicker"><i></i><span data-t="boxing"></span><b></b><span data-t="weight"></span></div>
-        <h1><span id="a">Jake Paul</span> <em>VS</em> <span id="b">Cédric Doumbé</span></h1>
+        <div class="kicker"><i></i><span>UFC Fight Night</span><b></b><span data-t="weight"></span></div>
+        <h1><span id="a">Yair Rodriguez</span> <em>VS</em> <span id="b">Steve Garcia</span></h1>
         <div class="meta">
           <span><i data-icon="calendar"></i><time id="date"></time></span>
           <span><i data-icon="clock"></i><time id="parisTime"></time></span>
@@ -57,7 +56,7 @@
       <section id="screen" class="panel">
         <div id="stage">
           <div id="cover">
-            <img id="poster" src="assets/paul-doumbe.webp" width="1672" height="941" decoding="async" fetchpriority="high" alt="Jake Paul face à Cédric Doumbé">
+            <img id="poster" src="assets/rodriguez-garcia.webp" width="1672" height="941" decoding="async" fetchpriority="high" alt="">
             <span class="badge"><i></i><span id="state"></span></span>
             <span class="watermark">MMK<span>FIGHT</span></span>
             <svg class="versus" aria-hidden="true" viewBox="0 0 170 150" fill="currentColor">
@@ -74,8 +73,8 @@
               </g>
             </svg>
             <div class="countbox" id="countbox">
-              <div class="caption" id="caption"></div>
-              <div class="count" role="timer" aria-live="off">
+              <div class="caption" id="caption">Début des préliminaires dans</div>
+              <div id="fightCountdown" class="count" role="timer" aria-live="off">
                 <div id="dayUnit" hidden><b id="days">00</b><small data-t="days"></small></div><i id="dayDots" hidden></i>
                 <div><b id="hours">00</b><small data-t="hours"></small></div><i></i>
                 <div><b id="min">00</b><small data-t="min"></small></div><i></i>
@@ -83,26 +82,23 @@
               </div>
             </div>
           </div>
-          <div id="broadcast" hidden>
-            <button type="button" id="reloadStream" aria-label="Recharger le flux" hidden>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M20 11a8 8 0 1 0-1.6 6M20 4v7h-7"/>
-              </svg>
-            </button>
-            <span class="watermark" aria-hidden="true">MMK<span>FIGHT</span></span>
-          </div>
           <span class="sr" id="announcement" role="status"></span>
         </div>
-        <div id="adminView" role="group" aria-label="ADMIN" hidden>
-          <span class="ownerBadge"><i data-icon="shield"></i>ADMIN</span>
-          <button type="button" id="viewLive" aria-controls="broadcast"></button>
-          <button type="button" id="viewTimer" aria-controls="cover"></button>
+        <div class="fight-times">
+          <div><span data-t="prelims">Préliminaires</span><strong>23 h</strong></div>
+          <div><span data-t="main">Carte principale</span><strong>02 h</strong></div>
+          <a href="#schedule" class="btn" aria-label="Programme" data-label="schedule"><i data-icon="calendar"></i><span data-t="paris">Paris</span></a>
         </div>
-        <button id="compare" data-label="compare">
-          <span class="competitor"><i class="flag usa" aria-hidden="true"></i><span id="nameA"></span><small id="recordA"></small></span>
-          <span class="compareAction"><i data-icon="compare"></i><span data-t="duel"></span></span>
-          <span class="competitor"><i class="flag france" aria-hidden="true"></i><span id="nameB"></span><small id="recordB"></small></span>
-        </button>
+        <section class="event-recap" id="recap" aria-labelledby="recapTitle">
+          <img src="assets/paul-doumbe.webp" width="1672" height="941" loading="lazy" decoding="async" alt="">
+          <div class="recap-copy">
+            <p class="recap-label"><time datetime="2026-12-24">24.12.26</time><span data-t="fightResult">Résultat</span></p>
+            <h2 id="recapTitle" data-t="doumbeWins">Cédric Doumbé s’impose</h2>
+            <p class="recap-fight" data-t="wonAgainst">Victoire face à Jake Paul à Dubaï.</p>
+            <p data-t="thanksAudience">Merci d’avoir suivi le combat avec nous, d’avoir fait vivre le chat et d’avoir soutenu MMK FIGHT. On se retrouve pour le prochain UFC !</p>
+            <a class="btn recap-social" href="https://x.com/moha2795?s=11" target="_blank" rel="noopener noreferrer"><span data-t="followX">Sur X</span><strong>@moha2795</strong><i data-icon="external"></i></a>
+          </div>
+        </section>
       </section>
       <aside class="panel" id="chat">
         <div class="chatHead">
@@ -167,20 +163,16 @@
     <section id="schedule">
       <div class="sectionHead"><h2><i></i><span data-t="schedule"></span></h2>
         <label class="picker btn"><i data-icon="clock"></i><span id="zoneName"></span><i data-icon="down"></i>
-          <select id="zone" data-label="zone"><option value="Europe/Paris">Paris</option><option value="Asia/Dubai" data-t="city">Dubaï</option><option value="local" data-t="local"></option></select>
+          <select id="zone" data-label="zone"><option value="Europe/Paris">Paris</option><option value="America/Chicago">Dallas</option><option value="local" data-t="local"></option></select>
         </label>
       </div>
       <div class="panel times">
         <div><i data-icon="clock"></i><div><span data-t="main"></span><time id="mainTime"></time></div></div>
-        <div><i data-icon="bell"></i><div><span data-t="format"></span><strong data-t="roundDuration"></strong></div></div>
+        <div><i data-icon="bell"></i><div><span data-t="prelims"></span><time id="prelimsTime"></time></div></div>
         <div><i data-icon="pin"></i><div><span data-t="venue"></span><strong id="arena"></strong></div></div>
         <button id="scheduleAction" class="btn"><i data-icon="calendar"></i><span data-t="calendar"></span></button>
       </div>
-      <button id="score" class="panel">
-        <i data-icon="score"></i>
-        <span><strong data-t="score"></strong><small id="scorePreview"></small></span>
-        <i data-icon="right"></i>
-      </button>
+      <a class="btn official-card" href="https://www.ufc.com/event/ufc-fight-night-january-16-2027" target="_blank" rel="noopener noreferrer"><span data-t="officialCard">Carte officielle UFC</span><i data-icon="external"></i></a>
     </section>
   </div>
 </main>

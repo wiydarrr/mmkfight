@@ -1,12 +1,13 @@
 // Seule la clé publique sert à valider la preuve envoyée par le navigateur.
 const publicKey = {"kty":"EC","x":"vEOtlX-6nF3ZtidpWGQgI1xgzVEs50k3M9QpmPBZxEE","y":"Q5p3-ku9IfeLUt9KmrQHhN6JiUQEDKQ1J6JZmqoq_xo","crv":"P-256"};
-const player = "https://customer-avrw63lkhh2z8xs4.cloudflarestream.com/766fb39d90f712c9f6444ce94d169e2e/iframe";
+const player = "";
 const origin = "https://mmkfight.com";
 
 export async function onRequest({request}) {
   const reply = (data, status=200) => Response.json(data, {
     status, headers:{"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff"}
   });
+  if (!player) return reply({error:"unavailable"},404);
   const denied = () => reply({error:"forbidden"},403);
   const site = request.headers.get("Sec-Fetch-Site");
   if (new URL(request.url).origin !== origin || (site && site !== "same-origin")) return denied();
