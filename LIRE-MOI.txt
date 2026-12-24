@@ -3,7 +3,9 @@ MMK FIGHT — Jake Paul vs Cédric Doumbé
 Le compteur, les rappels et les pronostics visent la carte principale du
 24 décembre 2026 à 20 h à Paris, soit 19 h UTC et 23 h à Dubaï. Le choix
 du fuseau dans Programme ne change pas cette échéance. À zéro le compteur
-s'arrête et les pronostics sont clos. Ce site ne lit aucune vidéo.
+s'arrête et les pronostics sont clos. Le lecteur Cloudflare Stream remplace
+l’affiche à 20 h. Il se charge uniquement une fois le compte à rebours
+arrivé à zéro. L’accès à l’URL du lecteur relève des réglages Cloudflare.
 
 La maquette utilise uniquement le chat local du navigateur. Les deux
 domaines publics de MMK FIGHT utilisent le chat Supabase existant.
