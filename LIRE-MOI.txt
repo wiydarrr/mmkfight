@@ -53,7 +53,7 @@ pendant au plus 24 h à compter de la publication du message d’origine.
 Seul l’admin peut supprimer ses propres messages ou gérer les invitations.
 Seuls l’admin et les modos peuvent publier des liens. Les filtres de mots
 et de liens restent imparfaits. L’envoi est limité à un message toutes les
-60 secondes. Les messages des spectateurs restent privés pendant
+120 secondes. Les messages des spectateurs restent privés pendant
 10 secondes pour vérifier les abus et les copier-coller entre comptes.
 L’admin et les modos publient immédiatement et sans délai entre envois. Le serveur bloque les répétitions et suspend temporairement
 l’envoi en cas d’abus. Les visiteurs restent anonymes. Le délai et la mise

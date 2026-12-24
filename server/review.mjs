@@ -1,3 +1,4 @@
+import { CHAT_GAP_MS } from "./slow.mjs";
 import { moderation } from "./moderation.mjs";
 
 // Aucune entrée ne rejoint l’historique public avant cette échéance.
@@ -23,7 +24,7 @@ export class ReviewQueue{
     const insert=this.sql.exec("INSERT OR IGNORE INTO pending_chat VALUES(?,?,?,?,?)",row.id,due,session.nonce,phrase,JSON.stringify(row));
     if(!insert.rowsWritten)return socket.send(JSON.stringify({type:"error",reason:"duplicate"}));
     this.sources.set(row.id,socket);
-    socket.send(JSON.stringify({type:"review",id:row.id,delay:WAIT}));
+    socket.send(JSON.stringify({type:"review",id:row.id,delay:WAIT,retryMs:CHAT_GAP_MS}));
     const alarm=await this.room.ctx.storage.getAlarm();
     if(alarm==null||alarm>due)await this.room.schedule();
   }

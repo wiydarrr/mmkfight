@@ -1,6 +1,7 @@
 // Le serveur fait foi pour chaque connexion. Un identifiant aléatoire privé
 // prolonge le délai lors d'un rechargement sans pénaliser une IP partagée.
-const GAP=60000, WINDOW=180000, MUTE=600000;
+export const CHAT_GAP_MS=120000;
+const WINDOW=180000, MUTE=600000;
 function compact(text){
   return text.normalize("NFKD").toLowerCase().replace(/[^\p{L}\p{N}\p{S}]/gu,"")
     .replace(/(.)\1{2,}/gu,"$1$1") || text;
@@ -30,7 +31,7 @@ export class SlowMode {
     const state=this.state(session);
     const error=(reason,retryMs=0)=>({reason,retryMs});
     if(now<state.mutedUntil)return error("muted",state.mutedUntil-now);
-    const delay=(state.last||0)+GAP-now;
+    const delay=(state.last||0)+CHAT_GAP_MS-now;
     const duplicate=!owner&&now-state.last<WINDOW&&state.previous===compact(text);
     if(!duplicate&&delay<=0)return null;
     if(!owner){
