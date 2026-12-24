@@ -1,0 +1,33 @@
+// Ne normaliser que pour la détection. Le message diffusé reste inchangé.
+const lookalikes={"а":"a","е":"e","ё":"e","і":"i","ї":"i","о":"o","с":"c","р":"p","х":"x","у":"y","т":"t","н":"h","к":"k","в":"b","ѕ":"s","ӏ":"l","α":"a","ι":"i","η":"h","ο":"o","τ":"t","ε":"e","ρ":"p","ℓ":"l","ı":"i","ł":"l","ß":"ss","ø":"o","æ":"ae","œ":"oe"};
+function fold(s){
+ return s.normalize("NFKD").toLowerCase().replace(/[\p{M}\p{Cf}\u2800]/gu,"").replace(/[^\x00-\x7f]/gu,c=>lookalikes[c]||c);
+}
+const dots=/\s*(?:\[\s*(?:dot|point|\.)\s*\]|\(\s*(?:dot|point|\.)\s*\)|[.。｡․·])\s*/gu;
+export function hasLink(raw){
+ const source=fold(raw);
+ const s=source.replace(/\s+(?:dot|point)\s+/gu,".").replace(dots,".");
+ const compact=s.replace(/\s+/gu,"");
+ if(/(?:h(?:tt|xx)ps?|ftp|tg|whatsapp|discord|mailto):|(?:h(?:tt|xx)ps?|ftp)\W*\/\/|www\d*\.|(?:discord\.gg|t\.me|wa\.me|bit\.ly|tinyurl\.com|linktr\.ee)\//i.test(compact))return true;
+ if(/(?:^|[^\d])(?:\d{1,3}\.){3}\d{1,3}(?!\d)/.test(compact))return true;
+ if(/[\p{L}\d-]\.(?:com|net|org|fr|eu|be|ch|ma|dz|tn|ca|tv|live|stream|streams|xyz|io|co|me|to|pro|app|dev|gg|ly|link|club|online|top|site|click|win|vip|ru|uk|de|es|it|us|biz|info|lol|one|fun|watch|shop|cc|ai|gl|fm|tk|bet|cloud|su|pw|ws|tech|digital|social|wtf|page|in|so|mov|video|plus|c0m)\b/iu.test(s))return true;
+ return /(?:^|[^\p{L}\d-])[\p{L}\d-]{1,63}\.(?:[\p{L}]{2,24}|xn--[a-z\d-]+)(?=[:/#?]|$|[\s,;!)])/iu.test(source) ||
+   /[a-z0-9-]\.(?:[a-z]\s+){1,6}[a-z](?=[/?#:]|$)/i.test(s);
+}
+function hateful(raw,isName){
+ const folded=fold(raw);
+ const plain=folded.replace(/[^a-z0-9]+/g," ").trim();
+ const small=folded.replace(/[0134578@$!|+]/g,c=>({"0":"o","1":"i","3":"e","4":"a","5":"s","7":"t","8":"b","@":"a","$":"s","!":"i","|":"i","+":"t"})[c]).replace(/[^a-z]/g,"").replace(/([a-z])\1+/g,"$1");
+ const report=!isName && /\b(?:signalez?|signaler|supprime[rz]?|bannir|bannez|bloquez|denonce|condamne|arretez|stop|contre|dehors|report|denounce|gegen|bannissez|degag(?:e|ez)|virer|virez|interdit|honte|anti|horreur|pas de|on ne veut pas)\b/.test(plain);
+ if(/[卐卍࿕࿖࿗࿘]/u.test(raw)||/(?:heilhit|siegheil|whitepower|gas(?:the)?jews|kill(?:all|the)jews|vivehit|vivelena[sz]isme|gloireahit|ilovehit|hitleravaitraison|hitlerwasright|freehitler)/.test(small))return true;
+ if(/(?:^|\D)14[\s._-]*88(?:\D|$)/.test(folded)||/гитлер|зиг\s*хайль|هتلر|هيتلر/iu.test(raw))return !report;
+ if(/h[iyl]t(?:[li]e?u?r|erl|ler|lar)|hilter|(?:adol[fph]+|heil)hit|fuhrer|(?:neo)?nazi(?!r|m|a|h)|natz[iy]|thirdreich|troisiemereich|ku[ck]luxklan|auschwitz/.test(small)||/\b(?:nazi(?:s|sme)?|hitl+e?u?r|hitler|adolf|h1tl3r|kkk)\b/.test(plain))return !report;
+ if(/nig{2,}(?:er|a)/.test(plain)||/nig(?:a)(?!tion)|negro|b(o|ou)gnoul|bicot|youpin|youtre|fagot|chintok|sale(?:juif|arabe|noir|blanc|musulman|neg[r]?e|gay|pede)|bandede(?:pede|gay|negro|juif|sale)|(?:mort(?:aux|auf?|atousles)|tue(?:r|z)?(?:tous)?les|gaz(?:ez|er)?(?:tous)?les|brule(?:r|z)?(?:tous)?les|deportezles)(?:juif|arab|musulman|blanc|noir|neg|gay|homo|chretien|israelien|palestinien|immigre|etranger)|(?:juifs?|arabes?|musulmans?|noirs?|blancs?|immigres?)(?:augaz|ausfour|aufour|alamer|dehors)/.test(small))return !report;
+ return false;
+}
+export function moderation(name,text,allowLinks=false){
+ if(hateful(name,true)||hasLink(name))return "name";
+ if(!allowLinks&&hasLink(text))return "link";
+ if(hateful(text,false))return "text";
+ return null;
+}

@@ -1,5 +1,7 @@
 import { DurableObject } from "cloudflare:workers";
 
+import { moderation } from "./moderation.mjs";
+
 const start = 1798138800000;
 const publicKey = {"kty":"EC","x":"vEOtlX-6nF3ZtidpWGQgI1xgzVEs50k3M9QpmPBZxEE","y":"Q5p3-ku9IfeLUt9KmrQHhN6JiUQEDKQ1J6JZmqoq_xo","crv":"P-256"};
 const origins = new Set(["https://mmkfight.com","https://www.mmkfight.com","https://mmkfight.pages.dev","https://wiydarrr.github.io"]);
@@ -38,6 +40,14 @@ export class FightRoom extends DurableObject {
     super(ctx,env);
     this.sql=ctx.storage.sql;
     this.sql.exec("CREATE TABLE IF NOT EXISTS messages (seq INTEGER PRIMARY KEY, id TEXT UNIQUE, stamp INTEGER, body TEXT)");
+    this.sql.exec("CREATE TABLE IF NOT EXISTS room_settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)");
+    // Remise à zéro unique demandée par le propriétaire pour la soirée du 24 décembre.
+    if(start===1798138800000 && !this.sql.exec("SELECT key FROM room_settings WHERE key='reset-2026-12-24'").toArray().length){
+      ctx.storage.transactionSync(()=>{
+        this.sql.exec("DELETE FROM messages");
+        this.sql.exec("INSERT INTO room_settings VALUES('reset-2026-12-24',?)",String(Date.now()));
+      });
+    }
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair("ping","pong"));
   }
   async fetch(){
@@ -91,7 +101,13 @@ export class FightRoom extends DurableObject {
       if(!proof)return reject("reserved");
     }else{
       if(reserved(username)||(session.name && session.name!==username))return reject("reserved");
-      session.name=username;
+
+    }
+    const violation=moderation(username,text,!!proof);
+    if(violation)return reject(violation);
+    if(!proof){
+      if(session.previous===text&&stamp-session.previousAt<20000)return reject("rate");
+      session.previous=text;session.previousAt=stamp;session.name=username;
       socket.serializeAttachment(session);
     }
     const row={id:proof?"owner-"+proof.id:msg.id,username,text,sentAt:new Date(stamp).toISOString(),admin_proof:proof};
