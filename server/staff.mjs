@@ -38,6 +38,7 @@ export class Staff {
     return Date.parse(row.sentAt)>Date.now()-DAY?row:null;
   }
   setPin(row){
+    this.room.bot.dismiss(false);
     if(row)this.sql.exec("INSERT OR REPLACE INTO room_settings VALUES('pin',?)",JSON.stringify(row));
     else this.sql.exec("DELETE FROM room_settings WHERE key='pin'");
     this.room.publish({type:"pin",row});
@@ -51,7 +52,7 @@ export class Staff {
     const deny=(error="denied")=>send({error});
     let session=ws.deserializeAttachment()||{};
     if(!Number.isSafeInteger(cmd.seq)||cmd.seq<1||cmd.seq<=(session.seq||0)||
-      typeof cmd.op!=="string"||typeof cmd.value!=="string"||cmd.value.length>128)return deny();
+      typeof cmd.op!=="string"||typeof cmd.value!=="string"||cmd.value.length>(cmd.op==="support"?512:128))return deny();
     if(Date.now()-session.lastTool<150)return deny("rate");
     session.lastTool=Date.now();session.seq=cmd.seq;
     ws.serializeAttachment(session);
@@ -76,7 +77,11 @@ export class Staff {
       }
       if(session.mod!==member.id)return deny();
     }
-    if(owner&&op==="list")return send({mods:this.list()});
+    if(owner&&op==="support"){
+      if(!await this.room.bot.configure(value))return deny("badPayPal");
+      return send({link:this.room.bot.state.link});
+    }
+    if(owner&&op==="list")return send({mods:this.list(),link:this.room.bot.state.link});
     if(owner&&op==="invite"){
       const label=value.trim();
       if(!label||label.length>32||this.list().length>=40)return deny();
@@ -87,14 +92,17 @@ export class Staff {
     if(owner&&op==="revoke"){
       this.sql.exec("DELETE FROM mods WHERE id=?",value);
       this.room.publish({type:"revoke",id:value});
-      return send({mods:this.list()});
+      return send({mods:this.list(),link:this.room.bot.state.link});
     }
+    const temporary=this.room.bot.active();
+    if(op==="unpin"&&temporary?.id===value){this.room.bot.dismiss();return send()}
     const pinned=this.pin();
     if(op==="unpin"&&pinned?.id===value){this.setPin(null);return send()}
     if(!["pin","mute","remove"].includes(op))return deny();
     const rec=this.sql.exec("SELECT body FROM messages WHERE id=? AND stamp>?",value,Date.now()-DAY).toArray()[0];
-    const row=rec?JSON.parse(rec.body):pinned?.id===value?pinned:null;
+    const row=rec?JSON.parse(rec.body):pinned?.id===value?pinned:temporary?.id===value?temporary:null;
     if(!row)return deny("replyGone");
+    if(row.bot&&op!=="remove")return deny();
     if(op==="pin"){
       this.setPin(row);return send();
     }
@@ -109,7 +117,11 @@ export class Staff {
     }
     this.sql.exec("DELETE FROM messages WHERE id=?",value);
     this.senders.delete(value);
-    if(pinned?.id===value)this.setPin(null);
+    if(temporary?.id===value)this.room.bot.dismiss();
+    if(pinned?.id===value){
+      if(temporary)this.sql.exec("DELETE FROM room_settings WHERE key='pin'");
+      else this.setPin(null);
+    }
     this.room.publish({type:"removed",id:value});
     return send();
   }

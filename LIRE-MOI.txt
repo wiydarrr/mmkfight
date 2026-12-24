@@ -55,6 +55,18 @@ l’envoi en cas d’abus. Les visiteurs restent anonymes. Le délai et la mise
 en sourdine sont liés à la connexion et à un identifiant local aléatoire.
 Un autre navigateur ne peut pas être reconnu comme la même personne.
 
+Bot de soutien PayPal
+Dans https://mmkfight.pages.dev/#admin, ouvre le bouclier du chat puis
+« Bot PayPal ». Colle ton adresse publique PayPal.Me ou ton lien de don
+PayPal. Vérifie le destinataire avant de cliquer sur « Activer le bot ».
+Le lien devient public. Seul l’admin peut le modifier ou arrêter le bot.
+
+Le premier envoi est immédiat, puis le bot publie toutes les 3 minutes
+tant que le salon est fréquenté. Son épingle dure 30 secondes. L’épingle
+précédente revient sauf si la modération l’a retirée ou remplacée.
+L’arrêt du bot ou le remplacement du lien retire ses anciennes annonces.
+Le réglage reste enregistré pour ce salon après la déconnexion de l’admin.
+
 Avant 20 h, sur https://mmkfight.pages.dev/#admin, la clé admin validée
 permet d’alterner entre Direct et Compte à rebours sous le lecteur.
 Le direct s’ouvre par défaut en sourdine. La déconnexion retire cet accès.

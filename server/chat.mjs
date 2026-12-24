@@ -1,6 +1,7 @@
 import { DurableObject } from "cloudflare:workers";
 
 import { SlowMode } from "./slow.mjs";
+import { SupportBot } from "./support.mjs";
 import { Staff } from "./staff.mjs";
 import { moderation } from "./moderation.mjs";
 
@@ -39,7 +40,7 @@ export default {
 };
 
 const uuid = value => typeof value==="string" && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(value);
-const reserved = name => /^(?:mmk|mmkfight|mmkfightadmin)$|^admin|^(?:modo|moderateur|moderator)\d*$/.test(name.normalize("NFKC").toLowerCase().replace(/[^a-z0-9]/g,""));
+const reserved = name => /^(?:mmk|mmkfight|mmkfightadmin|soutienmmkbot|mmkfightbot|botmmkfight)$|^admin|^(?:modo|moderateur|moderator)\d*$/.test(name.normalize("NFKC").toLowerCase().replace(/[^a-z0-9]/g,""));
 async function adminProof(proof,text,replyTo){
   if(!uuid(proof?.id)||!Number.isSafeInteger(proof.at)||Math.abs(proof.at-Date.now())>300000 ||
       typeof proof.sig!=="string"||proof.sig.length!==88) return null;
@@ -53,6 +54,10 @@ async function adminProof(proof,text,replyTo){
     return valid ? {id,at,sig} : null;
   }catch{return null}
 }
+
+// Les onglets déjà ouverts utilisent le champ moderator pour rendre les liens cliquables.
+// Cette compatibilité d’affichage ne confère aucun droit au bot.
+const encode=packet=>JSON.stringify(packet,(_key,v)=>v?.bot===true?{...v,moderator:true}:v);
 
 export class FightRoom extends DurableObject {
   constructor(ctx,env){
@@ -69,6 +74,7 @@ export class FightRoom extends DurableObject {
     }
     this.slow=new SlowMode();
     this.staff=new Staff(this,start,publicKey);
+    this.bot=new SupportBot(this);
     const migration="filtered-"+version;
     if(!this.sql.exec("SELECT key FROM room_settings WHERE key=?",migration).toArray().length){
       // Nettoyer aussi les messages déjà enregistrés et l’éventuel épinglage.
@@ -88,6 +94,11 @@ export class FightRoom extends DurableObject {
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair("ping","pong"));
   }
   async fetch(){
+    // Au retour du premier spectateur, émettre au plus une annonce, sans rattrapage.
+    if(this.bot.state.link&&!this.ctx.getWebSockets(channel).length){
+      this.bot.tick(true);
+      await this.schedule(true);
+    }
     const pair=new WebSocketPair();
     const socket=pair[1];
     this.ctx.acceptWebSocket(socket,[channel]);
@@ -95,12 +106,12 @@ export class FightRoom extends DurableObject {
     socket.serializeAttachment({nonce,version});
     const rows=this.sql.exec("SELECT body FROM messages WHERE stamp > ? ORDER BY seq DESC LIMIT 100",Date.now()-DAY)
       .toArray().reverse().map(row=>JSON.parse(row.body));
-    socket.send(JSON.stringify({type:"ready",nonce,pin:this.staff.pin(),online:this.ctx.getWebSockets(channel).length,rows}));
+    socket.send(encode({type:"ready",nonce,pin:this.bot.active()||this.staff.pin(),online:this.ctx.getWebSockets(channel).length,rows}));
     this.countLater();
     return new Response(null,{status:101,webSocket:pair[0]});
   }
   publish(packet){
-    const json=JSON.stringify(packet);
+    const json=encode(packet);
     for(const ws of this.ctx.getWebSockets(channel)){
       try { ws.send(json); } catch { /* L'onglet vient de fermer. */ }
     }
@@ -162,14 +173,25 @@ export class FightRoom extends DurableObject {
     if(!proof)session.name=username;
     this.slow.accepted(socket,session,text,stamp);
     this.staff.remember(row,socket);
-    this.sql.exec("DELETE FROM messages WHERE seq <= (SELECT MAX(seq) FROM messages)-100");
-    if(await this.ctx.storage.getAlarm()===null)await this.ctx.storage.setAlarm(stamp+DAY);
+    this.trimHistory();
+    if(await this.ctx.storage.getAlarm()===null)await this.schedule();
     if(this.staff.senders.has(row.id))this.publish({type:"message",row});
+  }
+  trimHistory(){
+    this.sql.exec("DELETE FROM messages WHERE seq <= (SELECT MAX(seq) FROM messages)-100");
+  }
+  async schedule(online=this.ctx.getWebSockets(channel).length>0){
+    // L’objet dispose d’une seule alarme pour le bot et la rétention de l’historique.
+    const first=this.sql.exec("SELECT MIN(stamp) AS stamp FROM messages").one().stamp;
+    const due=Math.min(first==null?Infinity:first+DAY,this.bot.deadline(online));
+    if(Number.isFinite(due))await this.ctx.storage.setAlarm(due);
+    else await this.ctx.storage.deleteAlarm();
   }
   async alarm(){
     this.sql.exec("DELETE FROM messages WHERE stamp <= ?",Date.now()-DAY);
     if(!this.staff.pin())this.sql.exec("DELETE FROM room_settings WHERE key='pin'");
-    const first=this.sql.exec("SELECT MIN(stamp) AS stamp FROM messages").one().stamp;
-    if(first!=null)await this.ctx.storage.setAlarm(first+DAY);
+    const online=this.ctx.getWebSockets(channel).length>0;
+    this.bot.tick(online);
+    await this.schedule(online);
   }
 }
