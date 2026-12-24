@@ -110,25 +110,42 @@ export class FightRoom extends DurableObject {
     }
   }
   async fetch(request){
-    // Au retour du premier spectateur, émettre au plus une annonce, sans rattrapage.
-    if(this.bot.state.link&&!this.ctx.getWebSockets(channel).length){
-      this.bot.tick(true);
-      await this.schedule(true);
-    }
-    // Cette adresse vient de Cloudflare. Le navigateur ne fournit pas la clé du quota.
+    // L’adresse fournie par Cloudflare sert à limiter les connexions parallèles.
     const network=await this.network.bucket(request.headers.get("CF-Connecting-IP"));
+    const tags=[channel];
+    if(network){
+      const tag="net-"+network;
+      if(this.ctx.getWebSockets(tag).length>=64){
+        return new Response("Trop de connexions au chat sur ce réseau.",{
+          status:429,headers:{"Retry-After":"30"}
+        });
+      }
+      tags.push(tag);
+    }
+    this.onlineCount??=this.ctx.getWebSockets(channel).length;
+    if(this.bot.state.link&&this.onlineCount===0){
+      this.bot.tick(true);
+      this.schedule(true).catch(error=>console.error("Chat alarm",error));
+    }
+    const now=Date.now();
+    // Réutiliser le même historique lors des vagues de reconnexion.
+    if(!this.joinSnapshot||this.joinSnapshot.until<=now){
+      const rows=this.sql.exec("SELECT body FROM messages WHERE stamp > ? ORDER BY seq DESC LIMIT 100",now-DAY)
+        .toArray().reverse().map(row=>JSON.parse(row.body));
+      this.joinSnapshot={until:now+1000,rows,pin:this.bot.active()||this.staff.pin()};
+    }
     const pair=new WebSocketPair();
     const socket=pair[1];
-    this.ctx.acceptWebSocket(socket,[channel]);
+    this.ctx.acceptWebSocket(socket,tags);
     const nonce=crypto.randomUUID();
     socket.serializeAttachment({nonce,version,network});
-    const rows=this.sql.exec("SELECT body FROM messages WHERE stamp > ? ORDER BY seq DESC LIMIT 100",Date.now()-DAY)
-      .toArray().reverse().map(row=>JSON.parse(row.body));
-    socket.send(encode({type:"ready",nonce,pin:this.bot.active()||this.staff.pin(),online:this.ctx.getWebSockets(channel).length,rows}));
+    this.onlineCount++;
+    socket.send(encode({type:"ready",nonce,pin:this.joinSnapshot.pin,online:this.onlineCount,rows:this.joinSnapshot.rows}));
     this.countLater();
     return new Response(null,{status:101,webSocket:pair[0]});
   }
   publish(packet){
+    if(["message","removed","pin"].includes(packet.type))this.joinSnapshot=null;
     const json=encode(packet);
     for(const ws of this.ctx.getWebSockets(channel)){
       try { ws.send(json); } catch { /* L'onglet vient de fermer. */ }
@@ -138,11 +155,15 @@ export class FightRoom extends DurableObject {
     if(this.pending)return;
     this.pending=setTimeout(()=>{
       this.pending=null;
-      this.publish({type:"online",online:this.ctx.getWebSockets(channel).length});
-    },1500);
+      this.onlineCount=this.ctx.getWebSockets(channel).length;
+      if(this.onlineCount===this.lastOnlineCount)return;
+      this.lastOnlineCount=this.onlineCount;
+      this.publish({type:"online",online:this.onlineCount});
+    },12000);
   }
   webSocketClose(socket,code,reason){
     try{socket.close(code,reason)}catch{}
+    if(this.onlineCount!=null)this.onlineCount=Math.max(0,this.onlineCount-1);
     this.countLater();
   }
   webSocketError(socket){
