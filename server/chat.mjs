@@ -9,6 +9,7 @@ import { NetworkLimit } from "./network.mjs";
 import { moderation, yearListSpam } from "./moderation.mjs";
 
 const start = 1798138800000;
+const chatOpens = 1800136800000;
 const publicKey = {"kty":"EC","x":"vEOtlX-6nF3ZtidpWGQgI1xgzVEs50k3M9QpmPBZxEE","y":"Q5p3-ku9IfeLUt9KmrQHhN6JiUQEDKQ1J6JZmqoq_xo","crv":"P-256"};
 const origins = new Set(["https://mmkfight.com","https://www.mmkfight.com","https://mmkfight.pages.dev","https://wiydarrr.github.io"]);
 const DAY = 86400000;
@@ -134,13 +135,14 @@ export class FightRoom extends DurableObject {
       tags.push(tag);
     }
     this.onlineCount??=this.ctx.getWebSockets(channel).length;
-    if(this.bot.state.link&&this.onlineCount===0){
+    const now=Date.now();
+    const closed=now<chatOpens;
+    if(!closed&&this.bot.state.link&&this.onlineCount===0){
       this.bot.tick(true);
       this.schedule(true).catch(error=>console.error("Chat alarm",error));
     }
-    const now=Date.now();
     // Réutiliser le même historique lors des vagues de reconnexion.
-    if(!this.joinSnapshot||this.joinSnapshot.until<=now){
+    if(!closed&&(!this.joinSnapshot||this.joinSnapshot.until<=now)){
       const rows=this.sql.exec("SELECT body FROM messages WHERE stamp > ? ORDER BY seq DESC LIMIT 100",now-DAY)
         .toArray().reverse().map(row=>JSON.parse(row.body));
       this.joinSnapshot={until:now+1000,rows,pin:this.bot.active()||this.staff.pin()};
@@ -151,7 +153,7 @@ export class FightRoom extends DurableObject {
     const nonce=crypto.randomUUID();
     socket.serializeAttachment({nonce,version,network});
     this.onlineCount++;
-    socket.send(encode({type:"ready",nonce,pin:this.joinSnapshot.pin,online:this.onlineCount,rows:this.joinSnapshot.rows}));
+    socket.send(encode({type:"ready",nonce,pin:closed?null:this.joinSnapshot.pin,online:this.onlineCount,rows:closed?[]:this.joinSnapshot.rows}));
     this.countLater();
     return new Response(null,{status:101,webSocket:pair[0]});
   }
@@ -189,6 +191,7 @@ export class FightRoom extends DurableObject {
     if(typeof raw!=="string"||raw.length>3200)return socket.close(1009,"size");
     let msg;
     try{msg=JSON.parse(raw)}catch{return socket.close(1003,"json")}
+    if(Date.now()<chatOpens)return socket.send(encode({type:"error",reason:"chatClosed"}));
     if(msg?.type==="tool")return this.staff.handle(socket,msg);
     const reject=(reason,retryMs)=>socket.send(JSON.stringify({type:"error",reason,retryMs}));
     if(!uuid(msg?.id)||typeof msg.username!=="string"||typeof msg.text!=="string")return reject("invalid");
@@ -245,7 +248,7 @@ export class FightRoom extends DurableObject {
   async schedule(online=this.ctx.getWebSockets(channel).length>0){
     // L’objet dispose d’une seule alarme pour le bot et la rétention de l’historique.
     const first=this.sql.exec("SELECT MIN(stamp) AS stamp FROM messages").one().stamp;
-    const due=Math.min(first==null?Infinity:first+DAY,this.bot.deadline(online),this.review.deadline(),this.network.deadline());
+    const due=Math.min(first==null?Infinity:first+DAY,this.bot.deadline(online&&Date.now()>=chatOpens),this.review.deadline(),this.network.deadline());
     if(Number.isFinite(due))await this.ctx.storage.setAlarm(due);
     else await this.ctx.storage.deleteAlarm();
   }
@@ -254,9 +257,10 @@ export class FightRoom extends DurableObject {
     if(!this.staff.pin())this.sql.exec("DELETE FROM room_settings WHERE key='pin'");
     const online=this.ctx.getWebSockets(channel).length>0;
     const now=Date.now();
-    this.review.publishDue(now);
+    if(now>=chatOpens)this.review.publishDue(now);
+    else this.sql.exec("DELETE FROM pending_chat");
     this.network.prune(now);
-    this.bot.tick(online);
+    this.bot.tick(online&&now>=chatOpens);
     await this.schedule(online);
   }
 }
