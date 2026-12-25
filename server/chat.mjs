@@ -9,7 +9,6 @@ import { NetworkLimit } from "./network.mjs";
 import { moderation, yearListSpam } from "./moderation.mjs";
 
 const start = 1798138800000;
-const chatOpens = 1800136800000;
 const publicKey = {"kty":"EC","x":"vEOtlX-6nF3ZtidpWGQgI1xgzVEs50k3M9QpmPBZxEE","y":"Q5p3-ku9IfeLUt9KmrQHhN6JiUQEDKQ1J6JZmqoq_xo","crv":"P-256"};
 const origins = new Set(["https://mmkfight.com","https://www.mmkfight.com","https://mmkfight.pages.dev","https://wiydarrr.github.io"]);
 const DAY = 86400000;
@@ -101,6 +100,14 @@ export class FightRoom extends DurableObject {
     this.bot=new SupportBot(this);
     this.network=new NetworkLimit(this.sql);
     this.cleanYearSpam();
+    // Masquer aussi les messages de l'ancien historique qui enfreignent les nouvelles règles.
+    this.hiddenRows=new Set();
+    for(const {body} of this.sql.exec("SELECT body FROM messages WHERE stamp > ?",Date.now()-DAY)){
+      const row=JSON.parse(body);
+      if(!row.bot&&!row.admin_proof&&!row.moderator&&moderation(row.username,row.text)){
+        this.hiddenRows.add(row.id);
+      }
+    }
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair("ping","pong"));
   }
   cleanYearSpam(){
@@ -136,16 +143,16 @@ export class FightRoom extends DurableObject {
     }
     this.onlineCount??=this.ctx.getWebSockets(channel).length;
     const now=Date.now();
-    const closed=now<chatOpens;
-    if(!closed&&this.bot.state.link&&this.onlineCount===0){
+    if(this.bot.state.link&&this.onlineCount===0){
       this.bot.tick(true);
       this.schedule(true).catch(error=>console.error("Chat alarm",error));
     }
     // Réutiliser le même historique lors des vagues de reconnexion.
-    if(!closed&&(!this.joinSnapshot||this.joinSnapshot.until<=now)){
+    if(!this.joinSnapshot||this.joinSnapshot.until<=now){
       const rows=this.sql.exec("SELECT body FROM messages WHERE stamp > ? ORDER BY seq DESC LIMIT 100",now-DAY)
-        .toArray().reverse().map(row=>JSON.parse(row.body));
-      this.joinSnapshot={until:now+1000,rows,pin:this.bot.active()||this.staff.pin()};
+        .toArray().reverse().map(row=>JSON.parse(row.body)).filter(row=>!this.hiddenRows.has(row.id));
+      const pin=this.bot.active()||this.staff.pin();
+      this.joinSnapshot={until:now+1000,rows,pin:this.hiddenRows.has(pin?.id)?null:pin};
     }
     const pair=new WebSocketPair();
     const socket=pair[1];
@@ -153,7 +160,7 @@ export class FightRoom extends DurableObject {
     const nonce=crypto.randomUUID();
     socket.serializeAttachment({nonce,version,network});
     this.onlineCount++;
-    socket.send(encode({type:"ready",nonce,pin:closed?null:this.joinSnapshot.pin,online:this.onlineCount,rows:closed?[]:this.joinSnapshot.rows}));
+    socket.send(encode({type:"ready",nonce,pin:this.joinSnapshot.pin,online:this.onlineCount,rows:this.joinSnapshot.rows}));
     this.countLater();
     return new Response(null,{status:101,webSocket:pair[0]});
   }
@@ -191,7 +198,6 @@ export class FightRoom extends DurableObject {
     if(typeof raw!=="string"||raw.length>3200)return socket.close(1009,"size");
     let msg;
     try{msg=JSON.parse(raw)}catch{return socket.close(1003,"json")}
-    if(Date.now()<chatOpens)return socket.send(encode({type:"error",reason:"chatClosed"}));
     if(msg?.type==="tool")return this.staff.handle(socket,msg);
     const reject=(reason,retryMs)=>socket.send(JSON.stringify({type:"error",reason,retryMs}));
     if(!uuid(msg?.id)||typeof msg.username!=="string"||typeof msg.text!=="string")return reject("invalid");
@@ -210,13 +216,21 @@ export class FightRoom extends DurableObject {
     const spectator=!proof&&!moderator;
     if(!proof&&(reserved(username)||(!moderator&&session.name&&session.name!==username)))return reject("reserved");
     if(spectator){
+      if(!session.network)return socket.close(1012,"reconnect");
       const denied=this.slow.check(socket,session,text,stamp,false);
       if(denied)return reject(denied.reason,denied.retryMs);
+      const penalty=this.network.penalty(session.network,stamp);
+      if(penalty)return reject("muted",penalty);
     }
     const violation=moderation(username,text,!!proof||moderator);
     if(violation){
-      if(spectator&&["link","text"].includes(violation)&&this.slow.violation(socket,session,stamp))
-        return reject("muted",600000);
+      if(spectator&&["name","link","text"].includes(violation)){
+        const penalty=this.network.penalty(session.network,stamp,true);
+        const muted=this.slow.violation(socket,session,stamp);
+        if(muted||penalty)this.review.cancel(session.nonce);
+        await this.schedule();
+        if(muted||penalty)return reject("muted",penalty||600000);
+      }
       return reject(violation);
     }
     const row={id:proof?"owner-"+proof.id:msg.id,username,text,sentAt:new Date(stamp).toISOString(),admin_proof:proof};
@@ -228,7 +242,6 @@ export class FightRoom extends DurableObject {
       row.replyTo=replyTo;
     }
     if(spectator){
-      if(!session.network)return socket.close(1012,"reconnect");
       const wait=this.network.reserve(session.network,stamp);
       if(wait)return reject("rate",wait);
       session.name=username;
@@ -248,7 +261,7 @@ export class FightRoom extends DurableObject {
   async schedule(online=this.ctx.getWebSockets(channel).length>0){
     // L’objet dispose d’une seule alarme pour le bot et la rétention de l’historique.
     const first=this.sql.exec("SELECT MIN(stamp) AS stamp FROM messages").one().stamp;
-    const due=Math.min(first==null?Infinity:first+DAY,this.bot.deadline(online&&Date.now()>=chatOpens),this.review.deadline(),this.network.deadline());
+    const due=Math.min(first==null?Infinity:first+DAY,this.bot.deadline(online),this.review.deadline(),this.network.deadline());
     if(Number.isFinite(due))await this.ctx.storage.setAlarm(due);
     else await this.ctx.storage.deleteAlarm();
   }
@@ -257,10 +270,9 @@ export class FightRoom extends DurableObject {
     if(!this.staff.pin())this.sql.exec("DELETE FROM room_settings WHERE key='pin'");
     const online=this.ctx.getWebSockets(channel).length>0;
     const now=Date.now();
-    if(now>=chatOpens)this.review.publishDue(now);
-    else this.sql.exec("DELETE FROM pending_chat");
+    this.review.publishDue(now);
     this.network.prune(now);
-    this.bot.tick(online&&now>=chatOpens);
+    this.bot.tick(online);
     await this.schedule(online);
   }
 }

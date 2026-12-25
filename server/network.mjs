@@ -1,5 +1,7 @@
 const WINDOW_MS = 60_000;
 const LIMIT = 3;
+const STRIKE_WINDOW = 180_000;
+const MUTE = 600_000;
 
 function addressGroup(ip) {
   if (!ip) return null;
@@ -51,6 +53,21 @@ export class NetworkLimit {
     stamps.push(now);
     this.sql.exec("INSERT OR REPLACE INTO chat_network VALUES(?,?,?)", bucket, JSON.stringify(stamps), now + WINDOW_MS);
     return 0;
+  }
+
+  // Conserver les sanctions pendant les reconnexions et changements de pseudo.
+  penalty(bucket, now, strike = false) {
+    const key = "abuse-" + bucket;
+    const row = this.sql.exec("SELECT stamps, expires FROM chat_network WHERE bucket=?", key).toArray()[0];
+    const stamps = row && row.expires > now ? JSON.parse(row.stamps) : [];
+    if (stamps.length >= 6) return row.expires - now;
+    if (!strike) return 0;
+    const recent = stamps.filter(time => time > now - STRIKE_WINDOW);
+    recent.push(now);
+    const muted = recent.length >= 6;
+    const expires = now + (muted ? MUTE : STRIKE_WINDOW);
+    this.sql.exec("INSERT OR REPLACE INTO chat_network VALUES(?,?,?)", key, JSON.stringify(recent), expires);
+    return muted ? MUTE : 0;
   }
 
   deadline() {

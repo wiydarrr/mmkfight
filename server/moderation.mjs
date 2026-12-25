@@ -3,9 +3,56 @@ const lookalikes={"а":"a","е":"e","ё":"e","і":"i","ї":"i","о":"o","с":"c"
 function fold(s){
  return s.normalize("NFKD").toLowerCase().replace(/[\p{M}\p{Cf}\u2800]/gu,"").replace(/[^\x00-\x7f]/gu,c=>lookalikes[c]||c);
 }
+// Les caractères régionaux servent aussi à écrire des mots avec des émojis.
+function readable(raw) {
+  return raw.normalize("NFKC")
+    .replace(/[\u{1f1e6}-\u{1f1ff}]/gu, c => String.fromCharCode(c.codePointAt(0) - 0x1f1e6 + 97))
+    .replace(/[\p{Cf}\u2800\u3164\uffa0]/gu, "");
+}
+
+// Les séparateurs sont facultatifs entre les lettres, mais les limites du mot
+// restent obligatoires pour ne pas bloquer « technique » ou « magnifique ».
+const insults = [
+  "fdp","ntm","ntmr","ntr","nqm","tg","ftg","stfu","ntp","pute","putes",
+  "connard","connards","connasse","batard","batards","salope","salopes","encule",
+  "enculer","encules","enculee","enfoire","bougnoule","sale chien","sale chienne",
+  "ferme ta gueule","ta gueule","gros porc","grosse merde","sale merde","sous merde",
+  "nique","niquer","niquez","nik ta mere","fils de pute",
+  "va te suicider","tue toi","suicide toi","je te tue",
+  "kill yourself","go die","fuck you","motherfucker","fuck off","bitch",
+  "hijo de puta","hija de puta","puta madre","filho da puta","vai se foder",
+  "heil hitler","hitler","hitlerien","nazisme","nazi","nazis","adolf","sieg heil",
+  "nigger","nigga","negre","negro","sale noir","sale arabe","sale juif","sale blanc",
+  "sale musulman","sale gay","sale pede","sale rebeu","sale renoi","sale feuj",
+  "allahu akbar","allahou akbar","je suis le vrai allah","je suis allah"
+];
+const aliases = {a:"[a4@]",b:"[b8]",e:"[e3]",g:"g",i:"[iy1!|]",l:"[li1|]",o:"[o0]",s:"[s5$]",t:"[t7+]",u:"[uv]",z:"[z2]"};
+const terms = insults.map(term => [...term.replace(/ /g,"")]
+  .map(letter => (aliases[letter] || letter) + "+").join("[^a-z0-9]*"));
+const blockedWord = new RegExp("(?:^|[^a-z])(?:" + terms.join("|") + ")(?![a-z])");
+const simpleReport = /^(?:stop|virez|signalez|bannissez|dehors|pas de) (?:les? )?(?:hitler|nazis?|nazisme)[ !.]*$|^hitler dehors[ !.]*$/;
+function targetedAbuse(raw) {
+  const s = fold(readable(raw));
+  // Garder les signalements simples sans autoriser une attaque suivie de « stop ».
+  if (simpleReport.test(s)) return false;
+  if (blockedWord.test(s)) return true;
+  const joined = s.replace(/[1|]/g,"l").replace(/[^a-z]/g,"").replace(/(.)\1+/g,"$1");
+  if (/(?:fils?|fis|bande)(?:de|d)?p(?:u|ou)?te|(?:nik|niq|bz)(?:ue)?(?:ta|sa|vos|tes)(?:mere|mre|darone|race)|(?:sale|gros|especede)(?:fdp|batard|conard|pute|porc)|(?:tuvas|vate|jvaite)(?:crever|suicider|tuer|violer)/.test(joined)) return true;
+  if (/(?:jesuis|jsuis|chuis|chui|cmoi|cestmoi|seul|vrai|faux)(?:le|la|vrai|seul|un){0,4}a[il]+ah|(?:a[il]+ah|dieu|jesus)(?:cestmoi|cmoi|demerde)/.test(joined)) return true;
+  const original = raw.normalize("NFKC").toLowerCase().replace(/[\p{M}\p{Cf}\s\p{P}ـ]/gu,"");
+  return /(?:пошелнахуй|идинахуй|хуйло|ебатьтвоюмать|сдохни|зигхайль|гитлер|كسامك|ابنالشرموطة|انا(?:هو)?(?:ال)?(?:حقيقي)?الله)/u.test(original);
+}
+
+export function fingerprint(text) {
+  const normalized = fold(readable(text)).replace(/[^\p{L}\p{N}]/gu,"");
+  // Ignorer les numéros variables ajoutés aux longs copier-coller.
+  const letters = normalized.replace(/\p{N}/gu,"");
+  return (letters.length >= 18 ? letters : normalized).replace(/(.)\1+/gu,"$1");
+}
+
 const dots=/\s*(?:\[\s*(?:dot|point|\.)\s*\]|\(\s*(?:dot|point|\.)\s*\)|[.。｡․·])\s*/gu;
 export function hasLink(raw){
- const source=fold(raw);
+ const source=fold(readable(raw));
  // Une phrase terminée par un point peut être suivie de « Ça », « De », etc.
  const s=source.replace(/(\p{L})\.\s+(?=(?:ca|de|es|it|me|in|so|ai|eu|on|be|to|pro|plus|lol|one)\b(?!\s*\/))/gu,"$1 ").replace(/\s+(?:dot|point)\s+/gu,".").replace(dots,".");
  const compact=s.replace(/\s+/gu,"");
@@ -16,11 +63,11 @@ export function hasLink(raw){
    /[a-z0-9-]\.(?:[a-z]\s+){1,6}[a-z](?=[/?#:]|$)/i.test(s);
 }
 function hateful(raw,isName){
- const folded=fold(raw);
+ const folded=fold(readable(raw));
  const plain=folded.replace(/[^a-z0-9]+/g," ").trim();
  const decoded=folded.replace(/[0134578@$!|+]/g,c=>({"0":"o","1":"i","3":"e","4":"a","5":"s","7":"t","8":"b","@":"a","$":"s","!":"i","|":"i","+":"t"})[c]).replace(/[^a-z]/g,"");
  const small=decoded.replace(/([a-z])\1+/g,"$1");
- const report=!isName && /\b(?:signalez?|signaler|supprime[rz]?|bannir|bannez|bloquez|denonce|condamne|arretez|stop|contre|dehors|report|denounce|gegen|bannissez|degag(?:e|ez)|virer|virez|interdit|honte|anti|horreur|pas de|on ne veut pas)\b/.test(plain);
+ const report=!isName && simpleReport.test(folded);
  if(/[卐卍࿕࿖࿗࿘]/u.test(raw)||/(?:heilhit|siegheil|whitepower|gas(?:the)?jews|kill(?:all|the)jews|vivehit|vivelena[sz]isme|gloireahit|ilovehit|hitleravaitraison|hitlerwasright|freehitler)/.test(small))return true;
  if(/(?:^|\D)14[\s._-]*88(?:\D|$)/.test(folded)||/гитлер|зиг\s*хайль|هتلر|هيتلر/iu.test(raw))return !report;
  if(/h[iyl]t(?:[li]e?u?r|erl|ler|lar)|hilter|(?:adol[fph]+|heil)hit|fuhrer|(?:neo)?nazi(?!r|m|a|h)|natz[iy]|thirdreich|troisiemereich|ku[ck]luxklan|auschwitz/.test(small)||/\b(?:nazi(?:s|sme)?|hitl+e?u?r|hitler|adolf|h1tl3r|kkk)\b/.test(plain))return !report;
@@ -29,7 +76,7 @@ function hateful(raw,isName){
 }
 // Ce salon est consacré au combat. Les mêmes règles valent quel que soit le camp.
 function offTopic(raw){
- const s=fold(raw);
+ const s=fold(readable(raw));
  const letters=s.replace(/[@0134578!|$]/g,c=>({"@":"a","0":"o","1":"i","3":"e","4":"a","5":"s","7":"t","8":"b","!":"i","|":"i","$":"s"})[c]);
  const clean=letters.replace(/[^a-z]/g,"").replace(/([a-z])\1+/g,"$1");
  const words=s.replace(/[^a-z0-9]/g," ");
@@ -58,7 +105,7 @@ function spamArt(raw){
 // Provocations religieuses, attaques ciblées et insultes. Ne pas bloquer les
 // prénoms de combattants ou les formulations courantes comme « inchallah ».
 function abusive(raw){
- const s=fold(raw).replace(/[0134578@$!|+]/g,c=>({"0":"o","1":"i","3":"e","4":"a","5":"s","7":"t","8":"b","@":"a","$":"s","!":"i","|":"i","+":"t"})[c]);
+ const s=fold(readable(raw)).replace(/[0134578@$!|+]/g,c=>({"0":"o","1":"i","3":"e","4":"a","5":"s","7":"t","8":"b","@":"a","$":"s","!":"i","|":"i","+":"t"})[c]);
  const words=s.replace(/[^a-z]+/g," ").trim();
  const short=words.replace(/ /g,"").replace(/([a-z])\1+/g,"$1");
  if(/\b(?:fdp|ntm|ntmr|ntr|ntp|nqm|pd|pds|pute[s]?|salope[s]?|encule[es]?|encules|suceur[s]?|nique[s]?|niquer|niquez|connar[ds]*|pedes?|kike|tapete|tapette|zob|kafir|koufar|kouffar)\b/.test(words))return true;
@@ -69,16 +116,23 @@ function abusive(raw){
 }
 // Les annonces copiées par ce spammeur enchaînent des noms et des années.
 export function yearListSpam(text) {
-  const clean = fold(text).replace(/[^a-z0-9]+/g, " ").trim();
+  const clean = fold(readable(text)).replace(/[^a-z0-9]+/g, " ").trim();
+  if ((clean.match(/[a-z]{2,} *(?:19|20)[0-9]{2}/g) ?? []).length >= 3) return true;
   const pairs = clean.match(/\b[a-z]{3,18} (?:19\d{2}|20\d{2}|2100)\b/g) ?? [];
-  if (pairs.length < 3) return false;
+  if (pairs.length < 2) return false;
   const matched = pairs.reduce((count, pair) => count + pair.length, 0);
   return matched + pairs.length - 1 >= clean.length * 0.8;
 }
 export function moderation(name,text,allowLinks=false){
  if(/mmk-[0-9a-f]{32}/i.test(text+name))return "secret";
- if(abusive(name)||spamArt(name)||offTopic(name)||hateful(name,true)||hasLink(name))return "name";
+ if(!/[\p{L}\p{N}]/u.test(name)||spamArt(name)||targetedAbuse(name)||abusive(name)||offTopic(name)||hateful(name,true)||hasLink(name))return "name";
  if(!allowLinks&&hasLink(text))return "link";
- if(yearListSpam(text)||abusive(text)||spamArt(text)||offTopic(text)||hateful(text,false))return "text";
+ if(!allowLinks&&/[.。]/.test(name.slice(-1)+text[0])&&/^[.。]?(?:com|fr|org|net|tv|me|gg|live|io|xyz)\b/i.test(text))return "link";
+ if(spamArt(text)||targetedAbuse(text)||yearListSpam(text)||abusive(text)||offTopic(text)||hateful(text,false))return "text";
+ // Un pseudo et sa première phrase peuvent former une seule attaque.
+ if(!allowLinks&&!simpleReport.test(fold(text))){
+   const combined=name+" "+text;
+   if(targetedAbuse(combined)||offTopic(combined)||hateful(combined,false)||abusive(combined))return "text";
+ }
  return null;
 }

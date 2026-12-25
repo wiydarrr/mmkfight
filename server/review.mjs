@@ -1,12 +1,8 @@
 import { CHAT_GAP_MS } from "./slow.mjs";
-import { moderation } from "./moderation.mjs";
+import { moderation, fingerprint } from "./moderation.mjs";
 
 // Aucune entrée ne rejoint l’historique public avant cette échéance.
 const WAIT=10000;
-function fingerprint(text){
-  return text.normalize("NFKD").toLowerCase().replace(/[^\p{L}\p{N}]/gu,"")
-    .replace(/(.)\1+/gu,"$1");
-}
 export class ReviewQueue{
   constructor(room){
     this.room=room;
